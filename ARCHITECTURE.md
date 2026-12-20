@@ -158,6 +158,8 @@ Embeddings are **not stored** (30–50 short texts encode in seconds on CPU). A 
   - **Hybrid scoring (`rank_papers_with_mode`):** `hybrid_score = 0.4 * tfidf_score + 0.6 * embedding_score` (configurable via `HYBRID_TFIDF_WEIGHT` / `HYBRID_EMBEDDING_WEIGHT` in `config.py`). Preserves `tfidf`, `embedding`, and `hybrid` components, sorting deterministically by `(-score, original_index)`. Default weights (`0.4 / 0.6`) favour semantic recall while retaining exact lexical anchor signals.
   - **Automatic fallback:** Missing `sentence-transformers`, load/download failure, or runtime encoding failure returns `mode_used="tfidf"`, `embedding=None` (no fake scores), and an explicit warning.
   - **Verification status:** Unit tests (`test_embeddings.py`) use mocked models for deterministic offline coverage; real `all-MiniLM-L6-v2` download, CPU loading (`384`-dim vectors), and similarity scoring were verified separately via `scripts/embedding_smoke_test.py`.
+- **Search insights (`nlp/insights.py`, B7 implemented):** Uses `pandas` exclusively to aggregate `year_distribution`, `top_keywords`, `cluster_sizes`, `author_distribution`, and evidence-based `observations` from a persisted search. Explicitly notes that observations describe the retrieved corpus only and do not establish field-wide trends or validated research gaps.
+- **B7 Routers:** `routers/searches.py` (`GET /api/searches`, `GET /api/searches/{search_id}`), `routers/papers.py` (`GET /api/papers/{paper_id}/related`), `routers/compare.py` (`POST /api/compare`), and `routers/insights.py` (`GET /api/searches/{search_id}/insights`).
 
 ## 7. External Academic API Strategy
 

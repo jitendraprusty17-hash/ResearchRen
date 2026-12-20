@@ -15,9 +15,9 @@ ResearchRadar Lite is a local-only (Windows, PowerShell) academic literature sea
 | B3: NLP core (preprocess, TF-IDF, ranking) | done | `backend/app/nlp/preprocess.py`, `tfidf.py`, `ranking.py`; `pytest -v` → `50 passed, 1 warning in 15.53s` |
 | B4: Keywords + clustering | done | `backend/app/nlp/keywords.py`, `clustering.py`; `pytest -v` → `60 passed, 1 warning in 6.56s` |
 | B5: Embeddings + hybrid *(optional, 25 min)* | done | `backend/app/nlp/embeddings.py`, `ranking.py` (`rank_papers_with_mode`), `scripts/embedding_smoke_test.py`, `tests/test_embeddings.py`; `pytest -v` → `67 passed in 8.33s`; real `all-MiniLM-L6-v2` verified on CPU (`(3, 384)`) + missing-dep fallback verified |
-| B6: Search orchestration + Crossref enrich | done | `backend/app/schemas.py`, `services/search_service.py`, `services/crossref.py`, `routers/search.py`, `tests/test_api_search.py`; `pytest -v` → `79 passed in 10.42s` |
-| B7: Related, compare, insights, history | not started | — |
-| B8: Full verify + contract freeze | not started | — |
+| B6: Search orchestration + Crossref enrich | done | `backend/app/schemas.py`, `services/search_service.py`, `services/crossref.py`, `routers/search.py`, `scripts/search_smoke_test.py`; live smoke test returned `200` (10 papers, `mode_used=hybrid`, `clustering_status=fallback`, cache hit preserved `search_id=1` with 0 new DB rows, filter/limit/mode cache isolation verified); `pytest -v` → `79 passed in 10.22s` |
+| B7: Related, compare, insights, history | done | `routers/searches.py`, `papers.py`, `compare.py`, `insights.py`, `nlp/insights.py`, `scripts/b7_smoke_test.py`; `pytest -v` → `92 passed in 15.10s`; local 6-step integration smoke test passed |
+| B8: Full verify + contract freeze | done | Audited all backend routers/services/NLP/DB & `/openapi.json`; `scripts/b8_integration_test.py` passed all 7 endpoints live on CPU; `pytest -v` → `92 passed in 18.87s`; `API_CONTRACT.md` frozen at `v1.0.0` |
 | F0–F5: Frontend | not started | — |
 
 ## 3. Environment Observed (Windows)
@@ -65,7 +65,7 @@ npm run dev
 
 ## 7. Exact Next Step
 
-Await user verification of **B6**, then begin **B7: Remaining Endpoints (`GET /api/searches`, `GET /api/searches/{id}`, `/related`, `POST /api/compare`, `/insights`)**. Do **not** proceed to B7 until approved.
+Backend **B0–B8** is complete and `API_CONTRACT.md` is frozen at `v1.0.0`. Await user approval before beginning **F0: Frontend Scaffold** (`frontend/` with Vite + React + Tailwind + `/api` proxy + `src/api/client.js`). Do **not** start frontend until approved.
 
 ## 8. Rules for the Next Session
 

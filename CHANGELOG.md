@@ -2,9 +2,28 @@
 
 All notable changes and contract versions are recorded here.
 
-- **Contract version:** `v0.1.0-draft` (not frozen yet; scheduled to freeze at milestone **B8**).
+- **Contract version:** `v1.0.0` (**FROZEN** at milestone **B8**).
 
 ## [Unreleased]
+
+### B8 — Full Backend Verification and API Contract Freeze (2026-12-20)
+- Audited entire backend (`main.py`, `config.py`, `errors.py`, `db.py`, `schemas.py`, `routers/`, `services/`, `nlp/`): verified all 7 API endpoints in FastAPI `/openapi.json` and `/docs`, confirmed transactional DB writes (`PRAGMA foreign_keys = ON;`), and confirmed zero hardcoded secrets or circular imports.
+- Documented B7 smoke test `mode_used=tfidf` observation: `scripts/b7_smoke_test.py` explicitly passed `"mode": "tfidf"` in the request payload, whereas `mode="auto"` uses `hybrid` when `all-MiniLM-L6-v2` is available.
+- Created and executed `backend/scripts/b8_integration_test.py` against live OpenAlex and CPU `all-MiniLM-L6-v2` embeddings (cold load `25.669s`, warm inference `0.314s`, live search `4.725s`, cache hit `0.014s` with `db_searches_count=1`).
+- Final regression suite: `pytest -v` → `92 passed in 18.87s`.
+- Froze `API_CONTRACT.md` at `v1.0.0` (academically demonstrable MVP).
+- Awaiting approval before starting **F0: Frontend Scaffold**.
+
+### B7 — Search History, Related Papers, Comparison, and Search Insights (2026-12-20)
+- Extended `backend/app/db.py` (`list_searches` pagination `offset`, `count_searches`, `list_all_papers`) and `backend/app/schemas.py` with B7 request/response schemas.
+- Implemented `backend/app/routers/searches.py` (`GET /api/searches` with `limit`/`offset` pagination sorted newest-first, and `GET /api/searches/{search_id}` with 404 handling).
+- Implemented `backend/app/routers/papers.py` (`GET /api/papers/{paper_id}/related` supporting optional `search_id`, `top_k`, `mode`, self-exclusion, TF-IDF/hybrid + fallback, missing-abstract and insufficient-corpus warnings).
+- Implemented `backend/app/routers/compare.py` (`POST /api/compare` comparing `paper_a_id` and `paper_b_id` with TF-IDF/hybrid similarity, shared/distinctive keywords, year difference, abstract availability, and evidence-backed similarities/differences).
+- Implemented `backend/app/nlp/insights.py` (using `pandas`) and `backend/app/routers/insights.py` (`GET /api/searches/{search_id}/insights` returning year, keyword, cluster, and author distributions plus corpus-scoped observations).
+- Wired all routers in `backend/app/main.py`; reconciled `API_CONTRACT.md` and `ARCHITECTURE.md`.
+- Added 13 unit/API tests across `test_search_history.py` (4), `test_related_papers.py` (3), `test_compare.py` (4), and `test_insights.py` (2); full `pytest -v` → `92 passed in 15.10s`.
+- Verified 6-step local integration flow via `scripts/b7_smoke_test.py`.
+- Awaiting verification before starting **B8**.
 
 ### B6 — Search Orchestration + POST /api/search (2026-12-20)
 - Created `backend/app/schemas.py` (`SearchRequest`, `SearchResponse`, `PaperResultSchema`, `ClusterSummarySchema`, `ScoreComponentsSchema`) with strict query, limit, and year-range validation.

@@ -49,8 +49,9 @@ Trigger each UI state deliberately against the running backend:
 
 ## 5. Last Executed Test Result
 
-- **Date:** 2026-12-20 (after **B6**)
+- **Date:** 2026-12-20 (after **B8 — Backend Verification & Contract Freeze**)
 - **Command:** `Set-Location d:\ResearchRadar-Lite\backend; .\.venv\Scripts\python.exe -m pytest -v`
-- **Result:** `79 passed in 10.42s` (`tests/test_api_health.py` — 3; `tests/test_api_search.py` — 12; `tests/test_clustering.py` — 5; `tests/test_db_cache.py` — 9; `tests/test_embeddings.py` — 7; `tests/test_keywords.py` — 5; `tests/test_openalex.py` — 24; `tests/test_preprocess.py` — 5; `tests/test_ranking.py` — 4; `tests/test_tfidf.py` — 5)
-- **Live OpenAlex Smoke:** `scripts/smoke_live.py` verified against live OpenAlex (`/works` + `/rate-limit`, 10 real papers parsed and saved to `tests/fixtures/openalex_response.json`).
-- **Real Embedding Smoke:** `scripts/embedding_smoke_test.py` verified both **without** `sentence-transformers` (clean TF-IDF fallback: `mode_used=tfidf`) and **with** `torch-2.16.0+cpu` + `sentence-transformers-6.3.0` (`all-MiniLM-L6-v2` downloaded and loaded on CPU, shape `(3, 384)`, Doc 1 similarity `0.818700`, Doc 2 `0.069960`).
+- **Result:** `92 passed in 18.87s` across 14 test files (`test_api_health.py`, `test_api_search.py`, `test_clustering.py`, `test_compare.py`, `test_db_cache.py`, `test_embeddings.py`, `test_insights.py`, `test_keywords.py`, `test_openalex.py`, `test_preprocess.py`, `test_ranking.py`, `test_related_papers.py`, `test_search_history.py`, `test_tfidf.py`).
+- **B8 Live End-to-End Integration (`scripts/b8_integration_test.py`):** Exercised all 7 endpoints + `/docs` against live OpenAlex and real CPU `all-MiniLM-L6-v2` embeddings:
+  - Cold-start embedding model load: `25.669s`; subsequent warm inference (2 texts): `0.314s`.
+  - `GET /api/health` (`0.069s`), `POST /api/search` (`4.725s`, `mode_used=hybrid`), `GET /api/searches` (`0.034s`), `GET /api/searches/1` (`0.022s`), `GET /api/papers/{id}/related` (`0.728s`, `mode_used=hybrid`), `POST /api/compare` (`0.165s`, `mode_used=hybrid`), `GET /api/searches/1/insights` (`0.061s`), repeat `POST /api/search` cache hit (`0.014s`, `cached=True`, `search_id=1`, `db_searches_count=1`).

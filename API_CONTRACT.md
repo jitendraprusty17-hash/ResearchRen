@@ -1,6 +1,6 @@
 # ResearchRadar Lite — API Contract
 
-*Contract version: `v0.1.0-draft` (NOT frozen yet — freeze happens at milestone B8 after `/docs` verification).*
+*Contract version: `v1.0.0` (**FROZEN** at milestone B8 — verified against FastAPI `/openapi.json` and `/docs`).*
 
 Base path: `/api`
 
@@ -121,9 +121,10 @@ Response (`200`):
 }
 ```
 
-### `GET /api/searches?limit=10`
+### `GET /api/searches?limit=10&offset=0`
 Query params:
 - `limit`: int, 1–50 (default `10`).
+- `offset`: int, >= 0 (default `0`).
 
 Response (`200`):
 ```json
@@ -136,7 +137,10 @@ Response (`200`):
       "paper_count": 30,
       "created_at": "2026-12-20T14:00:00Z"
     }
-  ]
+  ],
+  "total": 1,
+  "limit": 10,
+  "offset": 0
 }
 ```
 
@@ -146,19 +150,22 @@ Path params:
 
 Response (`200`): same payload shape as `POST /api/search` (with `cached: true`). Returns `404 NOT_FOUND` if missing.
 
-### `GET /api/papers/{paper_id}/related?search_id=&top_k=5`
+### `GET /api/papers/{paper_id}/related?search_id=&top_k=5&mode=auto`
 Path params:
 - `paper_id`: string, e.g. `"W2741809807"` (required).
 
 Query params:
-- `search_id`: int (required).
+- `search_id`: int (optional; when provided, scopes candidate corpus to that search; when omitted, uses persisted papers in SQLite).
 - `top_k`: int, 1–20 (default `5`).
+- `mode`: `"auto" | "tfidf"` (default `"auto"`).
 
 Response (`200`):
 ```json
 {
   "search_id": 12,
   "paper_id": "W2741809807",
+  "mode_used": "tfidf",
+  "warnings": [],
   "related": [
     {
       "id": "W3012345678",
@@ -171,47 +178,41 @@ Response (`200`):
       "has_abstract": true,
       "citation_count": 19,
       "score": 0.74,
+      "score_components": {"tfidf": 0.74, "embedding": null, "hybrid": null},
       "keywords": ["graph neural network", "molecular property"],
       "cluster_id": 1
     }
   ]
 }
 ```
-Returns `404 NOT_FOUND` if `search_id` or `paper_id` is absent from that search.
+Returns `404 NOT_FOUND` if `paper_id` (or `search_id`) is missing.
 
 ### `POST /api/compare`
 Request:
 ```json
 {
-  "search_id": 12,
-  "paper_ids": ["W1", "W2"]
+  "paper_a_id": "W1",
+  "paper_b_id": "W2",
+  "mode": "auto"
 }
 ```
-Constraints: `paper_ids` length must be 2–4 inclusive (1 or 5 returns `422 VALIDATION_ERROR`).
+Returns `404 NOT_FOUND` if either paper is missing from SQLite.
 
 Response (`200`):
 ```json
 {
-  "papers": ["..."],
-  "similarity_matrix": [
-    [1.0, 0.41],
-    [0.41, 1.0]
-  ],
-  "similarity_basis": "tfidf",
-  "shared_keywords": ["graph neural network"],
-  "unique_keywords": {
-    "W1": ["..."],
-    "W2": ["..."]
-  },
-  "metadata": [
-    {
-      "id": "W1",
-      "year": 2023,
-      "venue": "...",
-      "citation_count": 41,
-      "has_abstract": true
-    }
-  ]
+  "paper_a": {"id": "W1", "title": "...", "authors": ["..."], "year": 2024, "venue": "...", "doi": "...", "url": "...", "has_abstract": true, "abstract_source": "openalex", "citation_count": 41},
+  "paper_b": {"id": "W2", "title": "...", "authors": ["..."], "year": 2022, "venue": "...", "doi": "...", "url": "...", "has_abstract": true, "abstract_source": "openalex", "citation_count": 15},
+  "mode_used": "tfidf",
+  "similarity_score": 0.41,
+  "score_components": {"tfidf": 0.41, "embedding": null, "hybrid": null},
+  "shared_keywords": ["graph neural"],
+  "distinctive_keywords": {"W1": ["solubility"], "W2": ["quantum"]},
+  "year_difference": 2,
+  "abstract_availability": {"paper_a": true, "paper_b": true, "both_have_abstracts": true},
+  "similarities": ["Measured tfidf textual similarity over titles and abstracts is 0.4100."],
+  "differences": ["Published 2 year(s) apart (2024 vs 2022)."],
+  "warnings": []
 }
 ```
 
@@ -219,17 +220,21 @@ Response (`200`):
 Response (`200`):
 ```json
 {
-  "year_distribution": [{ "year": 2023, "count": 8 }],
-  "top_keywords": [{ "term": "graph neural", "doc_count": 12 }],
-  "cluster_sizes": [{ "cluster_id": 1, "label": "...", "size": 9 }],
-  "rising_terms": [{ "term": "transformer", "early_count": 1, "recent_count": 6 }],
-  "sparse_clusters": [{ "cluster_id": 3, "label": "...", "size": 2 }],
-  "notes": "Potential research opportunities derived from corpus signals across 30 papers; not scientifically validated research gaps."
+  "search_id": 12,
+  "query": "graph neural networks",
+  "total_papers": 10,
+  "year_distribution": [{"year": 2023, "count": 4}],
+  "top_keywords": [{"term": "graph neural", "doc_count": 6}],
+  "cluster_sizes": [{"cluster_id": 0, "label": "graph neural, molecular", "size": 10}],
+  "author_distribution": [{"author": "Alice", "paper_count": 2}],
+  "observations": ["Retrieved corpus spans publication years 2020–2025 across 10 paper(s)."],
+  "notes": "Corpus-derived summary across 10 papers; observations describe this retrieved set only and do not establish field-wide trends or validated research gaps."
 }
 ```
+Returns `404 NOT_FOUND` if `search_id` does not exist.
 
 ## 4. Freeze Rule
 
-Once milestone **B8** passes, this contract is **frozen**. Any subsequent change requires:
+This contract is **FROZEN at `v1.0.0`** (verified at milestone **B8**). Any subsequent change requires:
 1. A corresponding entry in `CHANGELOG.md`.
 2. Updated automated tests in `backend/tests/`.

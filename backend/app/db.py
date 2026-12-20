@@ -386,8 +386,13 @@ def get_search(search_id: int, db_path: Path | str | None = None) -> dict[str, A
     return record
 
 
-def list_searches(limit: int = 10, db_path: Path | str | None = None) -> list[dict[str, Any]]:
+def list_searches(
+    limit: int = 10,
+    offset: int = 0,
+    db_path: Path | str | None = None,
+) -> list[dict[str, Any]]:
     safe_limit = max(1, min(int(limit), 100))
+    safe_offset = max(0, int(offset))
     with get_connection(db_path) as conn:
         rows = conn.execute(
             """
@@ -397,9 +402,9 @@ def list_searches(limit: int = 10, db_path: Path | str | None = None) -> list[di
             LEFT JOIN search_results sr ON sr.search_id = s.id
             GROUP BY s.id
             ORDER BY s.created_at DESC, s.id DESC
-            LIMIT ?
+            LIMIT ? OFFSET ?
             """,
-            (safe_limit,),
+            (safe_limit, safe_offset),
         ).fetchall()
     return [
         {
@@ -412,6 +417,32 @@ def list_searches(limit: int = 10, db_path: Path | str | None = None) -> list[di
         }
         for r in rows
     ]
+
+
+def count_searches(db_path: Path | str | None = None) -> int:
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT COUNT(*) AS c FROM searches").fetchone()
+    return int(row["c"]) if row is not None else 0
+
+
+def list_all_papers(
+    exclude_id: str | None = None,
+    limit: int = 500,
+    db_path: Path | str | None = None,
+) -> list[dict[str, Any]]:
+    safe_limit = max(1, min(int(limit), 2000))
+    with get_connection(db_path) as conn:
+        if exclude_id is not None:
+            rows = conn.execute(
+                "SELECT * FROM papers WHERE id != ? ORDER BY fetched_at DESC LIMIT ?",
+                (exclude_id, safe_limit),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM papers ORDER BY fetched_at DESC LIMIT ?",
+                (safe_limit,),
+            ).fetchall()
+    return [_row_to_paper(row) for row in rows]
 
 
 # ---------------------------------------------------------------------------

@@ -71,3 +71,123 @@ class SearchResponse(BaseModel):
     warnings: list[str]
     papers: list[PaperResultSchema]
     clusters: list[ClusterSummarySchema]
+
+
+class SearchHistoryItem(BaseModel):
+    search_id: int
+    query: str
+    mode_used: Literal["tfidf", "hybrid"]
+    paper_count: int
+    created_at: str
+
+
+class SearchHistoryResponse(BaseModel):
+    searches: list[SearchHistoryItem]
+    total: int
+    limit: int
+    offset: int
+
+
+class RelatedPaperSchema(BaseModel):
+    id: str
+    title: str
+    authors: list[str]
+    year: int | None = None
+    venue: str | None = None
+    doi: str | None = None
+    url: str | None = None
+    has_abstract: bool
+    citation_count: int | None = None
+    score: float
+    score_components: ScoreComponentsSchema
+    keywords: list[str]
+    cluster_id: int | None = None
+
+
+class RelatedPapersResponse(BaseModel):
+    search_id: int | None = None
+    paper_id: str
+    mode_used: Literal["tfidf", "hybrid"]
+    warnings: list[str]
+    related: list[RelatedPaperSchema]
+
+
+class CompareRequest(BaseModel):
+    paper_a_id: str = Field(..., min_length=1)
+    paper_b_id: str = Field(..., min_length=1)
+    mode: Literal["auto", "tfidf"] = Field(default="auto")
+
+    @field_validator("paper_a_id", "paper_b_id")
+    @classmethod
+    def strip_paper_ids(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("Paper ID must not be blank.")
+        return stripped
+
+
+class ComparePaperMetadata(BaseModel):
+    id: str
+    title: str
+    authors: list[str]
+    year: int | None = None
+    venue: str | None = None
+    doi: str | None = None
+    url: str | None = None
+    has_abstract: bool
+    abstract_source: str | None = None
+    citation_count: int | None = None
+
+
+class AbstractAvailabilitySchema(BaseModel):
+    paper_a: bool
+    paper_b: bool
+    both_have_abstracts: bool
+
+
+class CompareResponse(BaseModel):
+    paper_a: ComparePaperMetadata
+    paper_b: ComparePaperMetadata
+    mode_used: Literal["tfidf", "hybrid"]
+    similarity_score: float
+    score_components: ScoreComponentsSchema
+    shared_keywords: list[str]
+    distinctive_keywords: dict[str, list[str]]
+    year_difference: int | None = None
+    abstract_availability: AbstractAvailabilitySchema
+    similarities: list[str]
+    differences: list[str]
+    warnings: list[str]
+
+
+class YearCount(BaseModel):
+    year: int
+    count: int
+
+
+class KeywordCount(BaseModel):
+    term: str
+    doc_count: int
+
+
+class ClusterSizeSummary(BaseModel):
+    cluster_id: int
+    label: str
+    size: int
+
+
+class AuthorCount(BaseModel):
+    author: str
+    paper_count: int
+
+
+class InsightsResponse(BaseModel):
+    search_id: int
+    query: str
+    total_papers: int
+    year_distribution: list[YearCount]
+    top_keywords: list[KeywordCount]
+    cluster_sizes: list[ClusterSizeSummary]
+    author_distribution: list[AuthorCount]
+    observations: list[str]
+    notes: str

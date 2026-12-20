@@ -49,8 +49,8 @@ Trigger each UI state deliberately against the running backend:
 
 ## 5. Last Executed Test Result
 
-- **Date:** 2026-12-20 (after **B5**)
+- **Date:** 2026-12-20 (after **B6**)
 - **Command:** `Set-Location d:\ResearchRadar-Lite\backend; .\.venv\Scripts\python.exe -m pytest -v`
-- **Result:** `67 passed in 8.33s` (`tests/test_api_health.py` — 3; `tests/test_db_cache.py` — 9; `tests/test_openalex.py` — 24; `tests/test_preprocess.py` — 5; `tests/test_tfidf.py` — 5; `tests/test_ranking.py` — 4; `tests/test_keywords.py` — 5; `tests/test_clustering.py` — 5; `tests/test_embeddings.py` — 7 mocked-model & fallback tests)
+- **Result:** `79 passed in 10.42s` (`tests/test_api_health.py` — 3; `tests/test_api_search.py` — 12; `tests/test_clustering.py` — 5; `tests/test_db_cache.py` — 9; `tests/test_embeddings.py` — 7; `tests/test_keywords.py` — 5; `tests/test_openalex.py` — 24; `tests/test_preprocess.py` — 5; `tests/test_ranking.py` — 4; `tests/test_tfidf.py` — 5)
 - **Live OpenAlex Smoke:** `scripts/smoke_live.py` verified against live OpenAlex (`/works` + `/rate-limit`, 10 real papers parsed and saved to `tests/fixtures/openalex_response.json`).
 - **Real Embedding Smoke:** `scripts/embedding_smoke_test.py` verified both **without** `sentence-transformers` (clean TF-IDF fallback: `mode_used=tfidf`) and **with** `torch-2.16.0+cpu` + `sentence-transformers-6.3.0` (`all-MiniLM-L6-v2` downloaded and loaded on CPU, shape `(3, 384)`, Doc 1 similarity `0.818700`, Doc 2 `0.069960`).

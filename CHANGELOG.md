@@ -6,6 +6,15 @@ All notable changes and contract versions are recorded here.
 
 ## [Unreleased]
 
+### B6 — Search Orchestration + POST /api/search (2026-12-20)
+- Created `backend/app/schemas.py` (`SearchRequest`, `SearchResponse`, `PaperResultSchema`, `ClusterSummarySchema`, `ScoreComponentsSchema`) with strict query, limit, and year-range validation.
+- Created `backend/app/services/crossref.py` (`enrich_missing_abstracts`) for optional, non-fatal DOI-based abstract enrichment (max 10 DOIs, 5s read timeout, JATS tag stripping, never overwrites OpenAlex fields).
+- Created `backend/app/services/search_service.py` (`build_cache_key`, `execute_search`) integrating B1 DB/cache, B2 OpenAlex client, B3 TF-IDF/ranking, B4 keywords/clustering, and B5 optional embeddings/hybrid fallback, plus stale-cache fallback on HTTP 429.
+- Created `backend/app/routers/search.py` (`POST /api/search`) and wired it into `backend/app/main.py`.
+- Updated `API_CONTRACT.md` to include `clustering_status`, `rank`, and `hybrid` in `score_components`.
+- Added 12 tests in `backend/tests/test_api_search.py`; full `pytest -v` → `79 passed in 10.42s`.
+- Awaiting verification before starting **B7**.
+
 ### B5 — Optional Semantic Embeddings + Hybrid Scoring (2026-12-20)
 - Implemented `backend/app/nlp/embeddings.py` (`get_embedding_model`, `encode_texts`, `compute_embedding_similarities`, `reset_embedding_cache`) with lazy CPU-only loading of `sentence-transformers/all-MiniLM-L6-v2`, process-wide caching, batch encoding (`batch_size=32`), and automatic fallback on missing dependency, load failure, or runtime error.
 - Added `embedding_model_name` and `embedding_batch_size` to `backend/app/config.py`.

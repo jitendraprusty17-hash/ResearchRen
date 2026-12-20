@@ -82,6 +82,7 @@ Response (`200`):
   "query": "graph neural networks for molecular property prediction",
   "cached": false,
   "mode_used": "tfidf",
+  "clustering_status": "ok",
   "warnings": [
     "Embedding model unavailable; using lexical (TF-IDF) ranking only."
   ],
@@ -98,10 +99,12 @@ Response (`200`):
       "has_abstract": true,
       "abstract_source": "openalex",
       "citation_count": 41,
+      "rank": 1,
       "score": 0.62,
       "score_components": {
         "tfidf": 0.62,
-        "embedding": null
+        "embedding": null,
+        "hybrid": null
       },
       "keywords": ["graph neural network", "molecular property"],
       "cluster_id": 1

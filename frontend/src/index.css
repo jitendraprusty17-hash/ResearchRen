@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --background: #E8E8E4;
+  --surface: #F7F7F3;
+  --surface-secondary: #FFFFFF;
+  --primary: #303331;
+  --secondary-text: #777A75;
+  --accent: #E8F044;
+  --border: #D6D7D0;
+  --muted: #A5A69F;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

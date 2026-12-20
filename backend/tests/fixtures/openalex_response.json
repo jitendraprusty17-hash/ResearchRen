@@ -1,0 +1,6881 @@
+{
+  "meta": {
+    "count": 172003,
+    "db_response_time_ms": 323,
+    "page": 1,
+    "per_page": 10,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (graph neural networks molecular property) in the title, abstract, or full text where it has an abstract",
+      "x_new_oql": "get works with (graph neural networks molecular property) in the title, abstract, or full text where it has an abstract",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "graph neural networks molecular property",
+            "operator": "has"
+          },
+          {
+            "column_id": "has_abstract",
+            "value": true
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:graph neural networks molecular property,has_abstract:true&per_page=10",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W4386764558",
+      "doi": "https://doi.org/10.1109/icbcb57893.2023.10246550",
+      "title": "Multimodal Modules and Self-Attention for Graph Neural Network Molecular Properties Prediction Model",
+      "display_name": "Multimodal Modules and Self-Attention for Graph Neural Network Molecular Properties Prediction Model",
+      "abstract_inverted_index": {
+        "This": [
+          0,
+          117
+        ],
+        "paper": [
+          1
+        ],
+        "proposes": [
+          2
+        ],
+        "a": [
+          3,
+          22,
+          58,
+          69,
+          113
+        ],
+        "multimodal": [
+          4,
+          102
+        ],
+        "Graph": [
+          5
+        ],
+        "Neural": [
+          6
+        ],
+        "Network": [
+          7
+        ],
+        "(GNN)": [
+          8
+        ],
+        "model": [
+          9,
+          15,
+          49,
+          84,
+          104
+        ],
+        "for": [
+          10,
+          62,
+          105
+        ],
+        "predicting": [
+          11
+        ],
+        "molecular": [
+          12,
+          17,
+          42,
+          106
+        ],
+        "properties.": [
+          13
+        ],
+        "Our": [
+          14,
+          95
+        ],
+        "combines": [
+          16
+        ],
+        "graph": [
+          18,
+          31,
+          71
+        ],
+        "topology": [
+          19
+        ],
+        "information": [
+          20
+        ],
+        "from": [
+          21,
+          93
+        ],
+        "baseline": [
+          23,
+          52,
+          111
+        ],
+        "GNN": [
+          24,
+          53,
+          103
+        ],
+        "with": [
+          25,
+          57,
+          78
+        ],
+        "an": [
+          26
+        ],
+        "additional": [
+          27
+        ],
+        "module,": [
+          28
+        ],
+        "such": [
+          29
+        ],
+        "as": [
+          30,
+          50
+        ],
+        "signal": [
+          32
+        ],
+        "processing": [
+          33
+        ],
+        "or": [
+          34,
+          68
+        ],
+        "text-based": [
+          35
+        ],
+        "SMILES,": [
+          36
+        ],
+        "to": [
+          37
+        ],
+        "improve": [
+          38
+        ],
+        "the": [
+          39,
+          47,
+          82,
+          86,
+          89,
+          98,
+          110
+        ],
+        "accuracy": [
+          40
+        ],
+        "of": [
+          41,
+          88,
+          100,
+          115,
+          128
+        ],
+        "property": [
+          43,
+          107
+        ],
+        "prediction.": [
+          44
+        ],
+        "We": [
+          45
+        ],
+        "utilized": [
+          46
+        ],
+        "CMPNN": [
+          48,
+          83
+        ],
+        "our": [
+          51,
+          101
+        ],
+        "and": [
+          54,
+          125
+        ],
+        "combined": [
+          55
+        ],
+        "it": [
+          56
+        ],
+        "Bidirectional": [
+          59
+        ],
+        "LSTM": [
+          60
+        ],
+        "module": [
+          61
+        ],
+        "text": [
+          63
+        ],
+        "sequence": [
+          64
+        ],
+        "in": [
+          65,
+          122
+        ],
+        "SMILES": [
+          66
+        ],
+        "format": [
+          67
+        ],
+        "spectral": [
+          70
+        ],
+        "convolution": [
+          72
+        ],
+        "module.": [
+          73
+        ],
+        "Additionally,": [
+          74
+        ],
+        "we": [
+          75
+        ],
+        "also": [
+          76
+        ],
+        "experimented": [
+          77
+        ],
+        "integrating": [
+          79
+        ],
+        "self-attention": [
+          80
+        ],
+        "into": [
+          81
+        ],
+        "through": [
+          85
+        ],
+        "use": [
+          87
+        ],
+        "alpha": [
+          90
+        ],
+        "coefficient": [
+          91
+        ],
+        "method": [
+          92
+        ],
+        "GATConv.": [
+          94
+        ],
+        "results": [
+          96
+        ],
+        "demonstrate": [
+          97
+        ],
+        "effectiveness": [
+          99
+        ],
+        "prediction,": [
+          108
+        ],
+        "outperforming": [
+          109
+        ],
+        "on": [
+          112
+        ],
+        "range": [
+          114
+        ],
+        "datasets.": [
+          116
+        ],
+        "approach": [
+          118
+        ],
+        "has": [
+          119
+        ],
+        "potential": [
+          120
+        ],
+        "applications": [
+          121
+        ],
+        "drug": [
+          123
+        ],
+        "discovery": [
+          124
+        ],
+        "other": [
+          126
+        ],
+        "areas": [
+          127
+        ],
+        "chemistry.": [
+          129
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5092876798",
+            "display_name": "Kamol Punnachaiya",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I158708052",
+              "display_name": "Chulalongkorn University",
+              "ror": "https://ror.org/028wp3y58",
+              "country_code": "TH",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I158708052"
+              ]
+            }
+          ],
+          "countries": [
+            "TH"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kamol Punnachaiya",
+          "raw_affiliation_strings": [
+            "Chulalongkorn University Wangmai, Pathumwan,Department of Computer Engineering,Bangkok,THAILAND,10330"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Chulalongkorn University Wangmai, Pathumwan,Department of Computer Engineering,Bangkok,THAILAND,10330",
+              "institution_ids": [
+                "https://openalex.org/I158708052"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079543723",
+            "display_name": "Peerapon Vateekul",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9718-3592",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9718-3592"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I158708052",
+              "display_name": "Chulalongkorn University",
+              "ror": "https://ror.org/028wp3y58",
+              "country_code": "TH",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I158708052"
+              ]
+            }
+          ],
+          "countries": [
+            "TH"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Peerapon Vateekul",
+          "raw_affiliation_strings": [
+            "Chulalongkorn University Wangmai, Pathumwan,Department of Computer Engineering,Bangkok,THAILAND,10330"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Chulalongkorn University Wangmai, Pathumwan,Department of Computer Engineering,Bangkok,THAILAND,10330",
+              "institution_ids": [
+                "https://openalex.org/I158708052"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5035554261",
+            "display_name": "Duangdao Wichadakul",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8802-2524",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8802-2524"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I158708052",
+              "display_name": "Chulalongkorn University",
+              "ror": "https://ror.org/028wp3y58",
+              "country_code": "TH",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I158708052"
+              ]
+            }
+          ],
+          "countries": [
+            "TH"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Duangdao Wichadakul",
+          "raw_affiliation_strings": [
+            "Chulalongkorn University Wangmai, Pathumwan,Department of Computer Engineering,Bangkok,THAILAND,10330"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Chulalongkorn University Wangmai, Pathumwan,Department of Computer Engineering,Bangkok,THAILAND,10330",
+              "institution_ids": [
+                "https://openalex.org/I158708052"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2023,
+      "primary_location": {
+        "id": "doi:10.1109/icbcb57893.2023.10246550",
+        "doi": "https://doi.org/10.1109/icbcb57893.2023.10246550",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/icbcb57893.2023.10246550",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S7407087375",
+          "display_name": "International Conference on Bioinformatics and Computational Biology (ICBCB)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2023 11th International Conference on Bioinformatics and Computational Biology (ICBCB)",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 5
+    },
+    {
+      "id": "https://openalex.org/W3110901318",
+      "doi": "https://doi.org/10.1016/j.ddtec.2020.11.009",
+      "title": "A compact review of molecular property prediction with graph neural networks",
+      "display_name": "A compact review of molecular property prediction with graph neural networks",
+      "abstract_inverted_index": {
+        "As": [
+          0
+        ],
+        "graph": [
+          1
+        ],
+        "neural": [
+          2
+        ],
+        "networks": [
+          3
+        ],
+        "are": [
+          4,
+          21
+        ],
+        "becoming": [
+          5
+        ],
+        "more": [
+          6,
+          8,
+          106
+        ],
+        "and": [
+          7,
+          10,
+          80,
+          96
+        ],
+        "powerful": [
+          9
+        ],
+        "useful": [
+          11
+        ],
+        "in": [
+          12,
+          24,
+          55,
+          81
+        ],
+        "the": [
+          13,
+          41,
+          51,
+          71
+        ],
+        "field": [
+          14,
+          91
+        ],
+        "of": [
+          15,
+          43,
+          50,
+          66,
+          73,
+          77,
+          92
+        ],
+        "drug": [
+          16,
+          57
+        ],
+        "discovery,": [
+          17
+        ],
+        "many": [
+          18,
+          74
+        ],
+        "pharmaceutical": [
+          19
+        ],
+        "companies": [
+          20
+        ],
+        "getting": [
+          22
+        ],
+        "interested": [
+          23
+        ],
+        "utilizing": [
+          25
+        ],
+        "these": [
+          26,
+          64
+        ],
+        "methods": [
+          27
+        ],
+        "for": [
+          28,
+          37
+        ],
+        "their": [
+          29
+        ],
+        "own": [
+          30
+        ],
+        "in-house": [
+          31
+        ],
+        "frameworks.": [
+          32
+        ],
+        "This": [
+          33
+        ],
+        "is": [
+          34,
+          47
+        ],
+        "especially": [
+          35
+        ],
+        "compelling": [
+          36
+        ],
+        "tasks": [
+          38,
+          54
+        ],
+        "such": [
+          39
+        ],
+        "as": [
+          40
+        ],
+        "prediction": [
+          42
+        ],
+        "molecular": [
+          44,
+          109
+        ],
+        "properties": [
+          45,
+          110
+        ],
+        "which": [
+          46
+        ],
+        "often": [
+          48
+        ],
+        "one": [
+          49
+        ],
+        "most": [
+          52
+        ],
+        "crucial": [
+          53
+        ],
+        "computer-aided": [
+          56
+        ],
+        "discovery": [
+          58
+        ],
+        "workflows.": [
+          59
+        ],
+        "The": [
+          60
+        ],
+        "immense": [
+          61
+        ],
+        "hype": [
+          62
+        ],
+        "surrounding": [
+          63
+        ],
+        "kinds": [
+          65
+        ],
+        "algorithms": [
+          67
+        ],
+        "has": [
+          68
+        ],
+        "led": [
+          69
+        ],
+        "to": [
+          70,
+          86,
+          104
+        ],
+        "development": [
+          72
+        ],
+        "different": [
+          75,
+          113
+        ],
+        "types": [
+          76
+        ],
+        "promising": [
+          78
+        ],
+        "architectures": [
+          79
+        ],
+        "this": [
+          82,
+          88
+        ],
+        "review": [
+          83
+        ],
+        "we": [
+          84
+        ],
+        "try": [
+          85
+        ],
+        "structure": [
+          87
+        ],
+        "highly": [
+          89
+        ],
+        "dynamic": [
+          90
+        ],
+        "AI-research": [
+          93
+        ],
+        "by": [
+          94
+        ],
+        "collecting": [
+          95
+        ],
+        "classifying": [
+          97
+        ],
+        "80": [
+          98
+        ],
+        "GNNs": [
+          99
+        ],
+        "that": [
+          100
+        ],
+        "have": [
+          101
+        ],
+        "been": [
+          102
+        ],
+        "used": [
+          103
+        ],
+        "predict": [
+          105
+        ],
+        "than": [
+          107
+        ],
+        "20": [
+          108
+        ],
+        "using": [
+          111
+        ],
+        "48": [
+          112
+        ],
+        "datasets.": [
+          114
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5029602882",
+            "display_name": "Oliver Wieder",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4967-7613",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4967-7613"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I129774422",
+              "display_name": "University of Vienna",
+              "ror": "https://ror.org/03prydq77",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Oliver Wieder",
+          "raw_affiliation_strings": [
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5021275191",
+            "display_name": "Stefan M. Kohlbacher",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5477-1917",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5477-1917"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I129774422",
+              "display_name": "University of Vienna",
+              "ror": "https://ror.org/03prydq77",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Stefan Kohlbacher",
+          "raw_affiliation_strings": [
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5078099175",
+            "display_name": "Mélaine A. Kuenemann",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5317-2111",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5317-2111"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210135308",
+              "display_name": "Servier (France)",
+              "ror": "https://ror.org/034e7c066",
+              "country_code": "FR",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210135308"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405268985",
+              "display_name": "Institut Servier",
+              "ror": "https://ror.org/02q6ssq97",
+              "country_code": "FR",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4405268985"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mélaine Kuenemann",
+          "raw_affiliation_strings": [
+            "Servier Research Institute - CentEx Biotechnology, 125 Chemin de Ronde, 78290 Croissy-sur-Seine, France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Servier Research Institute - CentEx Biotechnology, 125 Chemin de Ronde, 78290 Croissy-sur-Seine, France",
+              "institution_ids": [
+                "https://openalex.org/I4210135308",
+                "https://openalex.org/I4405268985"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5062293127",
+            "display_name": "Arthur Garon",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0991-789X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0991-789X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I129774422",
+              "display_name": "University of Vienna",
+              "ror": "https://ror.org/03prydq77",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Arthur Garon",
+          "raw_affiliation_strings": [
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-0991-789X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5057496649",
+            "display_name": "Pierre Ducrot",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9868-5962",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9868-5962"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I129774422",
+              "display_name": "University of Vienna",
+              "ror": "https://ror.org/03prydq77",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Pierre Ducrot",
+          "raw_affiliation_strings": [
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5003259910",
+            "display_name": "Thomas Seidel",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9815-6577",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9815-6577"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I129774422",
+              "display_name": "University of Vienna",
+              "ror": "https://ror.org/03prydq77",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Thomas Seidel",
+          "raw_affiliation_strings": [
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5022361290",
+            "display_name": "Thierry Langer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5242-1240",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5242-1240"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I129774422",
+              "display_name": "University of Vienna",
+              "ror": "https://ror.org/03prydq77",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Thierry Langer",
+          "raw_affiliation_strings": [
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria. Electronic address: thierry.langer@univie.ac.at",
+            "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria. Electronic address: thierry.langer@univie.ac.at",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            },
+            {
+              "raw_affiliation_string": "University of Vienna, Department of Pharmaceutical Chemistry, Althanstraße 14, A-1090 Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I129774422"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2020,
+      "primary_location": {
+        "id": "doi:10.1016/j.ddtec.2020.11.009",
+        "doi": "https://doi.org/10.1016/j.ddtec.2020.11.009",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1016/j.ddtec.2020.11.009",
+        "pdf_url": "https://www.sciencedirect.com/science/article/pii/S1740674920300305/pdf",
+        "source": {
+          "id": "https://openalex.org/S38494237",
+          "display_name": "Drug Discovery Today: Technologies",
+          "issn_l": "1740-6749",
+          "issn": [
+            "1740-6749"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "jufo-1",
+            "norway-1",
+            "poland-70",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Drug Discovery Today: Technologies",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 730
+    },
+    {
+      "id": "https://openalex.org/W4398886545",
+      "doi": "https://doi.org/10.48550/arxiv.2405.14837",
+      "title": "Analysis of Atom-level pretraining with Quantum Mechanics (QM) data for Graph Neural Networks Molecular property models",
+      "display_name": "Analysis of Atom-level pretraining with Quantum Mechanics (QM) data for Graph Neural Networks Molecular property models",
+      "abstract_inverted_index": {
+        "Despite": [
+          0
+        ],
+        "the": [
+          1,
+          15,
+          54,
+          72,
+          91,
+          94,
+          112,
+          119,
+          131
+        ],
+        "rapid": [
+          2
+        ],
+        "and": [
+          3,
+          34,
+          59,
+          62,
+          66,
+          89,
+          135
+        ],
+        "significant": [
+          4
+        ],
+        "advancements": [
+          5
+        ],
+        "in": [
+          6,
+          25,
+          68,
+          101
+        ],
+        "deep": [
+          7
+        ],
+        "learning": [
+          8,
+          18
+        ],
+        "for": [
+          9
+        ],
+        "Quantitative": [
+          10
+        ],
+        "Structure-Activity": [
+          11
+        ],
+        "Relationship": [
+          12
+        ],
+        "(QSAR)": [
+          13
+        ],
+        "models,": [
+          14
+        ],
+        "challenge": [
+          16
+        ],
+        "of": [
+          17,
+          51,
+          93,
+          114,
+          133
+        ],
+        "robust": [
+          19,
+          107
+        ],
+        "molecular": [
+          20,
+          125
+        ],
+        "representations": [
+          21,
+          126
+        ],
+        "that": [
+          22,
+          104,
+          122
+        ],
+        "effectively": [
+          23
+        ],
+        "generalize": [
+          24
+        ],
+        "real-world": [
+          26
+        ],
+        "scenarios": [
+          27
+        ],
+        "to": [
+          28,
+          108,
+          129
+        ],
+        "novel": [
+          29
+        ],
+        "compounds": [
+          30
+        ],
+        "remains": [
+          31
+        ],
+        "an": [
+          32
+        ],
+        "elusive": [
+          33
+        ],
+        "unresolved": [
+          35
+        ],
+        "task.": [
+          36
+        ],
+        "This": [
+          37
+        ],
+        "study": [
+          38
+        ],
+        "examines": [
+          39
+        ],
+        "how": [
+          40,
+          81
+        ],
+        "atom-level": [
+          41,
+          84,
+          136
+        ],
+        "pretraining": [
+          42,
+          82,
+          137
+        ],
+        "with": [
+          43
+        ],
+        "quantum": [
+          44
+        ],
+        "mechanics": [
+          45
+        ],
+        "(QM)": [
+          46
+        ],
+        "data": [
+          47,
+          61
+        ],
+        "can": [
+          48
+        ],
+        "mitigate": [
+          49
+        ],
+        "violations": [
+          50
+        ],
+        "assumptions": [
+          52
+        ],
+        "regarding": [
+          53
+        ],
+        "distributional": [
+          55
+        ],
+        "similarity": [
+          56
+        ],
+        "between": [
+          57
+        ],
+        "training": [
+          58
+        ],
+        "test": [
+          60
+        ],
+        "therefore": [
+          63
+        ],
+        "improve": [
+          64
+        ],
+        "performance": [
+          65,
+          87
+        ],
+        "generalization": [
+          67
+        ],
+        "downstream": [
+          69
+        ],
+        "tasks.": [
+          70
+        ],
+        "In": [
+          71
+        ],
+        "public": [
+          73
+        ],
+        "dataset": [
+          74
+        ],
+        "Therapeutics": [
+          75
+        ],
+        "Data": [
+          76
+        ],
+        "Commons": [
+          77
+        ],
+        "(TDC),": [
+          78
+        ],
+        "we": [
+          79
+        ],
+        "show": [
+          80
+        ],
+        "on": [
+          83,
+          138
+        ],
+        "QM": [
+          85,
+          139
+        ],
+        "improves": [
+          86
+        ],
+        "overall": [
+          88
+        ],
+        "makes": [
+          90
+        ],
+        "activation": [
+          92
+        ],
+        "features": [
+          95
+        ],
+        "distributes": [
+          96
+        ],
+        "more": [
+          97,
+          106
+        ],
+        "Gaussian-like": [
+          98
+        ],
+        "which": [
+          99
+        ],
+        "results": [
+          100
+        ],
+        "a": [
+          102
+        ],
+        "representation": [
+          103
+        ],
+        "is": [
+          105,
+          118
+        ],
+        "distribution": [
+          109
+        ],
+        "shifts.": [
+          110
+        ],
+        "To": [
+          111
+        ],
+        "best": [
+          113
+        ],
+        "our": [
+          115
+        ],
+        "knowledge,": [
+          116
+        ],
+        "this": [
+          117
+        ],
+        "first": [
+          120
+        ],
+        "time": [
+          121
+        ],
+        "hidden": [
+          123
+        ],
+        "state": [
+          124
+        ],
+        "are": [
+          127
+        ],
+        "analyzed": [
+          128
+        ],
+        "compare": [
+          130
+        ],
+        "effects": [
+          132
+        ],
+        "molecule-level": [
+          134
+        ],
+        "data.": [
+          140
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5039286688",
+            "display_name": "Jose A. Arjona-Medina",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5033-4725",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5033-4725"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405282460",
+              "display_name": "Janssen Research & Development (United States)",
+              "ror": "https://ror.org/05wae1a98",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1330063522",
+                "https://openalex.org/I4405282460"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Arjona-Medina, Jose",
+          "raw_affiliation_strings": [
+            "Janssen Research & Development"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Janssen Research & Development",
+              "institution_ids": [
+                "https://openalex.org/I4405282460"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5091636547",
+            "display_name": "Нугманов Рамиль Ирекович",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8541-9681",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8541-9681"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I137982388",
+              "display_name": "Janssen (Belgium)",
+              "ror": "https://ror.org/04yzcpd71",
+              "country_code": "BE",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1330063522",
+                "https://openalex.org/I137982388"
+              ]
+            }
+          ],
+          "countries": [
+            "BE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nugmanov, Ramil",
+          "raw_affiliation_strings": [
+            "Janssen Pharmaceutica NV"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Janssen Pharmaceutica NV",
+              "institution_ids": [
+                "https://openalex.org/I137982388"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2024,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2405.14837",
+        "doi": "https://doi.org/10.48550/arxiv.2405.14837",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2405.14837",
+        "pdf_url": "https://arxiv.org/pdf/2405.14837",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "cited_by_count": 4
+    },
+    {
+      "id": "https://openalex.org/W4413224864",
+      "doi": "https://doi.org/10.1038/s42256-025-01087-7",
+      "title": "Kolmogorov–Arnold graph neural networks for molecular property prediction",
+      "display_name": "Kolmogorov–Arnold graph neural networks for molecular property prediction",
+      "abstract_inverted_index": {
+        "Graph": [
+          0
+        ],
+        "neural": [
+          1
+        ],
+        "networks": [
+          2,
+          21,
+          92
+        ],
+        "(GNNs)": [
+          3
+        ],
+        "have": [
+          4,
+          23
+        ],
+        "shown": [
+          5
+        ],
+        "remarkable": [
+          6
+        ],
+        "success": [
+          7
+        ],
+        "in": [
+          8,
+          15,
+          115
+        ],
+        "molecular": [
+          9,
+          104,
+          147
+        ],
+        "property": [
+          10
+        ],
+        "prediction": [
+          11,
+          119
+        ],
+        "as": [
+          12,
+          25
+        ],
+        "key": [
+          13
+        ],
+        "models": [
+          14,
+          126
+        ],
+        "geometric": [
+          16
+        ],
+        "deep": [
+          17
+        ],
+        "learning.": [
+          18
+        ],
+        "Meanwhile,": [
+          19
+        ],
+        "Kolmogorov–Arnold": [
+          20,
+          47
+        ],
+        "(KANs)": [
+          22
+        ],
+        "emerged": [
+          24
+        ],
+        "powerful": [
+          26,
+          142
+        ],
+        "alternatives": [
+          27
+        ],
+        "to": [
+          28,
+          75,
+          83
+        ],
+        "multi-layer": [
+          29
+        ],
+        "perceptrons,": [
+          30
+        ],
+        "offering": [
+          31
+        ],
+        "improved": [
+          32,
+          128
+        ],
+        "expressivity,": [
+          33
+        ],
+        "parameter": [
+          34
+        ],
+        "efficiency": [
+          35
+        ],
+        "and": [
+          36,
+          65,
+          79,
+          93,
+          100,
+          121,
+          143,
+          152
+        ],
+        "interpretability.": [
+          37
+        ],
+        "To": [
+          38
+        ],
+        "combine": [
+          39
+        ],
+        "the": [
+          40,
+          55
+        ],
+        "strengths": [
+          41
+        ],
+        "of": [
+          42,
+          59,
+          117
+        ],
+        "both": [
+          43,
+          118
+        ],
+        "frameworks,": [
+          44
+        ],
+        "we": [
+          45
+        ],
+        "propose": [
+          46
+        ],
+        "GNNs": [
+          48,
+          114
+        ],
+        "(KA-GNNs),": [
+          49
+        ],
+        "which": [
+          50
+        ],
+        "integrate": [
+          51
+        ],
+        "KAN": [
+          52,
+          74
+        ],
+        "modules": [
+          53
+        ],
+        "into": [
+          54
+        ],
+        "three": [
+          56
+        ],
+        "fundamental": [
+          57
+        ],
+        "components": [
+          58
+        ],
+        "GNNs:": [
+          60
+        ],
+        "node": [
+          61
+        ],
+        "embedding,": [
+          62
+        ],
+        "message": [
+          63
+        ],
+        "passing": [
+          64
+        ],
+        "readout.": [
+          66
+        ],
+        "We": [
+          67
+        ],
+        "further": [
+          68
+        ],
+        "introduce": [
+          69
+        ],
+        "Fourier-series-based": [
+          70
+        ],
+        "univariate": [
+          71
+        ],
+        "functions": [
+          72
+        ],
+        "within": [
+          73
+        ],
+        "enhance": [
+          76
+        ],
+        "function": [
+          77
+        ],
+        "approximation": [
+          78
+        ],
+        "provide": [
+          80
+        ],
+        "theoretical": [
+          81
+        ],
+        "analysis": [
+          82
+        ],
+        "support": [
+          84
+        ],
+        "their": [
+          85
+        ],
+        "expressiveness.": [
+          86
+        ],
+        "Two": [
+          87
+        ],
+        "architectural": [
+          88
+        ],
+        "variants,": [
+          89
+        ],
+        "KA-graph": [
+          90
+        ],
+        "convolutional": [
+          91
+        ],
+        "KA-augmented": [
+          94
+        ],
+        "graph": [
+          95
+        ],
+        "attention": [
+          96
+        ],
+        "networks,": [
+          97
+        ],
+        "are": [
+          98
+        ],
+        "developed": [
+          99
+        ],
+        "evaluated": [
+          101
+        ],
+        "across": [
+          102
+        ],
+        "seven": [
+          103
+        ],
+        "benchmarks.": [
+          105
+        ],
+        "Experimental": [
+          106
+        ],
+        "results": [
+          107
+        ],
+        "show": [
+          108
+        ],
+        "that": [
+          109,
+          138
+        ],
+        "KA-GNNs": [
+          110,
+          139
+        ],
+        "consistently": [
+          111
+        ],
+        "outperform": [
+          112
+        ],
+        "conventional": [
+          113
+        ],
+        "terms": [
+          116
+        ],
+        "accuracy": [
+          120
+        ],
+        "computational": [
+          122
+        ],
+        "efficiency.": [
+          123
+        ],
+        "Moreover,": [
+          124
+        ],
+        "our": [
+          125
+        ],
+        "exhibit": [
+          127
+        ],
+        "interpretability": [
+          129
+        ],
+        "by": [
+          130
+        ],
+        "highlighting": [
+          131
+        ],
+        "chemically": [
+          132
+        ],
+        "meaningful": [
+          133
+        ],
+        "substructures.": [
+          134
+        ],
+        "These": [
+          135
+        ],
+        "findings": [
+          136
+        ],
+        "demonstrate": [
+          137
+        ],
+        "offer": [
+          140
+        ],
+        "a": [
+          141
+        ],
+        "generalizable": [
+          144
+        ],
+        "framework": [
+          145
+        ],
+        "for": [
+          146
+        ],
+        "data": [
+          148
+        ],
+        "modelling,": [
+          149
+        ],
+        "drug": [
+          150
+        ],
+        "discovery": [
+          151
+        ],
+        "beyond.": [
+          153
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5091199678",
+            "display_name": "Longlong Li",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7390-3647",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7390-3647"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154099455",
+              "display_name": "Shandong University",
+              "ror": "https://ror.org/0207yh398",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154099455"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I172675005",
+              "display_name": "Nanyang Technological University",
+              "ror": "https://ror.org/02e7b5302",
+              "country_code": "SG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I172675005"
+              ]
+            }
+          ],
+          "countries": [
+            "CN",
+            "SG"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Longlong Li",
+          "raw_affiliation_strings": [
+            "Data Science Institute, Shandong University, Jinan, China",
+            "Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang Technological University, Singapore, Singapore",
+            "School of Mathematics, Shandong University, Jinan, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data Science Institute, Shandong University, Jinan, China",
+              "institution_ids": [
+                "https://openalex.org/I154099455"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang Technological University, Singapore, Singapore",
+              "institution_ids": [
+                "https://openalex.org/I172675005"
+              ]
+            },
+            {
+              "raw_affiliation_string": "School of Mathematics, Shandong University, Jinan, China",
+              "institution_ids": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Yipeng Zhang",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-2895-0220",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-2895-0220"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I172675005",
+              "display_name": "Nanyang Technological University",
+              "ror": "https://ror.org/02e7b5302",
+              "country_code": "SG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I172675005"
+              ]
+            }
+          ],
+          "countries": [
+            "SG"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yipeng Zhang",
+          "raw_affiliation_strings": [
+            "Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang Technological University, Singapore, Singapore"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0009-2895-0220",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang Technological University, Singapore, Singapore",
+              "institution_ids": [
+                "https://openalex.org/I172675005"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100399476",
+            "display_name": "Guanghui Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3730-5575",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3730-5575"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154099455",
+              "display_name": "Shandong University",
+              "ror": "https://ror.org/0207yh398",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Guanghui Wang",
+          "raw_affiliation_strings": [
+            "School of Mathematics, Shandong University, Jinan, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "School of Mathematics, Shandong University, Jinan, China",
+              "institution_ids": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5084610901",
+            "display_name": "Kelin Xia",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4183-0943",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4183-0943"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I172675005",
+              "display_name": "Nanyang Technological University",
+              "ror": "https://ror.org/02e7b5302",
+              "country_code": "SG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I172675005"
+              ]
+            }
+          ],
+          "countries": [
+            "SG"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Kelin Xia",
+          "raw_affiliation_strings": [
+            "Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang Technological University, Singapore, Singapore"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-4183-0943",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang Technological University, Singapore, Singapore",
+              "institution_ids": [
+                "https://openalex.org/I172675005"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "doi:10.1038/s42256-025-01087-7",
+        "doi": "https://doi.org/10.1038/s42256-025-01087-7",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s42256-025-01087-7",
+        "pdf_url": "https://www.nature.com/articles/s42256-025-01087-7.pdf",
+        "source": {
+          "id": "https://openalex.org/S2912241403",
+          "display_name": "Nature Machine Intelligence",
+          "issn_l": "2522-5839",
+          "issn": [
+            "2522-5839"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-2",
+            "ki-jl-3",
+            "norway-2",
+            "poland-20",
+            "russia-white-list-1",
+            "vabb-shw",
+            "xinrui-top"
+          ],
+          "host_organization": "https://openalex.org/P4310319908",
+          "host_organization_name": "Nature Portfolio",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319908",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Nature Portfolio",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Nature Machine Intelligence",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 204
+    },
+    {
+      "id": "https://openalex.org/W4210313485",
+      "doi": "https://doi.org/10.1093/bioinformatics/btac039",
+      "title": "Cross-dependent graph neural networks for molecular property prediction",
+      "display_name": "Cross-dependent graph neural networks for molecular property prediction",
+      "abstract_inverted_index": {
+        "MOTIVATION:": [
+          0
+        ],
+        "The": [
+          1,
+          135,
+          197
+        ],
+        "crux": [
+          2
+        ],
+        "of": [
+          3,
+          12,
+          39,
+          120,
+          132,
+          148,
+          154,
+          178,
+          192
+        ],
+        "molecular": [
+          4,
+          22,
+          85
+        ],
+        "property": [
+          5
+        ],
+        "prediction": [
+          6
+        ],
+        "is": [
+          7,
+          18,
+          91,
+          97,
+          138
+        ],
+        "to": [
+          8,
+          19,
+          47,
+          69,
+          109,
+          128
+        ],
+        "generate": [
+          9
+        ],
+        "meaningful": [
+          10
+        ],
+        "representations": [
+          11
+        ],
+        "the": [
+          13,
+          21,
+          36,
+          63,
+          94,
+          100,
+          117,
+          146,
+          149,
+          168,
+          179,
+          189
+        ],
+        "molecules.": [
+          14
+        ],
+        "One": [
+          15
+        ],
+        "promising": [
+          16
+        ],
+        "route": [
+          17
+        ],
+        "exploit": [
+          20,
+          48
+        ],
+        "graph": [
+          23,
+          26
+        ],
+        "structure": [
+          24
+        ],
+        "through": [
+          25
+        ],
+        "neural": [
+          27
+        ],
+        "networks": [
+          28
+        ],
+        "(GNNs).": [
+          29
+        ],
+        "Both": [
+          30
+        ],
+        "atoms": [
+          31,
+          78
+        ],
+        "and": [
+          32,
+          52,
+          79,
+          93,
+          199
+        ],
+        "bonds": [
+          33,
+          80
+        ],
+        "significantly": [
+          34
+        ],
+        "affect": [
+          35
+        ],
+        "chemical": [
+          37
+        ],
+        "properties": [
+          38
+        ],
+        "a": [
+          40,
+          71,
+          124
+        ],
+        "molecule,": [
+          41
+        ],
+        "so": [
+          42
+        ],
+        "an": [
+          43
+        ],
+        "expressive": [
+          44,
+          118
+        ],
+        "model": [
+          45,
+          151
+        ],
+        "ought": [
+          46
+        ],
+        "both": [
+          49,
+          77
+        ],
+        "node": [
+          50,
+          180
+        ],
+        "(atom)": [
+          51
+        ],
+        "edge": [
+          53
+        ],
+        "(bond)": [
+          54
+        ],
+        "information": [
+          55,
+          130
+        ],
+        "simultaneously.": [
+          56
+        ],
+        "Inspired": [
+          57
+        ],
+        "by": [
+          58
+        ],
+        "this": [
+          59,
+          202
+        ],
+        "observation,": [
+          60
+        ],
+        "we": [
+          61,
+          122
+        ],
+        "explore": [
+          62
+        ],
+        "multi-view": [
+          64
+        ],
+        "modeling": [
+          65
+        ],
+        "with": [
+          66,
+          184
+        ],
+        "GNN": [
+          67
+        ],
+        "(MVGNN)": [
+          68
+        ],
+        "form": [
+          70
+        ],
+        "novel": [
+          72
+        ],
+        "paralleled": [
+          73
+        ],
+        "framework,": [
+          74
+        ],
+        "which": [
+          75,
+          187
+        ],
+        "considers": [
+          76
+        ],
+        "equally": [
+          81
+        ],
+        "important": [
+          82
+        ],
+        "when": [
+          83
+        ],
+        "learning": [
+          84
+        ],
+        "representations.": [
+          86
+        ],
+        "In": [
+          87
+        ],
+        "specific,": [
+          88
+        ],
+        "one": [
+          89
+        ],
+        "view": [
+          90,
+          96
+        ],
+        "atom-central": [
+          92
+        ],
+        "other": [
+          95
+        ],
+        "bond-central,": [
+          98
+        ],
+        "then": [
+          99
+        ],
+        "two": [
+          101
+        ],
+        "views": [
+          102
+        ],
+        "are": [
+          103,
+          182,
+          204,
+          214
+        ],
+        "circulated": [
+          104
+        ],
+        "via": [
+          105
+        ],
+        "specifically": [
+          106
+        ],
+        "designed": [
+          107
+        ],
+        "components": [
+          108
+        ],
+        "enable": [
+          110
+        ],
+        "more": [
+          111
+        ],
+        "accurate": [
+          112
+        ],
+        "predictions.": [
+          113
+        ],
+        "To": [
+          114
+        ],
+        "further": [
+          115
+        ],
+        "enhance": [
+          116,
+          129
+        ],
+        "power": [
+          119,
+          191
+        ],
+        "MVGNN,": [
+          121
+        ],
+        "propose": [
+          123
+        ],
+        "cross-dependent": [
+          125
+        ],
+        "message-passing": [
+          126
+        ],
+        "scheme": [
+          127
+        ],
+        "communication": [
+          131
+        ],
+        "different": [
+          133
+        ],
+        "views.": [
+          134
+        ],
+        "overall": [
+          136
+        ],
+        "framework": [
+          137
+        ],
+        "termed": [
+          139
+        ],
+        "as": [
+          140
+        ],
+        "CD-MVGNN.": [
+          141,
+          193
+        ],
+        "RESULTS:": [
+          142
+        ],
+        "We": [
+          143
+        ],
+        "theoretically": [
+          144
+        ],
+        "justify": [
+          145
+        ],
+        "expressiveness": [
+          147
+        ],
+        "proposed": [
+          150
+        ],
+        "in": [
+          152,
+          206
+        ],
+        "terms": [
+          153
+        ],
+        "distinguishing": [
+          155
+        ],
+        "non-isomorphism": [
+          156
+        ],
+        "graphs.": [
+          157
+        ],
+        "Extensive": [
+          158
+        ],
+        "experiments": [
+          159
+        ],
+        "demonstrate": [
+          160
+        ],
+        "that": [
+          161
+        ],
+        "CD-MVGNN": [
+          162
+        ],
+        "achieves": [
+          163
+        ],
+        "remarkably": [
+          164
+        ],
+        "superior": [
+          165
+        ],
+        "performance": [
+          166
+        ],
+        "over": [
+          167
+        ],
+        "state-of-the-art": [
+          169
+        ],
+        "models": [
+          170
+        ],
+        "on": [
+          171
+        ],
+        "various": [
+          172
+        ],
+        "challenging": [
+          173
+        ],
+        "benchmarks.": [
+          174
+        ],
+        "Meanwhile,": [
+          175
+        ],
+        "visualization": [
+          176
+        ],
+        "results": [
+          177
+        ],
+        "importance": [
+          181
+        ],
+        "consistent": [
+          183
+        ],
+        "prior": [
+          185
+        ],
+        "knowledge,": [
+          186
+        ],
+        "confirms": [
+          188
+        ],
+        "interpretability": [
+          190
+        ],
+        "AVAILABILITY": [
+          194
+        ],
+        "AND": [
+          195
+        ],
+        "IMPLEMENTATION:": [
+          196
+        ],
+        "code": [
+          198
+        ],
+        "data": [
+          200,
+          213
+        ],
+        "underlying": [
+          201
+        ],
+        "work": [
+          203
+        ],
+        "available": [
+          205,
+          215
+        ],
+        "GitHub": [
+          207
+        ],
+        "at": [
+          208,
+          216
+        ],
+        "https://github.com/uta-smile/CD-MVGNN.": [
+          209
+        ],
+        "SUPPLEMENTARY": [
+          210
+        ],
+        "INFORMATION:": [
+          211
+        ],
+        "Supplementary": [
+          212
+        ],
+        "Bioinformatics": [
+          217
+        ],
+        "online.": [
+          218
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5078917190",
+            "display_name": "Hehuan Ma",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5971-0053",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5971-0053"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I189196454",
+              "display_name": "The University of Texas at Arlington",
+              "ror": "https://ror.org/019kgqr73",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I189196454"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hehuan Ma",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, University of Texas at Arlington , Arlington 76019, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-5971-0053",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, University of Texas at Arlington , Arlington 76019, USA",
+              "institution_ids": [
+                "https://openalex.org/I189196454"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5045777220",
+            "display_name": "Yatao Bian",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2368-4084",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2368-4084"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2250653659",
+              "display_name": "Tencent (China)",
+              "ror": "https://ror.org/00hhjss72",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yatao Bian",
+          "raw_affiliation_strings": [
+            "AI Lab, Tencent , Shenzhen 518057, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "AI Lab, Tencent , Shenzhen 518057, China",
+              "institution_ids": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100767600",
+            "display_name": "Yu Rong",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7387-302X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7387-302X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2250653659",
+              "display_name": "Tencent (China)",
+              "ror": "https://ror.org/00hhjss72",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yu Rong",
+          "raw_affiliation_strings": [
+            "AI Lab, Tencent , Shenzhen 518057, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "AI Lab, Tencent , Shenzhen 518057, China",
+              "institution_ids": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5032642601",
+            "display_name": "Wenbing Huang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2566-4159",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2566-4159"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I99065089",
+              "display_name": "Tsinghua University",
+              "ror": "https://ror.org/03cve4549",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Wenbing Huang",
+          "raw_affiliation_strings": [
+            "Institute for AI Industry Research, Tsinghua University , Beijing 100084, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute for AI Industry Research, Tsinghua University , Beijing 100084, China",
+              "institution_ids": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5005345630",
+            "display_name": "Tingyang Xu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8487-9045",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8487-9045"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2250653659",
+              "display_name": "Tencent (China)",
+              "ror": "https://ror.org/00hhjss72",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tingyang Xu",
+          "raw_affiliation_strings": [
+            "AI Lab, Tencent , Shenzhen 518057, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "AI Lab, Tencent , Shenzhen 518057, China",
+              "institution_ids": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5007120124",
+            "display_name": "Weiyang Xie",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2250653659",
+              "display_name": "Tencent (China)",
+              "ror": "https://ror.org/00hhjss72",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Weiyang Xie",
+          "raw_affiliation_strings": [
+            "AI Lab, Tencent , Shenzhen 518057, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "AI Lab, Tencent , Shenzhen 518057, China",
+              "institution_ids": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068720367",
+            "display_name": "Geyan Ye",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2250653659",
+              "display_name": "Tencent (China)",
+              "ror": "https://ror.org/00hhjss72",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Geyan Ye",
+          "raw_affiliation_strings": [
+            "AI Lab, Tencent , Shenzhen 518057, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "AI Lab, Tencent , Shenzhen 518057, China",
+              "institution_ids": [
+                "https://openalex.org/I2250653659"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5068865316",
+            "display_name": "Junzhou Huang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9548-1227",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9548-1227"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I189196454",
+              "display_name": "The University of Texas at Arlington",
+              "ror": "https://ror.org/019kgqr73",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I189196454"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Junzhou Huang",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, University of Texas at Arlington , Arlington 76019, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, University of Texas at Arlington , Arlington 76019, USA",
+              "institution_ids": [
+                "https://openalex.org/I189196454"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2022,
+      "primary_location": {
+        "id": "doi:10.1093/bioinformatics/btac039",
+        "doi": "https://doi.org/10.1093/bioinformatics/btac039",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1093/bioinformatics/btac039",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S52395412",
+          "display_name": "Bioinformatics",
+          "issn_l": "1367-4803",
+          "issn": [
+            "1367-4803",
+            "1367-4811"
+          ],
+          "is_oa": false,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a",
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-a",
+            "cwts-core",
+            "doaj",
+            "dongbi-b",
+            "doyens",
+            "jufo-3",
+            "ki-jl-2",
+            "medline",
+            "norway-2",
+            "oarl",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310311648",
+          "host_organization_name": "Oxford University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311648",
+            "https://openalex.org/P4310311647"
+          ],
+          "host_organization_lineage_names": [
+            "Oxford University Press",
+            "University of Oxford"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Bioinformatics",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 148
+    },
+    {
+      "id": "https://openalex.org/W4309258819",
+      "doi": "https://doi.org/10.1016/j.patter.2022.100628",
+      "title": "Quantitative evaluation of explainable graph neural networks for molecular property prediction",
+      "display_name": "Quantitative evaluation of explainable graph neural networks for molecular property prediction",
+      "abstract_inverted_index": {
+        "Graph": [
+          0
+        ],
+        "neural": [
+          1
+        ],
+        "networks": [
+          2
+        ],
+        "(GNNs)": [
+          3
+        ],
+        "have": [
+          4,
+          35,
+          64
+        ],
+        "received": [
+          5
+        ],
+        "increasing": [
+          6
+        ],
+        "attention": [
+          7
+        ],
+        "because": [
+          8
+        ],
+        "of": [
+          9,
+          24,
+          57,
+          98,
+          145
+        ],
+        "their": [
+          10,
+          22
+        ],
+        "expressive": [
+          11
+        ],
+        "power": [
+          12
+        ],
+        "on": [
+          13,
+          87
+        ],
+        "topological": [
+          14
+        ],
+        "data,": [
+          15
+        ],
+        "but": [
+          16
+        ],
+        "they": [
+          17
+        ],
+        "are": [
+          18,
+          41
+        ],
+        "still": [
+          19
+        ],
+        "criticized": [
+          20
+        ],
+        "for": [
+          21,
+          114
+        ],
+        "lack": [
+          23,
+          56
+        ],
+        "interpretability.": [
+          25
+        ],
+        "To": [
+          26
+        ],
+        "interpret": [
+          27
+        ],
+        "GNN": [
+          28,
+          89
+        ],
+        "models,": [
+          29
+        ],
+        "explainable": [
+          30
+        ],
+        "artificial": [
+          31
+        ],
+        "intelligence": [
+          32
+        ],
+        "(XAI)": [
+          33
+        ],
+        "methods": [
+          34,
+          40,
+          86,
+          107
+        ],
+        "been": [
+          36
+        ],
+        "developed.": [
+          37
+        ],
+        "However,": [
+          38
+        ],
+        "these": [
+          39
+        ],
+        "limited": [
+          42
+        ],
+        "to": [
+          43,
+          54,
+          128,
+          133
+        ],
+        "qualitative": [
+          44
+        ],
+        "analyses": [
+          45
+        ],
+        "without": [
+          46
+        ],
+        "quantitative": [
+          47
+        ],
+        "assessments": [
+          48
+        ],
+        "from": [
+          49
+        ],
+        "the": [
+          50,
+          79,
+          119,
+          123,
+          139,
+          143
+        ],
+        "real-world": [
+          51
+        ],
+        "datasets": [
+          52
+        ],
+        "due": [
+          53
+        ],
+        "a": [
+          55
+        ],
+        "ground": [
+          58
+        ],
+        "truths.": [
+          59
+        ],
+        "In": [
+          60
+        ],
+        "this": [
+          61
+        ],
+        "study,": [
+          62
+        ],
+        "we": [
+          63,
+          81
+        ],
+        "established": [
+          65
+        ],
+        "five": [
+          66
+        ],
+        "XAI-specific": [
+          67
+        ],
+        "molecular": [
+          68,
+          135
+        ],
+        "property": [
+          69,
+          136
+        ],
+        "benchmarks,": [
+          70
+        ],
+        "including": [
+          71
+        ],
+        "two": [
+          72
+        ],
+        "synthetic": [
+          73
+        ],
+        "and": [
+          74,
+          91,
+          111,
+          138
+        ],
+        "three": [
+          75
+        ],
+        "experimental": [
+          76
+        ],
+        "datasets.": [
+          77
+        ],
+        "Through": [
+          78
+        ],
+        "datasets,": [
+          80
+        ],
+        "quantitatively": [
+          82
+        ],
+        "assessed": [
+          83
+        ],
+        "six": [
+          84
+        ],
+        "XAI": [
+          85,
+          106
+        ],
+        "four": [
+          88
+        ],
+        "models": [
+          90
+        ],
+        "made": [
+          92
+        ],
+        "comparisons": [
+          93
+        ],
+        "with": [
+          94,
+          142
+        ],
+        "seven": [
+          95
+        ],
+        "medicinal": [
+          96,
+          115
+        ],
+        "chemists": [
+          97,
+          116
+        ],
+        "different": [
+          99
+        ],
+        "experience": [
+          100
+        ],
+        "levels.": [
+          101
+        ],
+        "The": [
+          102
+        ],
+        "results": [
+          103
+        ],
+        "demonstrated": [
+          104
+        ],
+        "that": [
+          105
+        ],
+        "could": [
+          108
+        ],
+        "deliver": [
+          109
+        ],
+        "reliable": [
+          110
+        ],
+        "informative": [
+          112
+        ],
+        "answers": [
+          113
+        ],
+        "in": [
+          117
+        ],
+        "identifying": [
+          118
+        ],
+        "key": [
+          120
+        ],
+        "substructures.": [
+          121
+        ],
+        "Moreover,": [
+          122
+        ],
+        "identified": [
+          124
+        ],
+        "substructures": [
+          125
+        ],
+        "were": [
+          126
+        ],
+        "shown": [
+          127
+        ],
+        "complement": [
+          129
+        ],
+        "existing": [
+          130
+        ],
+        "classical": [
+          131
+        ],
+        "fingerprints": [
+          132
+        ],
+        "improve": [
+          134
+        ],
+        "predictions,": [
+          137
+        ],
+        "improvements": [
+          140
+        ],
+        "increased": [
+          141
+        ],
+        "growth": [
+          144
+        ],
+        "training": [
+          146
+        ],
+        "data.": [
+          147
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5015329746",
+            "display_name": "Jiahua Rao",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6840-8198",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6840-8198"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I157773358",
+              "display_name": "Sun Yat-sen University",
+              "ror": "https://ror.org/0064kty71",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jiahua Rao",
+          "raw_affiliation_strings": [
+            "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China",
+              "institution_ids": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5075817762",
+            "display_name": "Shuangjia Zheng",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9747-4285",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9747-4285"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I157773358",
+              "display_name": "Sun Yat-sen University",
+              "ror": "https://ror.org/0064kty71",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shuangjia Zheng",
+          "raw_affiliation_strings": [
+            "Galixir Technologies, Ltd., Beijing 100000, China",
+            "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Galixir Technologies, Ltd., Beijing 100000, China",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China",
+              "institution_ids": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101633465",
+            "display_name": "Yutong Lu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5315-3375",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5315-3375",
+              "https://orcid.org/0009-0009-3457-0451"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I157773358",
+              "display_name": "Sun Yat-sen University",
+              "ror": "https://ror.org/0064kty71",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yutong Lu",
+          "raw_affiliation_strings": [
+            "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China",
+              "institution_ids": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5023539493",
+            "display_name": "Yuedong Yang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6782-2813",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6782-2813"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I157773358",
+              "display_name": "Sun Yat-sen University",
+              "ror": "https://ror.org/0064kty71",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Yuedong Yang",
+          "raw_affiliation_strings": [
+            "Key Laboratory of Machine Intelligence and Advanced Computing (Sun Yat-sen University), Ministry of Education, Guangzhou 510000, China",
+            "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Key Laboratory of Machine Intelligence and Advanced Computing (Sun Yat-sen University), Ministry of Education, Guangzhou 510000, China",
+              "institution_ids": [
+                "https://openalex.org/I157773358"
+              ]
+            },
+            {
+              "raw_affiliation_string": "School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou 510000, China",
+              "institution_ids": [
+                "https://openalex.org/I157773358"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2022,
+      "primary_location": {
+        "id": "doi:10.1016/j.patter.2022.100628",
+        "doi": "https://doi.org/10.1016/j.patter.2022.100628",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1016/j.patter.2022.100628",
+        "pdf_url": "https://www.cell.com/article/S2666389922002604/pdf",
+        "source": {
+          "id": "https://openalex.org/S4210198061",
+          "display_name": "Patterns",
+          "issn_l": "2666-3899",
+          "issn": [
+            "2666-3899"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "dongbi-b",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "poland-20",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Patterns",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 130
+    },
+    {
+      "id": "https://openalex.org/W3041085747",
+      "doi": "https://doi.org/10.1145/3394486.3403117",
+      "title": "ASGN: An Active Semi-supervised Graph Neural Network for Molecular Property Prediction",
+      "display_name": "ASGN: An Active Semi-supervised Graph Neural Network for Molecular Property Prediction",
+      "abstract_inverted_index": {
+        "Molecular": [
+          0
+        ],
+        "property": [
+          1,
+          33,
+          89,
+          150
+        ],
+        "prediction": [
+          2,
+          151
+        ],
+        "(e.g.,": [
+          3
+        ],
+        "energy)": [
+          4
+        ],
+        "is": [
+          5,
+          45,
+          52,
+          71
+        ],
+        "an": [
+          6
+        ],
+        "essential": [
+          7
+        ],
+        "problem": [
+          8,
+          22
+        ],
+        "in": [
+          9,
+          27,
+          58,
+          143,
+          169
+        ],
+        "chemistry": [
+          10
+        ],
+        "and": [
+          11,
+          82,
+          88,
+          108,
+          139
+        ],
+        "biology.": [
+          12
+        ],
+        "Unfortunately,": [
+          13
+        ],
+        "many": [
+          14
+        ],
+        "supervised": [
+          15
+        ],
+        "learning": [
+          16,
+          63,
+          126,
+          157,
+          167
+        ],
+        "methods": [
+          17
+        ],
+        "usually": [
+          18
+        ],
+        "suffer": [
+          19
+        ],
+        "from": [
+          20,
+          136
+        ],
+        "the": [
+          21,
+          28,
+          55,
+          74,
+          84,
+          118,
+          144,
+          156,
+          179,
+          194
+        ],
+        "of": [
+          23,
+          69,
+          78,
+          171,
+          197
+        ],
+        "scarce": [
+          24
+        ],
+        "labeled": [
+          25,
+          107
+        ],
+        "molecules": [
+          26,
+          57,
+          70
+        ],
+        "chemical": [
+          29
+        ],
+        "space,": [
+          30
+        ],
+        "where": [
+          31
+        ],
+        "such": [
+          32
+        ],
+        "labels": [
+          34
+        ],
+        "are": [
+          35
+        ],
+        "generally": [
+          36
+        ],
+        "obtained": [
+          37
+        ],
+        "by": [
+          38,
+          104
+        ],
+        "Density": [
+          39
+        ],
+        "Functional": [
+          40
+        ],
+        "Theory": [
+          41
+        ],
+        "(DFT)": [
+          42
+        ],
+        "calculation": [
+          43
+        ],
+        "which": [
+          44
+        ],
+        "extremely": [
+          46
+        ],
+        "computational": [
+          47
+        ],
+        "costly.": [
+          48
+        ],
+        "An": [
+          49
+        ],
+        "effective": [
+          50
+        ],
+        "solution": [
+          51
+        ],
+        "to": [
+          53,
+          128,
+          153,
+          174
+        ],
+        "incorporate": [
+          54
+        ],
+        "unlabeled": [
+          56,
+          109
+        ],
+        "a": [
+          59,
+          94,
+          114,
+          123,
+          164
+        ],
+        "semi-supervised": [
+          60,
+          64,
+          125
+        ],
+        "fashion.": [
+          61
+        ],
+        "However,": [
+          62
+        ],
+        "representation": [
+          65,
+          76,
+          87,
+          131
+        ],
+        "for": [
+          66
+        ],
+        "large": [
+          67
+        ],
+        "amounts": [
+          68
+        ],
+        "challenging,": [
+          72
+        ],
+        "including": [
+          73
+        ],
+        "joint": [
+          75
+        ],
+        "issue": [
+          77
+        ],
+        "both": [
+          79,
+          106
+        ],
+        "molecular": [
+          80,
+          137,
+          140,
+          172
+        ],
+        "essence": [
+          81
+        ],
+        "structure,": [
+          83
+        ],
+        "conflict": [
+          85
+        ],
+        "between": [
+          86
+        ],
+        "leaning.": [
+          90
+        ],
+        "Here": [
+          91
+        ],
+        "we": [
+          92,
+          121,
+          147,
+          162
+        ],
+        "propose": [
+          93,
+          122
+        ],
+        "novel": [
+          95,
+          124,
+          165
+        ],
+        "framework": [
+          96,
+          181
+        ],
+        "called": [
+          97
+        ],
+        "Active": [
+          98
+        ],
+        "Semi-supervised": [
+          99
+        ],
+        "Graph": [
+          100
+        ],
+        "Neural": [
+          101
+        ],
+        "Network": [
+          102
+        ],
+        "(ASGN)": [
+          103
+        ],
+        "incorporating": [
+          105
+        ],
+        "molecules.": [
+          110
+        ],
+        "Specifically,": [
+          111
+        ],
+        "ASGN": [
+          112,
+          199
+        ],
+        "adopts": [
+          113
+        ],
+        "teacher-student": [
+          115
+        ],
+        "framework.": [
+          116,
+          200
+        ],
+        "In": [
+          117
+        ],
+        "teacher": [
+          119
+        ],
+        "model,": [
+          120,
+          146
+        ],
+        "method": [
+          127
+        ],
+        "learn": [
+          129
+        ],
+        "general": [
+          130
+        ],
+        "that": [
+          132
+        ],
+        "jointly": [
+          133
+        ],
+        "exploits": [
+          134
+        ],
+        "information": [
+          135
+        ],
+        "structure": [
+          138
+        ],
+        "distribution.": [
+          141
+        ],
+        "Then": [
+          142
+        ],
+        "student": [
+          145
+        ],
+        "target": [
+          148
+        ],
+        "at": [
+          149
+        ],
+        "task": [
+          152
+        ],
+        "deal": [
+          154
+        ],
+        "with": [
+          155
+        ],
+        "loss": [
+          158
+        ],
+        "conflict.": [
+          159
+        ],
+        "At": [
+          160
+        ],
+        "last,": [
+          161
+        ],
+        "proposed": [
+          163
+        ],
+        "active": [
+          166
+        ],
+        "strategy": [
+          168
+        ],
+        "terms": [
+          170
+        ],
+        "diversities": [
+          173
+        ],
+        "select": [
+          175
+        ],
+        "informative": [
+          176
+        ],
+        "data": [
+          177
+        ],
+        "during": [
+          178
+        ],
+        "whole": [
+          180
+        ],
+        "learning.": [
+          182
+        ],
+        "We": [
+          183
+        ],
+        "conduct": [
+          184
+        ],
+        "extensive": [
+          185
+        ],
+        "experiments": [
+          186
+        ],
+        "on": [
+          187
+        ],
+        "several": [
+          188
+        ],
+        "public": [
+          189
+        ],
+        "datasets.": [
+          190
+        ],
+        "Experimental": [
+          191
+        ],
+        "results": [
+          192
+        ],
+        "show": [
+          193
+        ],
+        "remarkable": [
+          195
+        ],
+        "performance": [
+          196
+        ],
+        "our": [
+          198
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5058532195",
+            "display_name": "Zhongkai Hao",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhongkai Hao",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Chengqiang Lu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Chengqiang Lu",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085496384",
+            "display_name": "Zhenya Huang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1661-0420",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1661-0420"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhenya Huang",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Hao Wang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hao Wang",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5090943765",
+            "display_name": "Zheyuan Hu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0116-9874",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0116-9874"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zheyuan Hu",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Qi Liu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Qi Liu",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Enhong Chen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I126520041",
+              "display_name": "University of Science and Technology of China",
+              "ror": "https://ror.org/04c4dkn09",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I126520041",
+                "https://openalex.org/I19820366"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Enhong Chen",
+          "raw_affiliation_strings": [
+            "University of Science and Technology of China, Hefei, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Science and Technology of China, Hefei, China",
+              "institution_ids": [
+                "https://openalex.org/I126520041"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5074482769",
+            "display_name": "Chee‐Kong Lee",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1471-0989",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1471-0989"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Cheekong Lee",
+          "raw_affiliation_strings": [
+            "Tencent America, Palo Alto, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tencent America, Palo Alto, CA, USA",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "publication_year": 2020,
+      "primary_location": {
+        "id": "doi:10.1145/3394486.3403117",
+        "doi": "https://doi.org/10.1145/3394486.3403117",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1145/3394486.3403117",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363608767",
+          "display_name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 196
+    },
+    {
+      "id": "https://openalex.org/W3138215796",
+      "doi": "https://doi.org/10.1109/bigdata50022.2020.9378060",
+      "title": "Graph Neural Network Architecture Search for Molecular Property Prediction",
+      "display_name": "Graph Neural Network Architecture Search for Molecular Property Prediction",
+      "abstract_inverted_index": {
+        "Predicting": [
+          0
+        ],
+        "the": [
+          1,
+          19,
+          22,
+          36,
+          68,
+          85,
+          113,
+          141,
+          155,
+          160,
+          163,
+          175,
+          182,
+          195
+        ],
+        "properties": [
+          2,
+          143
+        ],
+        "of": [
+          3,
+          21,
+          28,
+          72,
+          84,
+          117,
+          134,
+          144,
+          162
+        ],
+        "a": [
+          4,
+          10,
+          75,
+          93,
+          130
+        ],
+        "molecule": [
+          5,
+          41
+        ],
+        "from": [
+          6,
+          35,
+          154,
+          174
+        ],
+        "its": [
+          7
+        ],
+        "structure": [
+          8,
+          42
+        ],
+        "is": [
+          9,
+          92,
+          184
+        ],
+        "challenging": [
+          11
+        ],
+        "task.": [
+          12
+        ],
+        "Recently,": [
+          13
+        ],
+        "deep": [
+          14
+        ],
+        "learning": [
+          15
+        ],
+        "methods": [
+          16
+        ],
+        "have": [
+          17,
+          59
+        ],
+        "improved": [
+          18
+        ],
+        "state": [
+          20
+        ],
+        "art": [
+          23
+        ],
+        "for": [
+          24,
+          74,
+          119
+        ],
+        "this": [
+          25
+        ],
+        "task": [
+          26
+        ],
+        "because": [
+          27
+        ],
+        "their": [
+          29
+        ],
+        "ability": [
+          30
+        ],
+        "to": [
+          31,
+          63,
+          96,
+          111,
+          139,
+          186
+        ],
+        "learn": [
+          32
+        ],
+        "useful": [
+          33
+        ],
+        "features": [
+          34
+        ],
+        "given": [
+          37,
+          76
+        ],
+        "data.": [
+          38
+        ],
+        "By": [
+          39
+        ],
+        "treating": [
+          40
+        ],
+        "as": [
+          43,
+          51
+        ],
+        "graphs,": [
+          44
+        ],
+        "where": [
+          45
+        ],
+        "atoms": [
+          46
+        ],
+        "and": [
+          47,
+          53,
+          70,
+          82,
+          115,
+          150,
+          193
+        ],
+        "bonds": [
+          48
+        ],
+        "are": [
+          49
+        ],
+        "modeled": [
+          50
+        ],
+        "nodes": [
+          52
+        ],
+        "edges,": [
+          54
+        ],
+        "graph": [
+          55
+        ],
+        "neural": [
+          56,
+          99,
+          136
+        ],
+        "networks": [
+          57,
+          137
+        ],
+        "(GNNs)": [
+          58
+        ],
+        "been": [
+          60
+        ],
+        "widely": [
+          61
+        ],
+        "used": [
+          62
+        ],
+        "predict": [
+          64,
+          140
+        ],
+        "molecular": [
+          65,
+          120,
+          142,
+          190
+        ],
+        "properties.": [
+          66
+        ],
+        "However,": [
+          67
+        ],
+        "design": [
+          69,
+          81,
+          114
+        ],
+        "development": [
+          71,
+          116
+        ],
+        "GNNs": [
+          73,
+          118,
+          173
+        ],
+        "dataset": [
+          77
+        ],
+        "rely": [
+          78
+        ],
+        "on": [
+          79
+        ],
+        "labor-intensive": [
+          80
+        ],
+        "tuning": [
+          83
+        ],
+        "network": [
+          86,
+          100
+        ],
+        "architectures.": [
+          87
+        ],
+        "Neural": [
+          88
+        ],
+        "architecture": [
+          89,
+          183
+        ],
+        "search": [
+          90
+        ],
+        "(NAS)": [
+          91
+        ],
+        "promising": [
+          94
+        ],
+        "approach": [
+          95,
+          110,
+          197
+        ],
+        "discover": [
+          97
+        ],
+        "high-performing": [
+          98
+        ],
+        "architectures": [
+          101
+        ],
+        "automatically.": [
+          102
+        ],
+        "To": [
+          103
+        ],
+        "that": [
+          104,
+          180,
+          194
+        ],
+        "end,": [
+          105
+        ],
+        "we": [
+          106
+        ],
+        "develop": [
+          107
+        ],
+        "an": [
+          108
+        ],
+        "NAS": [
+          109
+        ],
+        "automate": [
+          112
+        ],
+        "property": [
+          121,
+          191
+        ],
+        "prediction.": [
+          122
+        ],
+        "Specifically,": [
+          123
+        ],
+        "w": [
+          124
+        ],
+        "e": [
+          125
+        ],
+        "f": [
+          126
+        ],
+        "ocus": [
+          127
+        ],
+        "o": [
+          128
+        ],
+        "n": [
+          129
+        ],
+        "utomated": [
+          131
+        ],
+        "d": [
+          132
+        ],
+        "evelopment": [
+          133
+        ],
+        "message-passing": [
+          135
+        ],
+        "(MPNNs)": [
+          138
+        ],
+        "small": [
+          145
+        ],
+        "molecules": [
+          146
+        ],
+        "in": [
+          147,
+          189
+        ],
+        "quantum": [
+          148
+        ],
+        "mechanics": [
+          149
+        ],
+        "physical": [
+          151
+        ],
+        "chemistry": [
+          152
+        ],
+        "datasets": [
+          153
+        ],
+        "MoleculeNet": [
+          156,
+          176
+        ],
+        "benchmark.": [
+          157,
+          177
+        ],
+        "We": [
+          158,
+          178
+        ],
+        "demonstrate": [
+          159,
+          179
+        ],
+        "superiority": [
+          161
+        ],
+        "automatically": [
+          164,
+          201
+        ],
+        "discovered": [
+          165
+        ],
+        "MPNNs": [
+          166
+        ],
+        "by": [
+          167
+        ],
+        "comparing": [
+          168
+        ],
+        "them": [
+          169
+        ],
+        "with": [
+          170,
+          202
+        ],
+        "manually": [
+          171
+        ],
+        "designed": [
+          172
+        ],
+        "customizing": [
+          181
+        ],
+        "critical": [
+          185
+        ],
+        "enhancing": [
+          187
+        ],
+        "performance": [
+          188
+        ],
+        "prediction": [
+          192
+        ],
+        "proposed": [
+          196
+        ],
+        "can": [
+          198
+        ],
+        "perform": [
+          199
+        ],
+        "customization": [
+          200
+        ],
+        "minimal": [
+          203
+        ],
+        "manual": [
+          204
+        ],
+        "effort.": [
+          205
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5034257809",
+            "display_name": "Shengli Jiang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5421-5803",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5421-5803"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I135310074",
+              "display_name": "University of Wisconsin–Madison",
+              "ror": "https://ror.org/01y2jtd41",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I135310074"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shengli Jiang",
+          "raw_affiliation_strings": [
+            "Department of Chemical and Biological Engineering, University of Wisconsin — Madison, Madison, WI, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Chemical and Biological Engineering, University of Wisconsin — Madison, Madison, WI, USA",
+              "institution_ids": [
+                "https://openalex.org/I135310074"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5068721920",
+            "display_name": "Prasanna Balaprakash",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0292-5715",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0292-5715"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1282105669",
+              "display_name": "Argonne National Laboratory",
+              "ror": "https://ror.org/05gvnxz63",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1282105669",
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I39565521",
+                "https://openalex.org/I40347166"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4390039261",
+              "display_name": "Argonne Leadership Computing Facility",
+              "ror": "https://ror.org/01svjdw65",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1282105669",
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I39565521",
+                "https://openalex.org/I40347166",
+                "https://openalex.org/I4390039261"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Prasanna Balaprakash",
+          "raw_affiliation_strings": [
+            "Mathematics and Computer Science Division & Leadership Computing Facility, Argonne National Laboratory, Lemont, IL, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Mathematics and Computer Science Division & Leadership Computing Facility, Argonne National Laboratory, Lemont, IL, USA",
+              "institution_ids": [
+                "https://openalex.org/I1282105669",
+                "https://openalex.org/I4390039261"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2020,
+      "primary_location": {
+        "id": "doi:10.1109/bigdata50022.2020.9378060",
+        "doi": "https://doi.org/10.1109/bigdata50022.2020.9378060",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/bigdata50022.2020.9378060",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363607709",
+          "display_name": "IEEE International Conference on Big Data (BigData)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2020 IEEE International Conference on Big Data (Big Data)",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 64
+    },
+    {
+      "id": "https://openalex.org/W4372330430",
+      "doi": "https://doi.org/10.1038/s41467-023-38192-3",
+      "title": "Chemistry-intuitive explanation of graph neural networks for molecular property prediction with substructure masking",
+      "display_name": "Chemistry-intuitive explanation of graph neural networks for molecular property prediction with substructure masking",
+      "abstract_inverted_index": {
+        "Graph": [
+          0
+        ],
+        "neural": [
+          1
+        ],
+        "networks": [
+          2
+        ],
+        "(GNNs)": [
+          3
+        ],
+        "have": [
+          4
+        ],
+        "been": [
+          5
+        ],
+        "widely": [
+          6
+        ],
+        "used": [
+          7
+        ],
+        "in": [
+          8,
+          27,
+          124
+        ],
+        "molecular": [
+          9,
+          70
+        ],
+        "property": [
+          10
+        ],
+        "prediction,": [
+          11
+        ],
+        "but": [
+          12
+        ],
+        "explaining": [
+          13
+        ],
+        "their": [
+          14
+        ],
+        "black-box": [
+          15
+        ],
+        "predictions": [
+          16,
+          33
+        ],
+        "is": [
+          17,
+          66,
+          109
+        ],
+        "still": [
+          18
+        ],
+        "a": [
+          19,
+          46,
+          58,
+          147
+        ],
+        "challenge.": [
+          20
+        ],
+        "Most": [
+          21
+        ],
+        "existing": [
+          22
+        ],
+        "explanation": [
+          23,
+          63
+        ],
+        "methods": [
+          24,
+          72
+        ],
+        "for": [
+          25,
+          102,
+          127
+        ],
+        "GNNs": [
+          26,
+          90,
+          145,
+          152
+        ],
+        "chemistry": [
+          28
+        ],
+        "focus": [
+          29
+        ],
+        "on": [
+          30,
+          68,
+          150
+        ],
+        "attributing": [
+          31
+        ],
+        "model": [
+          32
+        ],
+        "to": [
+          34,
+          87,
+          92,
+          118,
+          137
+        ],
+        "individual": [
+          35
+        ],
+        "nodes,": [
+          36
+        ],
+        "edges": [
+          37
+        ],
+        "or": [
+          38
+        ],
+        "fragments": [
+          39
+        ],
+        "that": [
+          40,
+          77,
+          108,
+          133
+        ],
+        "are": [
+          41
+        ],
+        "not": [
+          42
+        ],
+        "necessarily": [
+          43
+        ],
+        "derived": [
+          44
+        ],
+        "from": [
+          45,
+          143,
+          159
+        ],
+        "chemically": [
+          47
+        ],
+        "meaningful": [
+          48
+        ],
+        "segmentation": [
+          49,
+          71
+        ],
+        "of": [
+          50,
+          82,
+          114
+        ],
+        "molecules.": [
+          51,
+          104
+        ],
+        "To": [
+          52
+        ],
+        "address": [
+          53
+        ],
+        "this": [
+          54
+        ],
+        "challenge,": [
+          55
+        ],
+        "we": [
+          56,
+          131
+        ],
+        "propose": [
+          57
+        ],
+        "method": [
+          59
+        ],
+        "named": [
+          60
+        ],
+        "substructure": [
+          61
+        ],
+        "mask": [
+          62
+        ],
+        "(SME).": [
+          64
+        ],
+        "SME": [
+          65,
+          86,
+          105,
+          134
+        ],
+        "based": [
+          67
+        ],
+        "well-established": [
+          69
+        ],
+        "and": [
+          73,
+          98,
+          121
+        ],
+        "provides": [
+          74,
+          106
+        ],
+        "an": [
+          75
+        ],
+        "interpretation": [
+          76,
+          107
+        ],
+        "aligns": [
+          78
+        ],
+        "with": [
+          79,
+          111
+        ],
+        "the": [
+          80,
+          112
+        ],
+        "understanding": [
+          81,
+          113
+        ],
+        "chemists.": [
+          83
+        ],
+        "We": [
+          84
+        ],
+        "apply": [
+          85
+        ],
+        "elucidate": [
+          88
+        ],
+        "how": [
+          89,
+          151
+        ],
+        "learn": [
+          91
+        ],
+        "predict": [
+          93
+        ],
+        "aqueous": [
+          94
+        ],
+        "solubility,": [
+          95
+        ],
+        "genotoxicity,": [
+          96
+        ],
+        "cardiotoxicity": [
+          97
+        ],
+        "blood-brain": [
+          99
+        ],
+        "barrier": [
+          100
+        ],
+        "permeation": [
+          101
+        ],
+        "small": [
+          103
+        ],
+        "consistent": [
+          110
+        ],
+        "chemists,": [
+          115
+        ],
+        "alerts": [
+          116
+        ],
+        "them": [
+          117,
+          123
+        ],
+        "unreliable": [
+          119
+        ],
+        "performance,": [
+          120
+        ],
+        "guides": [
+          122
+        ],
+        "structural": [
+          125
+        ],
+        "optimization": [
+          126
+        ],
+        "target": [
+          128
+        ],
+        "properties.": [
+          129
+        ],
+        "Hence,": [
+          130
+        ],
+        "believe": [
+          132
+        ],
+        "empowers": [
+          135
+        ],
+        "chemists": [
+          136
+        ],
+        "confidently": [
+          138
+        ],
+        "mine": [
+          139
+        ],
+        "structure-activity": [
+          140
+        ],
+        "relationship": [
+          141
+        ],
+        "(SAR)": [
+          142
+        ],
+        "reliable": [
+          144
+        ],
+        "through": [
+          146
+        ],
+        "transparent": [
+          148
+        ],
+        "inspection": [
+          149
+        ],
+        "pick": [
+          153
+        ],
+        "up": [
+          154
+        ],
+        "useful": [
+          155
+        ],
+        "signals": [
+          156
+        ],
+        "when": [
+          157
+        ],
+        "learning": [
+          158
+        ],
+        "data.": [
+          160
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "Zhenxing Wu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhenxing Wu",
+          "raw_affiliation_strings": [
+            "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101848725",
+            "display_name": "Jike Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8118-8572",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8118-8572"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I37461747",
+              "display_name": "Wuhan University",
+              "ror": "https://ror.org/033vjfk17",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I37461747"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jike Wang",
+          "raw_affiliation_strings": [
+            "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+            "National Engineering Research Center for Multimedia Software, School of Computer Science, Wuhan University, Wuhan, 430072, Hubei, P.R. China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            },
+            {
+              "raw_affiliation_string": "National Engineering Research Center for Multimedia Software, School of Computer Science, Wuhan University, Wuhan, 430072, Hubei, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I37461747"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040789716",
+            "display_name": "Hongyan Du",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1077-3958",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1077-3958"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hongyan Du",
+          "raw_affiliation_strings": [
+            "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5052900302",
+            "display_name": "Dejun Jiang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2035-5074",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2035-5074"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dejun Jiang",
+          "raw_affiliation_strings": [
+            "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2035-5074",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100624617",
+            "display_name": "Yu Kang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0999-8802",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0999-8802"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yu Kang",
+          "raw_affiliation_strings": [
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-0999-8802",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101489737",
+            "display_name": "Dan Li",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0391-6490",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0391-6490",
+              "https://orcid.org/0009-0007-5668-6514"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dan Li",
+          "raw_affiliation_strings": [
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5072525278",
+            "display_name": "Peichen Pan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1152-7759",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1152-7759"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Peichen Pan",
+          "raw_affiliation_strings": [
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1152-7759",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040753258",
+            "display_name": "Yafeng Deng",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2416-6913",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2416-6913"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yafeng Deng",
+          "raw_affiliation_strings": [
+            "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "CarbonSilicon AI Technology Co., Ltd, Hangzhou, 310018, Zhejiang, P.R. China",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5083809384",
+            "display_name": "Dongsheng Cao",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3604-3785",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3604-3785"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I139660479",
+              "display_name": "Central South University",
+              "ror": "https://ror.org/00f1zfq44",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I139660479"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Dongsheng Cao",
+          "raw_affiliation_strings": [
+            "Xiangya School of Pharmaceutical Sciences, Central South University, Changsha, 410004, Hunan, P.R. China. oriental-cds@163.com"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3604-3785",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Xiangya School of Pharmaceutical Sciences, Central South University, Changsha, 410004, Hunan, P.R. China. oriental-cds@163.com",
+              "institution_ids": [
+                "https://openalex.org/I139660479"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5008663435",
+            "display_name": "Chang‐Yu Hsieh",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6242-4218",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6242-4218"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Chang-Yu Hsieh",
+          "raw_affiliation_strings": [
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China. kimhsieh2@gmail.com"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-6242-4218",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China. kimhsieh2@gmail.com",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5028525523",
+            "display_name": "Tingjun Hou",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7227-2580",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7227-2580",
+              "https://orcid.org/0000-0002-9661-0553"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Tingjun Hou",
+          "raw_affiliation_strings": [
+            "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China. tingjunhou@zju.edu.cn"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-7227-2580",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Innovation Institute for Artificial Intelligence in Medicine of Zhejiang University, College of Pharmaceutical Sciences, Zhejiang University, Hangzhou, 310058, Zhejiang, P.R. China. tingjunhou@zju.edu.cn",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2023,
+      "primary_location": {
+        "id": "doi:10.1038/s41467-023-38192-3",
+        "doi": "https://doi.org/10.1038/s41467-023-38192-3",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s41467-023-38192-3",
+        "pdf_url": "https://www.nature.com/articles/s41467-023-38192-3.pdf",
+        "source": {
+          "id": "https://openalex.org/S64187185",
+          "display_name": "Nature Communications",
+          "issn_l": "2041-1723",
+          "issn": [
+            "2041-1723"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-a",
+            "doyens",
+            "jufo-3",
+            "ki-jl-3",
+            "medline",
+            "norway-2",
+            "oarl",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw",
+            "xinrui-top"
+          ],
+          "host_organization": "https://openalex.org/P4310319908",
+          "host_organization_name": "Nature Portfolio",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319908",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Nature Portfolio",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Nature Communications",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 274
+    },
+    {
+      "id": "https://openalex.org/W3127113723",
+      "doi": "https://doi.org/10.1109/icdm50108.2020.00058",
+      "title": "Heterogeneous Molecular Graph Neural Networks for Predicting Molecule Properties",
+      "display_name": "Heterogeneous Molecular Graph Neural Networks for Predicting Molecule Properties",
+      "abstract_inverted_index": {
+        "As": [
+          0
+        ],
+        "they": [
+          1
+        ],
+        "carry": [
+          2,
+          116
+        ],
+        "great": [
+          3,
+          64
+        ],
+        "potential": [
+          4,
+          114
+        ],
+        "for": [
+          5,
+          128
+        ],
+        "modeling": [
+          6,
+          49
+        ],
+        "complex": [
+          7,
+          117
+        ],
+        "interactions,": [
+          8,
+          73
+        ],
+        "graph": [
+          9,
+          90,
+          96,
+          136
+        ],
+        "neural": [
+          10,
+          137,
+          145
+        ],
+        "network": [
+          11
+        ],
+        "(GNN)-based": [
+          12
+        ],
+        "methods": [
+          13,
+          29,
+          61
+        ],
+        "have": [
+          14,
+          112
+        ],
+        "been": [
+          15
+        ],
+        "widely": [
+          16
+        ],
+        "used": [
+          17
+        ],
+        "to": [
+          18,
+          107,
+          115,
+          168
+        ],
+        "predict": [
+          19
+        ],
+        "quantum": [
+          20
+        ],
+        "mechanical": [
+          21
+        ],
+        "properties": [
+          22
+        ],
+        "of": [
+          23,
+          26,
+          68,
+          92,
+          104,
+          143,
+          164,
+          172,
+          177,
+          188
+        ],
+        "molecules.": [
+          24
+        ],
+        "Most": [
+          25
+        ],
+        "the": [
+          27,
+          57,
+          113,
+          122,
+          141,
+          159,
+          192
+        ],
+        "existing": [
+          28
+        ],
+        "treat": [
+          30
+        ],
+        "molecules": [
+          31
+        ],
+        "as": [
+          32,
+          40
+        ],
+        "molecular": [
+          33,
+          95,
+          135
+        ],
+        "graphs": [
+          34
+        ],
+        "in": [
+          35,
+          56,
+          98,
+          126,
+          185
+        ],
+        "which": [
+          36,
+          99
+        ],
+        "atoms": [
+          37,
+          55
+        ],
+        "are": [
+          38,
+          103,
+          166
+        ],
+        "modeled": [
+          39
+        ],
+        "nodes.": [
+          41
+        ],
+        "They": [
+          42
+        ],
+        "characterize": [
+          43
+        ],
+        "each": [
+          44
+        ],
+        "atom's": [
+          45
+        ],
+        "chemical": [
+          46,
+          129
+        ],
+        "environment": [
+          47
+        ],
+        "by": [
+          48
+        ],
+        "its": [
+          50
+        ],
+        "pairwise": [
+          51
+        ],
+        "interactions": [
+          52,
+          75
+        ],
+        "with": [
+          53
+        ],
+        "other": [
+          54
+        ],
+        "molecule.": [
+          58
+        ],
+        "Although": [
+          59
+        ],
+        "these": [
+          60
+        ],
+        "achieve": [
+          62
+        ],
+        "a": [
+          63,
+          88,
+          144
+        ],
+        "success,": [
+          65
+        ],
+        "limited": [
+          66
+        ],
+        "amount": [
+          67
+        ],
+        "works": [
+          69
+        ],
+        "explicitly": [
+          70
+        ],
+        "take": [
+          71
+        ],
+        "many-body": [
+          72,
+          109
+        ],
+        "i.e.,": [
+          74
+        ],
+        "between": [
+          76
+        ],
+        "three": [
+          77
+        ],
+        "and": [
+          78,
+          101,
+          154,
+          170,
+          175
+        ],
+        "more": [
+          79
+        ],
+        "atoms,": [
+          80
+        ],
+        "into": [
+          81,
+          158
+        ],
+        "consideration.": [
+          82
+        ],
+        "In": [
+          83
+        ],
+        "this": [
+          84
+        ],
+        "paper,": [
+          85
+        ],
+        "we": [
+          86,
+          132
+        ],
+        "introduce": [
+          87
+        ],
+        "novel": [
+          89
+        ],
+        "representation": [
+          91
+        ],
+        "molecules,": [
+          93
+        ],
+        "heterogeneous": [
+          94,
+          134
+        ],
+        "(HMG)": [
+          97
+        ],
+        "nodes": [
+          100
+        ],
+        "edges": [
+          102
+        ],
+        "various": [
+          105
+        ],
+        "types,": [
+          106
+        ],
+        "model": [
+          108,
+          181
+        ],
+        "interactions.": [
+          110
+        ],
+        "HMGs": [
+          111,
+          127
+        ],
+        "geometric": [
+          118
+        ],
+        "information.": [
+          119
+        ],
+        "To": [
+          120
+        ],
+        "leverage": [
+          121
+        ],
+        "rich": [
+          123
+        ],
+        "information": [
+          124
+        ],
+        "stored": [
+          125
+        ],
+        "prediction": [
+          130,
+          160
+        ],
+        "problems,": [
+          131
+        ],
+        "build": [
+          133
+        ],
+        "networks": [
+          138
+        ],
+        "(HMGNN)": [
+          139
+        ],
+        "on": [
+          140,
+          191
+        ],
+        "basis": [
+          142
+        ],
+        "message": [
+          146
+        ],
+        "passing": [
+          147
+        ],
+        "scheme.": [
+          148
+        ],
+        "HMGNN": [
+          149,
+          165
+        ],
+        "incorporates": [
+          150
+        ],
+        "global": [
+          151
+        ],
+        "molecule": [
+          152
+        ],
+        "representations": [
+          153
+        ],
+        "an": [
+          155
+        ],
+        "attention": [
+          156
+        ],
+        "mechanism": [
+          157
+        ],
+        "process.": [
+          161
+        ],
+        "The": [
+          162
+        ],
+        "predictions": [
+          163
+        ],
+        "invariant": [
+          167
+        ],
+        "translation": [
+          169
+        ],
+        "rotation": [
+          171
+        ],
+        "atom": [
+          173,
+          178
+        ],
+        "coordinates,": [
+          174
+        ],
+        "permutation": [
+          176
+        ],
+        "indices.": [
+          179
+        ],
+        "Our": [
+          180
+        ],
+        "achieves": [
+          182
+        ],
+        "state-of-the-art": [
+          183
+        ],
+        "performance": [
+          184
+        ],
+        "9": [
+          186
+        ],
+        "out": [
+          187
+        ],
+        "12": [
+          189
+        ],
+        "tasks": [
+          190
+        ],
+        "QM9": [
+          193
+        ],
+        "dataset.": [
+          194
+        ]
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5057660509",
+            "display_name": "Zeren Shui",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I130238516",
+              "display_name": "University of Minnesota",
+              "ror": "https://ror.org/017zqws13",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I130238516"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zeren Shui",
+          "raw_affiliation_strings": [
+            "Computer Science & Engineering, University of Minnesota, Minneapolis, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Computer Science & Engineering, University of Minnesota, Minneapolis, USA",
+              "institution_ids": [
+                "https://openalex.org/I130238516"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5082384108",
+            "display_name": "George Karypis",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2753-1437",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2753-1437"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I130238516",
+              "display_name": "University of Minnesota",
+              "ror": "https://ror.org/017zqws13",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I130238516"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "George Karypis",
+          "raw_affiliation_strings": [
+            "Computer Science & Engineering, University of Minnesota, Minneapolis, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Computer Science & Engineering, University of Minnesota, Minneapolis, USA",
+              "institution_ids": [
+                "https://openalex.org/I130238516"
+              ]
+            }
+          ]
+        }
+      ],
+      "publication_year": 2020,
+      "primary_location": {
+        "id": "doi:10.1109/icdm50108.2020.00058",
+        "doi": "https://doi.org/10.1109/icdm50108.2020.00058",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/icdm50108.2020.00058",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210214883",
+          "display_name": "Proceedings",
+          "issn_l": "1550-4786",
+          "issn": [
+            "1550-4786",
+            "2374-8486"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2020 IEEE International Conference on Data Mining (ICDM)",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 108
+    }
+  ],
+  "group_by": []
+}

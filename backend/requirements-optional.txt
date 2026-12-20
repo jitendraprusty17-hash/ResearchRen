@@ -1,0 +1,4 @@
+# Optional NLP dependencies — isolated from mandatory backend install.
+# TF-IDF and cosine similarity work without installing these packages.
+nltk
+sentence-transformers

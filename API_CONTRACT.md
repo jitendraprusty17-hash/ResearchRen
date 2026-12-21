@@ -1,6 +1,6 @@
 # ResearchRadar Lite — API Contract
 
-*Contract version: `v1.0.0` (**FROZEN** at milestone B8 — verified against FastAPI `/openapi.json` and `/docs`).*
+*Contract version: `v1.1.0` (updated from frozen `v1.0.0` for domain-aware search, workspace insights, and guided comparison recommendations).*
 
 Base path: `/api`
 
@@ -33,12 +33,15 @@ All non-2xx errors return a single JSON shape:
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `GET` | `/api/health` | Service health, DB check, embeddings availability, key presence, version |
-| `POST` | `/api/search` | Retrieve from OpenAlex (or cache), re-rank, extract keywords, cluster, persist |
+| `GET` | `/api/domains` | Curated 13-domain research taxonomy with OpenAlex classification labels |
+| `POST` | `/api/search` | Retrieve from OpenAlex (with optional `domains` filter) or cache, re-rank, extract keywords, cluster, persist |
 | `GET` | `/api/searches?limit=10` | Recent search history |
 | `GET` | `/api/searches/{search_id}` | Reload a stored search (same payload shape as `POST /api/search`) |
 | `GET` | `/api/papers/{paper_id}/related?search_id=&top_k=5` | Cosine neighbours within that search's result set |
-| `POST` | `/api/compare` | Compare 2–4 papers from a search (similarity matrix, shared/unique keywords, metadata) |
-| `GET` | `/api/searches/{search_id}/insights` | Aggregations for Insights charts and signals |
+| `POST` | `/api/compare` | Compare 2 papers from a search (similarity matrix, shared/unique keywords, metadata) |
+| `GET` | `/api/compare/recommendations?domain=&limit=6` | Evidence-backed candidate paper pairs from persisted corpus |
+| `GET` | `/api/searches/{search_id}/insights` | Aggregations for Individual Search Insights (supports optional `domain`, `year_from`, `year_to`) |
+| `GET` | `/api/insights/workspace` | Deduplicated Workspace Overview across all persisted searches (supports optional `domain`, `year_from`, `year_to`) |
 
 ## 3. Endpoint Payloads
 
@@ -74,6 +77,7 @@ Constraints:
 - `refresh`: bool (default `false`); bypasses 24 h cache when `true`.
 - `mode`: `"auto" | "tfidf"` (default `"auto"`).
 - `include_without_abstract`: bool (default `false`); when `false`, OpenAlex query includes `filter=has_abstract:true`. *(Exact filter parameter to be verified against live OpenAlex in B2.)*
+- `domains`: optional `list[str]` (default `[]`) of curated domain IDs from `GET /api/domains`; mapped to OpenAlex `primary_topic.subfield.id` or `primary_topic.field.id` filters.
 
 Response (`200`):
 ```json

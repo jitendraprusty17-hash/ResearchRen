@@ -1,13 +1,22 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import {
   AlertCircle,
   ExternalLink,
   GitCompareArrows,
+  HelpCircle,
   RefreshCw,
   Search,
+  Sparkles,
 } from "lucide-react";
-import { comparePapers, getSearchById, getSearchHistory } from "../api/client";
+import {
+  comparePapers,
+  getCompareRecommendations,
+  getDomains,
+  getSearchById,
+  getSearchHistory,
+} from "../api/client";
+import { FALLBACK_DOMAINS } from "../data/domains";
 
 function CompareMetadataCard({ label, paper, hasAbstract }) {
   const href = paper.url || (paper.doi ? `https://doi.org/${paper.doi}` : null);
@@ -84,6 +93,16 @@ export default function ComparePage() {
     error: null,
   });
 
+  const [domainsCatalog, setDomainsCatalog] = useState(FALLBACK_DOMAINS);
+  const [domainFilter, setDomainFilter] = useState("");
+  const [showGuide, setShowGuide] = useState(false);
+  const [recState, setRecState] = useState({
+    status: "idle",
+    recommendations: [],
+    totalCandidates: 0,
+    error: null,
+  });
+
   const [paperAId, setPaperAId] = useState(compareSelection[0]?.id || "");
   const [paperBId, setPaperBId] = useState(compareSelection[1]?.id || "");
   const [mode, setMode] = useState("auto");
@@ -93,6 +112,65 @@ export default function ComparePage() {
     data: null,
     error: null,
   });
+
+  useEffect(() => {
+    let active = true;
+    getDomains()
+      .then((res) => {
+        if (active && Array.isArray(res?.domains) && res.domains.length > 0) {
+          setDomainsCatalog(res.domains);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const loadRecommendations = useCallback(async (dom) => {
+    setRecState({ status: "loading", recommendations: [], totalCandidates: 0, error: null });
+    try {
+      const res = await getCompareRecommendations({ domain: dom, limit: 6 });
+      setRecState({
+        status: "ok",
+        recommendations: res.recommendations || [],
+        totalCandidates: res.total_candidates || 0,
+        error: null,
+      });
+    } catch (err) {
+      setRecState({
+        status: "error",
+        recommendations: [],
+        totalCandidates: 0,
+        error: err.message || "Unable to compute recommendations.",
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (showGuide) {
+      loadRecommendations(domainFilter);
+    }
+  }, [showGuide, domainFilter, loadRecommendations]);
+
+  const paperAObj = useMemo(
+    () => catalogue.papers.find((p) => p.id === paperAId) || null,
+    [catalogue.papers, paperAId]
+  );
+  const paperBObj = useMemo(
+    () => catalogue.papers.find((p) => p.id === paperBId) || null,
+    [catalogue.papers, paperBId]
+  );
+
+  const guidedStep = compareState.status === "success"
+    ? 6
+    : paperAId && paperBId && paperAId !== paperBId
+      ? 5
+      : paperAId
+        ? 4
+        : domainFilter
+          ? 2
+          : 1;
 
   const loadPersistedPapers = useCallback(async () => {
     setCatalogue((prev) => ({ ...prev, status: "loading", error: null }));
@@ -229,7 +307,7 @@ export default function ComparePage() {
             Run a search in Discover Research first to retrieve real papers from OpenAlex.
           </p>
           <Link
-            to="/discover"
+            to="/app/discover"
             className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#303331] px-4 py-2 text-xs font-medium text-[#FFFFFF]"
           >
             <Search className="h-3.5 w-3.5" />
@@ -239,10 +317,145 @@ export default function ComparePage() {
       )}
 
       {catalogue.status === "ok" && catalogue.papers.length >= 2 && (
-        <form
-          onSubmit={handleCompare}
-          className="space-y-4 rounded-2xl border border-[#D6D7D0] bg-[#FFFFFF] p-5"
-        >
+        <>
+          {/* Guided Comparison Workflow Stepper */}
+          <div className="rounded-2xl border border-[#D6D7D0] bg-[#FFFFFF] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#303331]">
+                Guided Comparison Workflow
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowGuide((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#1C6670]/30 bg-[#F7F7F3] px-3.5 py-1 text-xs font-medium text-[#102B35] hover:bg-[#E8E8E4]"
+              >
+                <HelpCircle className="h-3.5 w-3.5 text-[#1C6670]" />
+                <span>{showGuide ? "Hide pair suggestions" : "Help me choose papers to compare"}</span>
+              </button>
+            </div>
+            <ol className="mt-3 grid grid-cols-2 gap-2 text-[11px] sm:grid-cols-3 lg:grid-cols-6">
+              {[
+                "1. Select Domain",
+                "2. Find Papers",
+                "3. Select Paper A",
+                "4. Select Paper B",
+                "5. Review Preview",
+                "6. Compare",
+              ].map((stepLabel, idx) => {
+                const stepNum = idx + 1;
+                const active = guidedStep >= stepNum;
+                return (
+                  <li
+                    key={stepLabel}
+                    className={[
+                      "rounded-xl border px-2.5 py-1.5 font-medium",
+                      active
+                        ? "border-[#102B35] bg-[#102B35] text-[#FFFFFF]"
+                        : "border-[#D6D7D0] bg-[#F7F7F3] text-[#777A75]",
+                    ].join(" ")}
+                  >
+                    {stepLabel}
+                  </li>
+                );
+              })}
+            </ol>
+
+            {/* Help me choose panel */}
+            {showGuide && (
+              <div className="mt-4 space-y-3 border-t border-[#D6D7D0]/70 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xs font-semibold text-[#303331]">
+                      Suggested Comparison Pairs
+                    </h2>
+                    <p className="text-[11px] text-[#777A75]">
+                      Computed from your persisted papers using TF-IDF similarity, shared keywords,
+                      and publication years.
+                    </p>
+                  </div>
+                  <label className="flex items-center gap-2 text-xs">
+                    <span className="text-[#777A75]">Domain filter:</span>
+                    <select
+                      value={domainFilter}
+                      onChange={(e) => setDomainFilter(e.target.value)}
+                      className="rounded-xl border border-[#D6D7D0] bg-[#F7F7F3] px-2.5 py-1 text-xs text-[#303331]"
+                    >
+                      <option value="">All persisted domains</option>
+                      {domainsCatalog.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                {recState.status === "loading" && (
+                  <p className="text-xs text-[#777A75]">Analysing persisted pairs...</p>
+                )}
+                {recState.status === "error" && (
+                  <p className="text-xs text-red-700">{recState.error}</p>
+                )}
+                {recState.status === "ok" && recState.recommendations.length === 0 && (
+                  <div className="rounded-xl border border-dashed border-[#D6D7D0] bg-[#F7F7F3] p-4 text-xs text-[#777A75]">
+                    No candidate pairs found for this filter ({recState.totalCandidates} paper(s)
+                    matched). Try clearing the domain filter or searching for more papers in{" "}
+                    <Link to="/app/discover" className="font-medium text-[#102B35] underline">
+                      Discover Research
+                    </Link>
+                    .
+                  </div>
+                )}
+                {recState.status === "ok" && recState.recommendations.length > 0 && (
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {recState.recommendations.map((rec) => (
+                      <div
+                        key={`${rec.paper_a.id}-${rec.paper_b.id}`}
+                        className="flex flex-col justify-between rounded-xl border border-[#D6D7D0] bg-[#F7F7F3] p-3.5"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#102B35] px-2.5 py-0.5 text-[10px] font-medium text-[#FFFFFF]">
+                              <Sparkles className="h-3 w-3 text-[#E8F044]" />
+                              {rec.category}
+                            </span>
+                            <span className="font-mono text-[10px] text-[#777A75]">
+                              TF-IDF {rec.tfidf_similarity.toFixed(2)}
+                              {rec.year_difference !== null ? ` · Δ${rec.year_difference}y` : ""}
+                            </span>
+                          </div>
+                          <p className="mt-2 text-xs font-semibold text-[#303331]">
+                            A: {rec.paper_a.title}
+                          </p>
+                          <p className="mt-1 text-xs font-semibold text-[#303331]">
+                            B: {rec.paper_b.title}
+                          </p>
+                          <p className="mt-1.5 text-[11px] leading-relaxed text-[#777A75]">
+                            {rec.reason}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPaperAId(rec.paper_a.id);
+                            setPaperBId(rec.paper_b.id);
+                          }}
+                          className="mt-3 w-full rounded-full border border-[#D6D7D0] bg-[#FFFFFF] py-1.5 text-xs font-medium text-[#303331] hover:bg-[#E8E8E4]"
+                        >
+                          Use this pair
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <form
+            onSubmit={handleCompare}
+            className="space-y-4 rounded-2xl border border-[#D6D7D0] bg-[#FFFFFF] p-5"
+          >
           <div className="grid gap-4 md:grid-cols-2">
             <label className="block text-xs">
               <span className="font-semibold text-[#303331]">Paper A</span>
@@ -279,6 +492,26 @@ export default function ComparePage() {
             </label>
           </div>
 
+          {/* Comparison Preview */}
+          {paperAObj && paperBObj && paperAObj.id !== paperBObj.id && (
+            <div className="grid gap-3 rounded-xl border border-[#D6D7D0] bg-[#F7F7F3] p-3.5 text-xs sm:grid-cols-2">
+              <div>
+                <span className="font-semibold text-[#102B35]">Preview · Paper A</span>
+                <p className="mt-0.5 line-clamp-2 font-medium text-[#303331]">{paperAObj.title}</p>
+                <p className="mt-0.5 text-[11px] text-[#777A75]">
+                  {paperAObj.year ?? "Year n/a"} · {paperAObj.has_abstract ? "Abstract ready" : "Title-only"}
+                </p>
+              </div>
+              <div>
+                <span className="font-semibold text-[#102B35]">Preview · Paper B</span>
+                <p className="mt-0.5 line-clamp-2 font-medium text-[#303331]">{paperBObj.title}</p>
+                <p className="mt-0.5 text-[11px] text-[#777A75]">
+                  {paperBObj.year ?? "Year n/a"} · {paperBObj.has_abstract ? "Abstract ready" : "Title-only"}
+                </p>
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D6D7D0]/70 pt-3">
             <label className="flex items-center gap-2 text-xs">
               <span className="font-medium text-[#777A75]">Similarity Mode</span>
@@ -299,10 +532,11 @@ export default function ComparePage() {
               className="inline-flex items-center gap-2 rounded-full bg-[#303331] px-5 py-2 text-sm font-medium text-[#FFFFFF] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <GitCompareArrows className="h-4 w-4" />
-              <span>{compareState.status === "loading" ? "Comparing..." : "Compare Papers"}</span>
+              <span>{compareState.status === "loading" ? "Comparing..." : "Generate Comparison"}</span>
             </button>
           </div>
         </form>
+        </>
       )}
 
       {compareState.status === "error" && (
@@ -330,7 +564,7 @@ export default function ComparePage() {
             <div className="rounded-2xl border border-[#D6D7D0] bg-[#FFFFFF] p-4">
               <div className="flex items-center gap-1.5 text-xs font-medium text-[#777A75]">
                 <span className="h-2 w-2 rounded-full bg-[#E8F044] ring-1 ring-[#303331]/30" />
-                <span>Textual Similarity (0.0–1.0)</span>
+                <span>Textual Similarity (0.0–1.0 index)</span>
               </div>
               <div className="mt-1 text-2xl font-semibold tabular-nums text-[#303331]">
                 {compareState.data.similarity_score.toFixed(4)}
@@ -343,6 +577,9 @@ export default function ComparePage() {
                   ? ` · Emb: ${compareState.data.score_components.embedding.toFixed(3)}`
                   : ""}
               </div>
+              <p className="mt-1.5 text-[11px] text-[#777A75]">
+                Measures shared vocabulary/embedding alignment, not a probability.
+              </p>
             </div>
 
             <div className="rounded-2xl border border-[#D6D7D0] bg-[#FFFFFF] p-4">

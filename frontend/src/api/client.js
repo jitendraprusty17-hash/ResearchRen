@@ -74,6 +74,10 @@ export function getHealth() {
   return request("/health", { timeoutMs: 5000 });
 }
 
+export function getDomains() {
+  return request("/domains", { timeoutMs: 10000 });
+}
+
 export function searchPapers({
   query,
   max_results = 30,
@@ -82,6 +86,7 @@ export function searchPapers({
   refresh = false,
   mode = "auto",
   include_without_abstract = false,
+  domains = [],
 }) {
   const payload = {
     query,
@@ -89,6 +94,7 @@ export function searchPapers({
     refresh,
     mode,
     include_without_abstract,
+    domains: Array.isArray(domains) ? domains : [],
   };
   if (year_from !== null && year_from !== "") {
     payload.year_from = Number(year_from);
@@ -133,6 +139,26 @@ export function comparePapers({ paper_a_id, paper_b_id, mode = "auto" }) {
   });
 }
 
-export function getSearchInsights(searchId) {
-  return request(`/searches/${encodeURIComponent(searchId)}/insights`);
+export function getSearchInsights(searchId, { domain = "", year_from = "", year_to = "" } = {}) {
+  const params = new URLSearchParams();
+  if (domain) params.set("domain", domain);
+  if (year_from !== "" && year_from !== null) params.set("year_from", String(year_from));
+  if (year_to !== "" && year_to !== null) params.set("year_to", String(year_to));
+  const qs = params.toString();
+  return request(`/searches/${encodeURIComponent(searchId)}/insights${qs ? `?${qs}` : ""}`);
+}
+
+export function getWorkspaceInsights({ domain = "", year_from = "", year_to = "" } = {}) {
+  const params = new URLSearchParams();
+  if (domain) params.set("domain", domain);
+  if (year_from !== "" && year_from !== null) params.set("year_from", String(year_from));
+  if (year_to !== "" && year_to !== null) params.set("year_to", String(year_to));
+  const qs = params.toString();
+  return request(`/insights/workspace${qs ? `?${qs}` : ""}`);
+}
+
+export function getCompareRecommendations({ domain = "", limit = 6 } = {}) {
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (domain) params.set("domain", domain);
+  return request(`/compare/recommendations?${params.toString()}`, { timeoutMs: 30000 });
 }

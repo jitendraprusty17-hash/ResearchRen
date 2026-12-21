@@ -9,9 +9,16 @@
   --accent: #E8F044;
   --border: #D6D7D0;
   --muted: #A5A69F;
+  --editorial-warm: #F1EFE8;
+  --editorial-navy: #102B35;
+  --editorial-teal: #1C6670;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     background-color: var(--background);
@@ -25,4 +32,26 @@
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-editorial {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }

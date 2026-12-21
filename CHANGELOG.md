@@ -2,9 +2,52 @@
 
 All notable changes and contract versions are recorded here.
 
-- **Contract version:** `v1.0.0` (**FROZEN** at milestone **B8**).
+- **Contract version:** `v1.1.0` (updated from `v1.0.0` for domain-aware search, workspace insights, and guided comparison recommendations).
 
 ## [Unreleased]
+
+### Product Refinement Phase — Editorial Landing, Domain Discovery, Dual-Scope Insights & Guided Compare (2026-12-21)
+- **Editorial Landing Page & Routing:** Added `frontend/src/pages/LandingPage.jsx` at `/` with research-ocean SVG illustration, interactive domain spotlight, How It Works, Under the Hood NLP explanations, and smooth anchor navigation; moved workspace under `/app` (`/app`, `/app/discover`, `/app/history`, `/app/compare`, `/app/insights`).
+- **Domain Taxonomy & Backend Filtering:** Added `backend/app/domain_taxonomy.py` (13 curated domains mapped to OpenAlex `primary_topic.field.id` / `primary_topic.subfield.id`), `GET /api/domains`, `domains` parameter on `POST /api/search`, `primary_domain`/`primary_field`/`primary_subfield` extraction and SQLite migration in `db.py`, and 3-mode `DomainSelector.jsx` (`Explore Categories`, `Browse A–Z`, `Help Me Choose`).
+- **Insights Redesign:** Added `GET /api/insights/workspace` (deduplicated across persisted searches by OpenAlex ID and DOI) and interactive `domain`, `year_from`, `year_to` filters on both workspace and per-search insights; redesigned `InsightsPage.jsx` with 6 chart types (Column Bar, Line Timeline, Horizontal Bars, Donut).
+- **Guided Paper Comparison:** Added `GET /api/compare/recommendations` and guided 6-step workflow + `"Help me choose papers to compare"` in `ComparePage.jsx`.
+
+### F5 — Final Integration, Responsive Refinement, and Demo Preparation (2026-12-20)
+- Code-split `InsightsPage` using `React.lazy` + `Suspense` in `frontend/src/App.jsx`, reducing initial bundle size from `740.65 kB` (gzip `210.80 kB`) to `333.99 kB` (gzip `98.77 kB`) + lazy `407.23 kB` chunk (`0` Vite chunk-size warnings).
+- Added `Escape`-key drawer close in `AppShell.jsx`, removed redundant `compareSelection` re-fetch dependency in `ComparePage.jsx`, and added unmount/stale-request guard in `InsightsPage.jsx`.
+- Verified `npm run build` (`14.19s`), backend `pytest -v` (`92 passed in 31.27s`), and all 7 endpoints returning `200` through the Vite `/api` proxy.
+- Finalised `README.md`, `HANDOFF.md`, and `CHANGELOG.md` for local MVP demo.
+
+### F4 — Research Insights and Charts (2026-12-20)
+- Implemented `frontend/src/pages/InsightsPage.jsx` connected to `GET /api/searches`, `GET /api/searches/{id}`, and `GET /api/searches/{id}/insights`.
+- Added 4 responsive Recharts bar charts (`Publication Year Distribution`, `Top Extracted Keywords`, `Research Cluster Distribution`, and `Author Distribution`) styled with the approved charcoal/off-white/lime palette (`#303331`, `#F7F7F3`, `#E8F044`, `#D6D7D0`).
+- Added explicit corpus-scope disclaimer, accurate metric descriptions, clustering fallback/warning banner (`clustering_status=fallback`), loading/empty/error states, and retry actions.
+- Verified `npm run build` (`23.95s`) and live `/api/searches/1/insights` + `404` handling via Vite `/api` proxy.
+- Stopped before **F5** awaiting verification.
+
+### F3 — Related Research & Paper Comparison (2026-12-20)
+- Added persistent `compareSelection` state (up to 2 papers in `sessionStorage`) and sidebar count badge in `frontend/src/components/AppShell.jsx`.
+- Updated `frontend/src/components/PaperCard.jsx` with `Find Related Papers` and `Compare` (`Selected (A)` / `Selected (B)`) pill actions.
+- Created `frontend/src/components/RelatedPanel.jsx` and wired it into `frontend/src/pages/DiscoverPage.jsx`, calling `GET /api/papers/{id}/related` with explicit local-SQLite-corpus notice, loading/empty/error states, and `Compare` shortcut.
+- Implemented `frontend/src/pages/ComparePage.jsx` connected to `POST /api/compare` using persisted papers from SQLite, preventing duplicate self-comparison, and displaying similarity score (`0.0–1.0`), `mode_used`, `year_difference`, `abstract_availability`, side-by-side metadata, shared/distinctive keywords, and API-computed observations.
+- Verified `npm run build` (`11.63s`) and live `/api/papers/{id}/related` + `/api/compare` + `404` handling via Vite `/api` proxy.
+- Stopped before **F4** awaiting verification.
+
+### F1 — Functional Research Search Experience (2026-12-20)
+- Built `frontend/src/components/SearchLoadingBanner.jsx` (indeterminate loader + cycling explanatory messages for ~25s cold-start model load) and `frontend/src/components/PaperCard.jsx` (title, authors, year, venue, score + TF-IDF/embedding breakdown, abstract preview + expandable details, keywords, DOI/source link, title-only badge).
+- Implemented `frontend/src/pages/DiscoverPage.jsx` connected to `POST /api/search` and `GET /api/searches/{id}` (via `?searchId=`), including year filters, max results, ranking mode (`auto`/`tfidf`), refresh & include-without-abstract toggles, 4 clickable example queries, NLP mode/heuristic-weight explanation, cache indicator, warnings strip, clusters summary, and query-preserving error retry.
+- Implemented `frontend/src/pages/HistoryPage.jsx` connected to `GET /api/searches` with pagination (`limit=10`, `offset`) and reload links to Discover Research.
+- Increased `/search` client timeout in `frontend/src/api/client.js` from 60s to 90s after observing cold-start model load + OpenAlex exceeding 60s on first run.
+- Verified `npm run build` and live search, SQLite persistence (`10` papers, `1` search), history reload, and repeat-search caching (`cached=True`) via Vite `/api` proxy.
+- Stopped before **F2/F3** awaiting verification.
+
+### F0 — Visual Design System & Application Shell (2026-12-20)
+- Scaffolded `frontend/` with Vite 6, React 19, Tailwind CSS v4 (`@tailwindcss/vite`), React Router 7, Lucide React, and Recharts.
+- Configured design tokens (`#E8E8E4` background, `#F7F7F3` surface, `#FFFFFF` secondary surface, `#303331` charcoal primary, `#777A75` secondary text, `#E8F044` restrained lime accent, `#D6D7D0` borders) in `frontend/src/index.css`.
+- Implemented centralised API client `frontend/src/api/client.js` covering all 7 frozen `v1.0.0` endpoints with `VITE_API_BASE_URL` support, request timeouts, and normalised `ApiError` handling.
+- Built `AppShell.jsx` (left sidebar with ResearchRadar logo, 5 React Router views, collapsible mobile drawer, live `GET /api/health` status card) and `DashboardPage.jsx` (quick natural-language search entry, real recent searches from `GET /api/searches` with empty state).
+- Verified `npm run build` (`13.33s`) and live Vite `/api` proxy (`200` on `/`, `/api/health`, `/api/searches`).
+- Stopped before **F1** awaiting verification.
 
 ### B8 — Full Backend Verification and API Contract Freeze (2026-12-20)
 - Audited entire backend (`main.py`, `config.py`, `errors.py`, `db.py`, `schemas.py`, `routers/`, `services/`, `nlp/`): verified all 7 API endpoints in FastAPI `/openapi.json` and `/docs`, confirmed transactional DB writes (`PRAGMA foreign_keys = ON;`), and confirmed zero hardcoded secrets or circular imports.

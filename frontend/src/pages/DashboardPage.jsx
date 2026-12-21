@@ -33,9 +33,9 @@ export default function DashboardPage() {
     e.preventDefault();
     const trimmed = quickQuery.trim();
     if (trimmed.length >= 3) {
-      navigate(`/discover?q=${encodeURIComponent(trimmed)}`);
+      navigate(`/app/discover?q=${encodeURIComponent(trimmed)}`);
     } else {
-      navigate("/discover");
+      navigate("/app/discover");
     }
   };
 
@@ -102,7 +102,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-[#303331]">Recent Searches</h2>
             <Link
-              to="/history"
+              to="/app/history"
               className="text-xs font-medium text-[#777A75] hover:text-[#303331]"
             >
               View all ({recent.total})
@@ -133,7 +133,7 @@ export default function DashboardPage() {
                 <li key={item.search_id} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
                     <Link
-                      to={`/discover?searchId=${item.search_id}`}
+                      to={`/app/discover?searchId=${item.search_id}`}
                       className="block truncate text-sm font-medium text-[#303331] hover:underline"
                     >
                       {item.query}
@@ -144,7 +144,7 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <Link
-                    to={`/insights?searchId=${item.search_id}`}
+                    to={`/app/insights?searchId=${item.search_id}`}
                     className="shrink-0 rounded-full border border-[#D6D7D0] px-3 py-1 text-xs font-medium text-[#303331] hover:bg-[#E8E8E4]"
                   >
                     Insights
@@ -158,7 +158,7 @@ export default function DashboardPage() {
         <section className="space-y-3 rounded-2xl border border-[#D6D7D0] bg-[#FFFFFF] p-5">
           <h2 className="text-sm font-semibold text-[#303331]">Workflow Shortcuts</h2>
           <Link
-            to="/discover"
+            to="/app/discover"
             className="flex items-center gap-3 rounded-xl border border-[#D6D7D0] bg-[#F7F7F3] p-3 hover:bg-[#E8E8E4]/60"
           >
             <Search className="h-4 w-4 text-[#303331]" />
@@ -168,7 +168,7 @@ export default function DashboardPage() {
             </div>
           </Link>
           <Link
-            to="/compare"
+            to="/app/compare"
             className="flex items-center gap-3 rounded-xl border border-[#D6D7D0] bg-[#F7F7F3] p-3 hover:bg-[#E8E8E4]/60"
           >
             <GitCompareArrows className="h-4 w-4 text-[#303331]" />
@@ -178,7 +178,7 @@ export default function DashboardPage() {
             </div>
           </Link>
           <Link
-            to="/insights"
+            to="/app/insights"
             className="flex items-center gap-3 rounded-xl border border-[#D6D7D0] bg-[#F7F7F3] p-3 hover:bg-[#E8E8E4]/60"
           >
             <BarChart3 className="h-4 w-4 text-[#303331]" />

@@ -5,8 +5,9 @@ import ComparePage from "./pages/ComparePage";
 import DashboardPage from "./pages/DashboardPage";
 import DiscoverPage from "./pages/DiscoverPage";
 import HistoryPage from "./pages/HistoryPage";
+import LandingPage from "./pages/LandingPage";
 
-// Lazy-load InsightsPage so Recharts is only fetched when visiting /insights.
+// Lazy-load InsightsPage so Recharts is only fetched when visiting /app/insights.
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
 
 function PageFallback() {
@@ -21,21 +22,22 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AppShell />}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/app" element={<AppShell />}>
           <Route index element={<DashboardPage />} />
-          <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/compare" element={<ComparePage />} />
+          <Route path="discover" element={<DiscoverPage />} />
+          <Route path="history" element={<HistoryPage />} />
+          <Route path="compare" element={<ComparePage />} />
           <Route
-            path="/insights"
+            path="insights"
             element={
               <Suspense fallback={<PageFallback />}>
                 <InsightsPage />
               </Suspense>
             }
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

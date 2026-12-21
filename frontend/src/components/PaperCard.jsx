@@ -52,6 +52,11 @@ export default function PaperCard({
                 <span className="truncate max-w-[260px]">{paper.venue}</span>
               </>
             )}
+            {paper.primary_field && (
+              <span className="rounded-full border border-[#1C6670]/25 bg-[#1C6670]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#102B35]">
+                {paper.primary_field}
+              </span>
+            )}
             {!paper.has_abstract && (
               <span className="rounded-full border border-[#D6D7D0] bg-[#F7F7F3] px-2.5 py-0.5 text-[11px] font-medium text-[#777A75]">
                 Title-only

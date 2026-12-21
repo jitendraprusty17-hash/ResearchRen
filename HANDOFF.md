@@ -18,7 +18,8 @@ ResearchRadar Lite is a local-only (Windows, PowerShell) academic literature sea
 | B6: Search orchestration + Crossref enrich | done | `backend/app/schemas.py`, `services/search_service.py`, `services/crossref.py`, `routers/search.py`, `scripts/search_smoke_test.py`; live smoke test returned `200` (10 papers, `mode_used=hybrid`, `clustering_status=fallback`, cache hit preserved `search_id=1` with 0 new DB rows, filter/limit/mode cache isolation verified); `pytest -v` → `79 passed in 10.22s` |
 | B7: Related, compare, insights, history | done | `routers/searches.py`, `papers.py`, `compare.py`, `insights.py`, `nlp/insights.py`, `scripts/b7_smoke_test.py`; `pytest -v` → `92 passed in 15.10s`; local 6-step integration smoke test passed |
 | B8: Full verify + contract freeze | done | Audited all backend routers/services/NLP/DB & `/openapi.json`; `scripts/b8_integration_test.py` passed all 7 endpoints live on CPU; `pytest -v` → `92 passed in 18.87s`; `API_CONTRACT.md` frozen at `v1.0.0` |
-| F0–F5: Frontend | not started | — |
+| F0–F5: Frontend | done | **F0–F5 complete**: Lazy-loaded `InsightsPage` (`index` bundle reduced from `740.65 kB` to `333.99 kB` + `407.23 kB` lazy chunk), `Escape` drawer close, unmount-safe effects, all 7 endpoints verified `200` via Vite proxy, `npm run build` (`14.19s`), backend `pytest -v` (`92 passed in 31.27s`), `README.md` finalised |
+| Product Refinement Phase | done | Added editorial `/` landing page, `/app` workspace routes, 13-domain taxonomy + OpenAlex `primary_topic` filtering (`GET /api/domains`), 3-mode `DomainSelector`, dual-scope `InsightsPage` (`GET /api/insights/workspace`), guided `ComparePage` (`GET /api/compare/recommendations`), and `99 passed` backend tests |
 
 ## 3. Environment Observed (Windows)
 
@@ -65,7 +66,7 @@ npm run dev
 
 ## 7. Exact Next Step
 
-Backend **B0–B8** is complete and `API_CONTRACT.md` is frozen at `v1.0.0`. Await user approval before beginning **F0: Frontend Scaffold** (`frontend/` with Vite + React + Tailwind + `/api` proxy + `src/api/client.js`). Do **not** start frontend until approved.
+All planned backend (**B0–B8**) and frontend (**F0–F5**) milestones are complete. Ready for manual browser walkthrough and demo at `http://localhost:5173/`.
 
 ## 8. Rules for the Next Session
 

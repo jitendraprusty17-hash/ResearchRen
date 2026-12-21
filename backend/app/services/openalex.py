@@ -8,6 +8,7 @@ import httpx
 
 from app.config import settings
 from app.db import normalize_doi
+from app.domain_taxonomy import resolve_openalex_domain_filters
 from app.errors import (
     UpstreamAuthError,
     UpstreamError,
@@ -18,7 +19,7 @@ from app.errors import (
 OPENALEX_WORKS_URL = "https://api.openalex.org/works"
 OPENALEX_SELECT_FIELDS = (
     "id,doi,title,display_name,abstract_inverted_index,"
-    "authorships,publication_year,primary_location,cited_by_count"
+    "authorships,publication_year,primary_location,cited_by_count,primary_topic"
 )
 DEFAULT_TIMEOUT = httpx.Timeout(connect=5.0, read=15.0, write=5.0, pool=5.0)
 
@@ -131,6 +132,21 @@ def normalize_openalex_work(work: Any) -> dict[str, Any] | None:
     raw_id_url = work.get("id") if isinstance(work.get("id"), str) else None
     venue, url = _extract_venue_and_url(work.get("primary_location"), raw_id_url)
 
+    primary_domain: str | None = None
+    primary_field: str | None = None
+    primary_subfield: str | None = None
+    primary_topic = work.get("primary_topic")
+    if isinstance(primary_topic, dict):
+        dom = primary_topic.get("domain")
+        if isinstance(dom, dict) and isinstance(dom.get("display_name"), str):
+            primary_domain = dom["display_name"].strip() or None
+        fld = primary_topic.get("field")
+        if isinstance(fld, dict) and isinstance(fld.get("display_name"), str):
+            primary_field = fld["display_name"].strip() or None
+        sub = primary_topic.get("subfield")
+        if isinstance(sub, dict) and isinstance(sub.get("display_name"), str):
+            primary_subfield = sub["display_name"].strip() or None
+
     return {
         "id": paper_id,
         "doi": doi,
@@ -143,6 +159,9 @@ def normalize_openalex_work(work: Any) -> dict[str, Any] | None:
         "venue": venue,
         "url": url,
         "citation_count": citation_count,
+        "primary_domain": primary_domain,
+        "primary_field": primary_field,
+        "primary_subfield": primary_subfield,
     }
 
 
@@ -212,6 +231,7 @@ def build_openalex_params(
     year_from: int | None = None,
     year_to: int | None = None,
     require_abstract: bool = True,
+    domains: list[str] | None = None,
     api_key: str | None = None,
 ) -> dict[str, str | int]:
     params: dict[str, str | int] = {
@@ -229,6 +249,7 @@ def build_openalex_params(
         filters.append(f"publication_year:>{year_from - 1}")
     elif year_to is not None:
         filters.append(f"publication_year:<{year_to + 1}")
+    filters.extend(resolve_openalex_domain_filters(domains))
 
     if filters:
         params["filter"] = ",".join(filters)
@@ -257,6 +278,7 @@ def fetch_openalex_works(
     year_from: int | None = None,
     year_to: int | None = None,
     require_abstract: bool = True,
+    domains: list[str] | None = None,
     api_key: str | None = None,
     client: httpx.Client | None = None,
     timeout: httpx.Timeout = DEFAULT_TIMEOUT,
@@ -268,6 +290,7 @@ def fetch_openalex_works(
         year_from=year_from,
         year_to=year_to,
         require_abstract=require_abstract,
+        domains=domains,
         api_key=api_key,
     )
     secret_key = str(params["api_key"]) if "api_key" in params else None
@@ -344,6 +367,7 @@ def search_openalex(
     year_from: int | None = None,
     year_to: int | None = None,
     require_abstract: bool = True,
+    domains: list[str] | None = None,
     api_key: str | None = None,
     client: httpx.Client | None = None,
 ) -> list[dict[str, Any]]:
@@ -354,6 +378,7 @@ def search_openalex(
         year_from=year_from,
         year_to=year_to,
         require_abstract=require_abstract,
+        domains=domains,
         api_key=api_key,
         client=client,
     )

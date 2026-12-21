@@ -36,6 +36,7 @@ def build_cache_key(request: SearchRequest) -> str:
         "year_to": request.year_to,
         "mode": request.mode,
         "include_without_abstract": request.include_without_abstract,
+        "domains": list(request.domains),
     }
     encoded = json.dumps(key_payload, sort_keys=True).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
@@ -92,6 +93,7 @@ def execute_search(
             year_from=request.year_from,
             year_to=request.year_to,
             require_abstract=not request.include_without_abstract,
+            domains=request.domains,
             client=openalex_client,
         )
     except UpstreamRateLimitedError:
@@ -124,6 +126,7 @@ def execute_search(
             "cached": False,
             "mode_used": "tfidf",
             "clustering_status": "skipped",
+            "domains_applied": list(request.domains),
             "warnings": warnings,
             "papers": [],
             "clusters": [],
@@ -199,6 +202,9 @@ def execute_search(
                 "score_components": score_comp,
                 "keywords": kw_terms,
                 "cluster_id": cluster_id,
+                "primary_domain": paper.get("primary_domain"),
+                "primary_field": paper.get("primary_field"),
+                "primary_subfield": paper.get("primary_subfield"),
             }
         )
 
@@ -211,6 +217,9 @@ def execute_search(
                 "embedding_score": score_comp.get("embedding"),
                 "keywords": kw_terms,
                 "cluster_id": cluster_id,
+                "primary_domain": paper.get("primary_domain"),
+                "primary_field": paper.get("primary_field"),
+                "primary_subfield": paper.get("primary_subfield"),
             }
         )
 
@@ -240,6 +249,7 @@ def execute_search(
         "cached": False,
         "mode_used": mode_used,
         "clustering_status": cluster_out["status"],
+        "domains_applied": list(request.domains),
         "warnings": warnings,
         "papers": final_papers,
         "clusters": clusters_summary,

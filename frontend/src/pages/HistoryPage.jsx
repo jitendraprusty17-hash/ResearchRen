@@ -97,7 +97,7 @@ export default function HistoryPage() {
             Queries executed in Discover Research are saved here automatically.
           </p>
           <Link
-            to="/discover"
+            to="/app/discover"
             className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#303331] px-4 py-2 text-xs font-medium text-[#FFFFFF]"
           >
             <span>Go to Discover Research</span>
@@ -131,7 +131,7 @@ export default function HistoryPage() {
 
                   <div className="flex shrink-0 items-center gap-2">
                     <Link
-                      to={`/discover?searchId=${item.search_id}`}
+                      to={`/app/discover?searchId=${item.search_id}`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#303331] px-4 py-1.5 text-xs font-medium text-[#FFFFFF] hover:opacity-90"
                     >
                       <span>Open results</span>

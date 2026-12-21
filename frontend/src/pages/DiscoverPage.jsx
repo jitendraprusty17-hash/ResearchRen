@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import { AlertCircle, ArrowRight, Database, GitCompareArrows, RefreshCw, Search, Sparkles } from "lucide-react";
-import { getRelatedPapers, getSearchById, searchPapers } from "../api/client";
+import { getDomains, getRelatedPapers, getSearchById, searchPapers } from "../api/client";
+import DomainSelector from "../components/DomainSelector";
 import PaperCard from "../components/PaperCard";
 import RelatedPanel from "../components/RelatedPanel";
 import SearchLoadingBanner from "../components/SearchLoadingBanner";
+import { FALLBACK_DOMAINS } from "../data/domains";
 
 const EXAMPLE_QUERIES = [
   "Graph neural networks for molecular property prediction",
@@ -88,6 +90,18 @@ export default function DiscoverPage() {
   const { compareSelection = [], toggleComparePaper, clearCompareSelection } = useOutletContext();
 
   const [query, setQuery] = useState(searchParams.get("q") || "");
+  const [domainsCatalog, setDomainsCatalog] = useState(FALLBACK_DOMAINS);
+  const [selectedDomains, setSelectedDomains] = useState(() => {
+    const single = searchParams.get("domain");
+    const multi = searchParams.get("domains");
+    const raw = [
+      ...(single ? [single] : []),
+      ...(multi ? multi.split(",") : []),
+    ]
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    return Array.from(new Set(raw));
+  });
   const [maxResults, setMaxResults] = useState(20);
   const [yearFrom, setYearFrom] = useState("");
   const [yearTo, setYearTo] = useState("");
@@ -125,10 +139,27 @@ export default function DiscoverPage() {
     [data?.search_id, mode]
   );
 
+  useEffect(() => {
+    let active = true;
+    getDomains()
+      .then((res) => {
+        if (active && Array.isArray(res?.domains) && res.domains.length > 0) {
+          setDomainsCatalog(res.domains);
+        }
+      })
+      .catch(() => {
+        // Keep fallback domains when offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const runSearch = useCallback(
     async (overrides = {}) => {
       const targetQuery = (overrides.query ?? query).trim();
       const targetRefresh = overrides.refresh ?? refresh;
+      const targetDomains = overrides.domains ?? selectedDomains;
 
       if (targetQuery.length < 3) {
         setStatus("error");
@@ -159,6 +190,7 @@ export default function DiscoverPage() {
           refresh: targetRefresh,
           mode,
           include_without_abstract: includeWithoutAbstract,
+          domains: targetDomains,
         });
         setData(result);
         setStatus("success");
@@ -168,7 +200,7 @@ export default function DiscoverPage() {
         setErrorMsg(err.message || "Search failed. Please try again.");
       }
     },
-    [query, maxResults, yearFrom, yearTo, refresh, mode, includeWithoutAbstract]
+    [query, maxResults, yearFrom, yearTo, refresh, mode, includeWithoutAbstract, selectedDomains]
   );
 
   // Load saved search if ?searchId= is present, or auto-run if ?q= came from Dashboard.
@@ -184,6 +216,7 @@ export default function DiscoverPage() {
         .then((res) => {
           if (!active) return;
           setQuery(res.query || "");
+          setSelectedDomains(Array.isArray(res.domains_applied) ? res.domains_applied : []);
           setData(res);
           setLastRequestedMode(res.mode_used || "tfidf");
           setStatus("success");
@@ -222,6 +255,17 @@ export default function DiscoverPage() {
           Search OpenAlex literature and re-rank results using TF-IDF and optional CPU embeddings.
         </p>
       </div>
+
+      {/* Domain Discovery & Filter */}
+      <DomainSelector
+        domains={domainsCatalog}
+        selectedIds={selectedDomains}
+        onChange={setSelectedDomains}
+        multiple
+        defaultOpen={selectedDomains.length > 0}
+        title="Research Domain Filter"
+        subtitle="Browse A–Z, explore categories, or get guided recommendations. Applied directly to OpenAlex retrieval."
+      />
 
       {/* Search & Filters Form */}
       <form
@@ -395,6 +439,21 @@ export default function DiscoverPage() {
               {data.papers.length === 1 ? "paper" : "papers"} for{" "}
               <span className="font-medium text-[#303331]">“{data.query}”</span>{" "}
               <span className="font-mono text-[11px]">(search #{data.search_id})</span>
+              {Array.isArray(data.domains_applied) && data.domains_applied.length > 0 && (
+                <span className="ml-2 inline-flex flex-wrap gap-1">
+                  {data.domains_applied.map((did) => {
+                    const dom = domainsCatalog.find((d) => d.id === did);
+                    return (
+                      <span
+                        key={did}
+                        className="rounded-full bg-[#102B35]/10 px-2 py-0.5 text-[11px] font-medium text-[#102B35]"
+                      >
+                        {dom ? dom.name : did}
+                      </span>
+                    );
+                  })}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-2">
@@ -464,7 +523,7 @@ export default function DiscoverPage() {
                   Clear
                 </button>
                 <Link
-                  to="/compare"
+                  to="/app/compare"
                   className="inline-flex items-center gap-1 rounded-full bg-[#303331] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF] hover:opacity-90"
                 >
                   <span>Compare Papers</span>
@@ -491,9 +550,22 @@ export default function DiscoverPage() {
             <div className="rounded-2xl border border-dashed border-[#D6D7D0] bg-[#FFFFFF] p-8 text-center">
               <p className="text-sm font-semibold text-[#303331]">No matching papers found</p>
               <p className="mt-1 text-xs text-[#777A75]">
-                Try broadening your query, widening year filters, or enabling “Include papers
-                without abstracts”.
+                {Array.isArray(data.domains_applied) && data.domains_applied.length > 0
+                  ? "No OpenAlex works matched your query within the selected domain filter(s). Try broadening your query or clearing the domain filter."
+                  : "Try broadening your query, widening year filters, or enabling “Include papers without abstracts”."}
               </p>
+              {selectedDomains.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDomains([]);
+                    runSearch({ domains: [] });
+                  }}
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#102B35] px-4 py-1.5 text-xs font-medium text-[#FFFFFF] hover:opacity-90"
+                >
+                  Clear domain filters &amp; retry
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-3">

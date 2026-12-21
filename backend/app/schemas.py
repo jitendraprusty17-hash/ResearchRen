@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.domain_taxonomy import normalize_domain_ids
+
 
 class SearchRequest(BaseModel):
     query: str = Field(..., min_length=3, max_length=300)
@@ -13,6 +15,12 @@ class SearchRequest(BaseModel):
     refresh: bool = Field(default=False)
     mode: Literal["auto", "tfidf"] = Field(default="auto")
     include_without_abstract: bool = Field(default=False)
+    domains: list[str] = Field(default_factory=list)
+
+    @field_validator("domains")
+    @classmethod
+    def validate_domains(cls, value: list[str]) -> list[str]:
+        return normalize_domain_ids(value)
 
     @field_validator("query")
     @classmethod
@@ -48,11 +56,17 @@ class PaperResultSchema(BaseModel):
     has_abstract: bool
     abstract_source: str | None = None
     citation_count: int | None = None
+    primary_domain: str | None = None
+    primary_field: str | None = None
+    primary_subfield: str | None = None
     rank: int
     score: float
     score_components: ScoreComponentsSchema
     keywords: list[str]
     cluster_id: int | None = None
+    primary_domain: str | None = None
+    primary_field: str | None = None
+    primary_subfield: str | None = None
 
 
 class ClusterSummarySchema(BaseModel):
@@ -68,6 +82,7 @@ class SearchResponse(BaseModel):
     cached: bool
     mode_used: Literal["tfidf", "hybrid"]
     clustering_status: Literal["ok", "fallback", "skipped"]
+    domains_applied: list[str] = Field(default_factory=list)
     warnings: list[str]
     papers: list[PaperResultSchema]
     clusters: list[ClusterSummarySchema]
@@ -102,6 +117,9 @@ class RelatedPaperSchema(BaseModel):
     score_components: ScoreComponentsSchema
     keywords: list[str]
     cluster_id: int | None = None
+    primary_domain: str | None = None
+    primary_field: str | None = None
+    primary_subfield: str | None = None
 
 
 class RelatedPapersResponse(BaseModel):
@@ -137,6 +155,9 @@ class ComparePaperMetadata(BaseModel):
     has_abstract: bool
     abstract_source: str | None = None
     citation_count: int | None = None
+    primary_domain: str | None = None
+    primary_field: str | None = None
+    primary_subfield: str | None = None
 
 
 class AbstractAvailabilitySchema(BaseModel):
@@ -181,6 +202,18 @@ class AuthorCount(BaseModel):
     paper_count: int
 
 
+class DomainDistributionItem(BaseModel):
+    domain: str
+    paper_count: int
+
+
+class CoverageTimelineItem(BaseModel):
+    year: int
+    paper_count: int
+    cumulative_papers: int
+    with_abstract: int
+
+
 class InsightsResponse(BaseModel):
     search_id: int
     query: str
@@ -189,5 +222,50 @@ class InsightsResponse(BaseModel):
     top_keywords: list[KeywordCount]
     cluster_sizes: list[ClusterSizeSummary]
     author_distribution: list[AuthorCount]
+    domain_distribution: list[DomainDistributionItem] = Field(default_factory=list)
+    coverage_timeline: list[CoverageTimelineItem] = Field(default_factory=list)
     observations: list[str]
+    notes: str
+
+
+class WorkspaceInsightsResponse(BaseModel):
+    scope: Literal["workspace"] = "workspace"
+    total_searches: int
+    total_unique_papers: int
+    filtered_papers: int
+    year_distribution: list[YearCount]
+    top_keywords: list[KeywordCount]
+    author_distribution: list[AuthorCount]
+    domain_distribution: list[DomainDistributionItem]
+    coverage_timeline: list[CoverageTimelineItem]
+    available_domains: list[str]
+    observations: list[str]
+    notes: str
+
+
+class DomainSchema(BaseModel):
+    id: str
+    name: str
+    description: str
+    subdomains: list[str]
+    openalex_label: str
+
+
+class DomainsResponse(BaseModel):
+    domains: list[DomainSchema]
+
+
+class CompareRecommendationItem(BaseModel):
+    paper_a: ComparePaperMetadata
+    paper_b: ComparePaperMetadata
+    category: str
+    reason: str
+    shared_keywords: list[str]
+    tfidf_similarity: float
+    year_difference: int | None = None
+
+
+class CompareRecommendationsResponse(BaseModel):
+    recommendations: list[CompareRecommendationItem]
+    total_candidates: int
     notes: str

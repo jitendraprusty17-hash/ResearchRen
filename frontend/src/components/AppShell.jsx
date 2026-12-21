@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Link, Outlet } from "react-router-dom";
 import {
   BarChart3,
   Clock,
@@ -13,17 +13,17 @@ import {
 import { getHealth } from "../api/client";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/discover", label: "Discover Research", icon: Search },
-  { to: "/history", label: "Search History", icon: Clock },
-  { to: "/compare", label: "Compare Papers", icon: GitCompareArrows },
-  { to: "/insights", label: "Research Insights", icon: BarChart3 },
+  { to: "/app", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/app/discover", label: "Discover Research", icon: Search },
+  { to: "/app/history", label: "Search History", icon: Clock },
+  { to: "/app/compare", label: "Compare Papers", icon: GitCompareArrows },
+  { to: "/app/insights", label: "Research Insights", icon: BarChart3 },
 ];
 
 function ResearchRadarLogo() {
   return (
-    <div className="flex items-center gap-2.5">
-      <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#303331] text-[#F7F7F3]">
+    <Link to="/" className="flex items-center gap-2.5 group" title="Back to Landing Page">
+      <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#303331] text-[#F7F7F3] transition-transform group-hover:scale-105">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
           <circle cx="12" cy="12" r="8" className="opacity-45" />
           <circle cx="12" cy="12" r="4" className="opacity-75" />
@@ -39,10 +39,10 @@ function ResearchRadarLogo() {
           ResearchRadar
         </span>
         <span className="block text-[11px] font-medium uppercase tracking-wider text-[#777A75]">
-          Lite · v1.0
+          Lite · v1.1
         </span>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -76,7 +76,7 @@ function SidebarContent({ healthState, onRefreshHealth, onNavigate, compareCount
                 <>
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="truncate">{label}</span>
-                  {to === "/compare" && compareCount > 0 && (
+                  {to === "/app/compare" && compareCount > 0 && (
                     <span
                       className={[
                         "ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums",
@@ -88,7 +88,7 @@ function SidebarContent({ healthState, onRefreshHealth, onNavigate, compareCount
                       {compareCount}/2
                     </span>
                   )}
-                  {isActive && !(to === "/compare" && compareCount > 0) && (
+                  {isActive && !(to === "/app/compare" && compareCount > 0) && (
                     <span
                       className="ml-auto h-2 w-2 rounded-full bg-[#E8F044]"
                       aria-hidden="true"

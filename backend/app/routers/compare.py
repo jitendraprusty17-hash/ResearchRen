@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from app.config import settings
-from app.db import get_paper, init_schema
+from app.db import get_paper, get_workspace_corpus, init_schema
+from app.domain_taxonomy import DOMAIN_BY_ID
 from app.errors import NotFoundError
 from app.nlp.embeddings import compute_embedding_similarities
 from app.nlp.keywords import extract_keywords
@@ -15,6 +17,8 @@ from app.nlp.tfidf import vectorize_corpus_and_query
 from app.schemas import (
     AbstractAvailabilitySchema,
     ComparePaperMetadata,
+    CompareRecommendationItem,
+    CompareRecommendationsResponse,
     CompareRequest,
     CompareResponse,
     ScoreComponentsSchema,
@@ -39,6 +43,9 @@ def _to_metadata(paper: dict[str, Any]) -> ComparePaperMetadata:
         has_abstract=_has_abstract(paper),
         abstract_source=paper.get("abstract_source"),
         citation_count=paper.get("citation_count"),
+        primary_domain=paper.get("primary_domain"),
+        primary_field=paper.get("primary_field"),
+        primary_subfield=paper.get("primary_subfield"),
     )
 
 
@@ -169,4 +176,174 @@ def compare_papers(request: CompareRequest) -> CompareResponse:
         similarities=similarities,
         differences=differences,
         warnings=warnings,
+    )
+
+
+def _paper_matches_domain(paper: dict[str, Any], domain_filter: str | None) -> bool:
+    if not domain_filter or not domain_filter.strip():
+        return True
+    key = domain_filter.strip().lower()
+    dom_entry = DOMAIN_BY_ID.get(key)
+    fields_text = " ".join(
+        str(paper.get(k) or "").lower()
+        for k in ("primary_domain", "primary_field", "primary_subfield")
+    )
+    if dom_entry:
+        # Match against the OpenAlex field/subfield display names or domain name
+        if dom_entry["name"].lower() in fields_text:
+            return True
+        for sub in dom_entry.get("subdomains") or []:
+            if sub.lower() in fields_text:
+                return True
+        # Also check primary_field against known OpenAlex field names for this domain
+        field_hints = {
+            "artificial-intelligence": ("artificial intelligence", "computer vision", "computer science"),
+            "biology": ("biology", "biochemistry", "genetics", "neuroscience", "immunology", "agricultural"),
+            "business-economics": ("business", "economics", "decision sciences"),
+            "chemistry": ("chemistry", "chemical engineering"),
+            "computer-science": ("computer science",),
+            "data-science": ("information systems", "statistics", "decision sciences", "artificial intelligence"),
+            "engineering": ("engineering", "materials science", "energy"),
+            "environmental-science": ("environmental", "earth and planetary"),
+            "healthcare": ("medicine", "nursing", "health professions", "pharmacology", "dentistry"),
+            "mathematics": ("mathematics",),
+            "physics": ("physics",),
+            "robotics": ("control and systems", "robotics", "artificial intelligence"),
+            "social-sciences": ("social sciences", "psychology", "arts and humanities"),
+        }
+        return any(h in fields_text for h in field_hints.get(key, ()))
+    return key in fields_text
+
+
+@router.get("/compare/recommendations", response_model=CompareRecommendationsResponse)
+def get_compare_recommendations(
+    domain: str | None = Query(default=None),
+    limit: int = Query(default=6, ge=1, le=12),
+) -> CompareRecommendationsResponse:
+    init_schema()
+    corpus = get_workspace_corpus()
+    all_papers = corpus.get("papers") or []
+
+    candidates = [p for p in all_papers if _paper_matches_domain(p, domain)]
+    # Cap candidate pool to most recent 30 papers for fast pairwise TF-IDF calculation.
+    candidates = candidates[:30]
+    total_candidates = len(candidates)
+
+    if total_candidates < 2:
+        return CompareRecommendationsResponse(
+            recommendations=[],
+            total_candidates=total_candidates,
+            notes="At least two persisted papers are required to recommend comparison pairs.",
+        )
+
+    texts = [build_paper_text(p) for p in candidates]
+    valid_indices = [i for i, t in enumerate(texts) if tokenize(t)]
+    if len(valid_indices) < 2:
+        return CompareRecommendationsResponse(
+            recommendations=[],
+            total_candidates=total_candidates,
+            notes="Persisted papers lack enough tokenisable text to compute comparison pairs.",
+        )
+
+    vectorizer = TfidfVectorizer(
+        analyzer="word",
+        tokenizer=tokenize,
+        preprocessor=None,
+        lowercase=False,
+        token_pattern=None,
+        ngram_range=(1, 2),
+        sublinear_tf=True,
+        min_df=1,
+    )
+    matrix = vectorizer.fit_transform([texts[i] for i in valid_indices])
+    sim_matrix = cosine_similarity(matrix)
+
+    kw_sets = [set(candidates[i].get("keywords") or []) for i in valid_indices]
+    pairs: list[dict[str, Any]] = []
+
+    for a_pos in range(len(valid_indices)):
+        for b_pos in range(a_pos + 1, len(valid_indices)):
+            pa = candidates[valid_indices[a_pos]]
+            pb = candidates[valid_indices[b_pos]]
+            sim = round(max(0.0, min(1.0, float(sim_matrix[a_pos, b_pos]))), 4)
+            shared_kws = sorted(kw_sets[a_pos] & kw_sets[b_pos])
+            ya = pa.get("year")
+            yb = pb.get("year")
+            year_diff = abs(int(ya) - int(yb)) if ya is not None and yb is not None else None
+            both_abs = _has_abstract(pa) and _has_abstract(pb)
+
+            if sim >= 0.25 and shared_kws:
+                category = "Similar research focus"
+                reason = (
+                    f"High lexical overlap (TF-IDF {sim:.2f}) with shared keywords: "
+                    f"{', '.join(shared_kws[:3])}."
+                )
+            elif year_diff is not None and year_diff >= 2 and (shared_kws or sim >= 0.1):
+                category = "Different publication years"
+                reason = (
+                    f"Published {year_diff} years apart ({ya} vs {yb}) with related focus "
+                    f"(TF-IDF {sim:.2f})."
+                )
+            elif shared_kws:
+                category = "Related keywords"
+                reason = f"Shares extracted keywords ({', '.join(shared_kws[:3])}) with TF-IDF {sim:.2f}."
+            elif both_abs and sim >= 0.03:
+                category = "Distinct keyword profiles"
+                reason = (
+                    f"Both have abstracts with low keyword overlap (TF-IDF {sim:.2f}), "
+                    "useful for contrasting different perspectives."
+                )
+            else:
+                continue
+
+            pairs.append(
+                {
+                    "paper_a": _to_metadata(pa),
+                    "paper_b": _to_metadata(pb),
+                    "category": category,
+                    "reason": reason,
+                    "shared_keywords": shared_kws[:6],
+                    "tfidf_similarity": sim,
+                    "year_difference": year_diff,
+                    "_rank_score": sim + (0.15 if both_abs else 0.0) + (0.05 * len(shared_kws)),
+                }
+            )
+
+    pairs.sort(key=lambda item: item["_rank_score"], reverse=True)
+
+    # Pick diverse categories first before filling remaining slots
+    selected: list[CompareRecommendationItem] = []
+    seen_cats: set[str] = set()
+    used_pair_keys: set[tuple[str, str]] = set()
+
+    for pass_num in (1, 2):
+        for p in pairs:
+            if len(selected) >= limit:
+                break
+            pair_key = (p["paper_a"].id, p["paper_b"].id)
+            if pair_key in used_pair_keys:
+                continue
+            if pass_num == 1 and p["category"] in seen_cats:
+                continue
+            seen_cats.add(p["category"])
+            used_pair_keys.add(pair_key)
+            selected.append(
+                CompareRecommendationItem(
+                    paper_a=p["paper_a"],
+                    paper_b=p["paper_b"],
+                    category=p["category"],
+                    reason=p["reason"],
+                    shared_keywords=p["shared_keywords"],
+                    tfidf_similarity=p["tfidf_similarity"],
+                    year_difference=p["year_difference"],
+                )
+            )
+
+    return CompareRecommendationsResponse(
+        recommendations=selected,
+        total_candidates=total_candidates,
+        notes=(
+            "Candidate pairs are computed from persisted papers using TF-IDF similarity, "
+            "extracted keywords, publication years, and abstract availability."
+        ),
     )

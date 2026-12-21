@@ -21,6 +21,9 @@ CREATE TABLE IF NOT EXISTS papers (
   venue TEXT,
   url TEXT,
   citation_count INTEGER,
+  primary_domain TEXT,
+  primary_field TEXT,
+  primary_subfield TEXT,
   fetched_at TEXT NOT NULL
 );
 
@@ -105,6 +108,7 @@ def resolve_db_path(db_path: Path | str | None = None) -> Path:
 
 
 def _row_to_paper(row: sqlite3.Row) -> dict[str, Any]:
+    keys = row.keys()
     return {
         "id": row["id"],
         "doi": row["doi"],
@@ -116,6 +120,9 @@ def _row_to_paper(row: sqlite3.Row) -> dict[str, Any]:
         "venue": row["venue"],
         "url": row["url"],
         "citation_count": row["citation_count"],
+        "primary_domain": row["primary_domain"] if "primary_domain" in keys else None,
+        "primary_field": row["primary_field"] if "primary_field" in keys else None,
+        "primary_subfield": row["primary_subfield"] if "primary_subfield" in keys else None,
         "fetched_at": row["fetched_at"],
     }
 
@@ -160,6 +167,12 @@ def init_schema(db_path: Path | str | None = None) -> Path:
         conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
         with conn:
             conn.executescript(SCHEMA_SQL)
+            existing_cols = {
+                r["name"] for r in conn.execute("PRAGMA table_info(papers)").fetchall()
+            }
+            for col_name in ("primary_domain", "primary_field", "primary_subfield"):
+                if col_name not in existing_cols:
+                    conn.execute(f"ALTER TABLE papers ADD COLUMN {col_name} TEXT")
     return path
 
 
@@ -183,6 +196,9 @@ def upsert_paper(paper: dict[str, Any], db_path: Path | str | None = None) -> st
     venue = paper.get("venue")
     url = paper.get("url")
     citation_count = paper.get("citation_count")
+    primary_domain = paper.get("primary_domain")
+    primary_field = paper.get("primary_field")
+    primary_subfield = paper.get("primary_subfield")
     fetched_at = paper.get("fetched_at") or format_utc(utc_now())
 
     with get_connection(db_path) as conn:
@@ -207,6 +223,9 @@ def upsert_paper(paper: dict[str, Any], db_path: Path | str | None = None) -> st
                         venue = COALESCE(?, venue),
                         url = COALESCE(?, url),
                         citation_count = COALESCE(?, citation_count),
+                        primary_domain = COALESCE(?, primary_domain),
+                        primary_field = COALESCE(?, primary_field),
+                        primary_subfield = COALESCE(?, primary_subfield),
                         fetched_at = ?
                     WHERE id = ?
                     """,
@@ -220,6 +239,9 @@ def upsert_paper(paper: dict[str, Any], db_path: Path | str | None = None) -> st
                         venue,
                         url,
                         citation_count,
+                        primary_domain,
+                        primary_field,
+                        primary_subfield,
                         fetched_at,
                         target_id,
                     ),
@@ -230,9 +252,10 @@ def upsert_paper(paper: dict[str, Any], db_path: Path | str | None = None) -> st
                 """
                 INSERT INTO papers (
                     id, doi, title, abstract, abstract_source, authors_json,
-                    year, venue, url, citation_count, fetched_at
+                    year, venue, url, citation_count,
+                    primary_domain, primary_field, primary_subfield, fetched_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
                     doi = COALESCE(excluded.doi, papers.doi),
                     title = excluded.title,
@@ -246,6 +269,9 @@ def upsert_paper(paper: dict[str, Any], db_path: Path | str | None = None) -> st
                     venue = COALESCE(excluded.venue, papers.venue),
                     url = COALESCE(excluded.url, papers.url),
                     citation_count = COALESCE(excluded.citation_count, papers.citation_count),
+                    primary_domain = COALESCE(excluded.primary_domain, papers.primary_domain),
+                    primary_field = COALESCE(excluded.primary_field, papers.primary_field),
+                    primary_subfield = COALESCE(excluded.primary_subfield, papers.primary_subfield),
                     fetched_at = excluded.fetched_at
                 """,
                 (
@@ -259,6 +285,9 @@ def upsert_paper(paper: dict[str, Any], db_path: Path | str | None = None) -> st
                     venue,
                     url,
                     citation_count,
+                    primary_domain,
+                    primary_field,
+                    primary_subfield,
                     fetched_at,
                 ),
             )
@@ -348,7 +377,8 @@ def get_search(search_id: int, db_path: Path | str | None = None) -> dict[str, A
         result_rows = conn.execute(
             """
             SELECT sr.*, p.doi, p.title, p.abstract, p.abstract_source, p.authors_json,
-                   p.year, p.venue, p.url, p.citation_count, p.fetched_at
+                   p.year, p.venue, p.url, p.citation_count,
+                   p.primary_domain, p.primary_field, p.primary_subfield, p.fetched_at
             FROM search_results sr
             JOIN papers p ON p.id = sr.paper_id
             WHERE sr.search_id = ?
@@ -378,6 +408,9 @@ def get_search(search_id: int, db_path: Path | str | None = None) -> dict[str, A
                 "venue": r["venue"],
                 "url": r["url"],
                 "citation_count": r["citation_count"],
+                "primary_domain": r["primary_domain"],
+                "primary_field": r["primary_field"],
+                "primary_subfield": r["primary_subfield"],
                 "fetched_at": r["fetched_at"],
             },
         }
@@ -527,6 +560,47 @@ def delete_cache_entry(cache_key: str, db_path: Path | str | None = None) -> boo
             return cursor.rowcount > 0
 
 
+def get_workspace_corpus(db_path: Path | str | None = None) -> dict[str, Any]:
+    """Return deduplicated persisted papers and their aggregated keywords across all searches."""
+    with get_connection(db_path) as conn:
+        total_searches = int(conn.execute("SELECT COUNT(*) FROM searches").fetchone()[0])
+        paper_rows = conn.execute(
+            "SELECT * FROM papers ORDER BY fetched_at DESC"
+        ).fetchall()
+        kw_rows = conn.execute(
+            "SELECT paper_id, keywords_json FROM search_results"
+        ).fetchall()
+
+    kw_by_paper: dict[str, set[str]] = {}
+    for row in kw_rows:
+        pid = row["paper_id"]
+        kws = json.loads(row["keywords_json"]) if row["keywords_json"] else []
+        bucket = kw_by_paper.setdefault(pid, set())
+        for kw in kws:
+            if isinstance(kw, str) and kw.strip():
+                bucket.add(kw.strip())
+
+    seen_ids: set[str] = set()
+    seen_dois: set[str] = set()
+    papers: list[dict[str, Any]] = []
+    for row in paper_rows:
+        paper = _row_to_paper(row)
+        pid = paper["id"]
+        doi = paper.get("doi")
+        if pid in seen_ids or (doi and doi in seen_dois):
+            continue
+        seen_ids.add(pid)
+        if doi:
+            seen_dois.add(doi)
+        paper["keywords"] = sorted(kw_by_paper.get(pid, set()))
+        papers.append(paper)
+
+    return {
+        "total_searches": total_searches,
+        "papers": papers,
+    }
+
+
 def purge_expired_cache(
     db_path: Path | str | None = None,
     now: datetime | None = None,
@@ -546,3 +620,44 @@ def purge_expired_cache(
                 expired_keys,
             )
             return cursor.rowcount
+
+
+def get_workspace_corpus(db_path: Path | str | None = None) -> dict[str, Any]:
+    """Return deduplicated persisted papers and their aggregated keywords across all searches."""
+    with get_connection(db_path) as conn:
+        total_searches = int(conn.execute("SELECT COUNT(*) FROM searches").fetchone()[0])
+        paper_rows = conn.execute(
+            "SELECT * FROM papers ORDER BY fetched_at DESC"
+        ).fetchall()
+        kw_rows = conn.execute(
+            "SELECT paper_id, keywords_json FROM search_results"
+        ).fetchall()
+
+    kw_by_paper: dict[str, set[str]] = {}
+    for row in kw_rows:
+        pid = row["paper_id"]
+        kws = json.loads(row["keywords_json"]) if row["keywords_json"] else []
+        bucket = kw_by_paper.setdefault(pid, set())
+        for kw in kws:
+            if isinstance(kw, str) and kw.strip():
+                bucket.add(kw.strip())
+
+    seen_ids: set[str] = set()
+    seen_dois: set[str] = set()
+    papers: list[dict[str, Any]] = []
+    for row in paper_rows:
+        paper = _row_to_paper(row)
+        pid = paper["id"]
+        doi = paper.get("doi")
+        if pid in seen_ids or (doi and doi in seen_dois):
+            continue
+        seen_ids.add(pid)
+        if doi:
+            seen_dois.add(doi)
+        paper["keywords"] = sorted(kw_by_paper.get(pid, set()))
+        papers.append(paper)
+
+    return {
+        "total_searches": total_searches,
+        "papers": papers,
+    }

@@ -94,6 +94,9 @@ def get_search_by_id(search_id: int) -> SearchResponse:
                 ),
                 keywords=item.get("keywords") or [],
                 cluster_id=cid,
+                primary_domain=p.get("primary_domain"),
+                primary_field=p.get("primary_field"),
+                primary_subfield=p.get("primary_subfield"),
             )
         )
 
@@ -125,6 +128,7 @@ def get_search_by_id(search_id: int) -> SearchResponse:
         cached=True,
         mode_used=record["mode_used"],
         clustering_status=clustering_status,
+        domains_applied=list((record.get("params") or {}).get("domains") or []),
         warnings=record["warnings"],
         papers=papers,
         clusters=cached_clusters,

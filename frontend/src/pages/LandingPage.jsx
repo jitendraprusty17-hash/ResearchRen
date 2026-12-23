@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Compass, GitCompareArrows, Menu, Search, Sparkles, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, BarChart3, Compass, GitCompareArrows, Menu, Search, Sparkles, X } from "lucide-react";
 import heroOceanImg from "../assets/hero-ocean.jpg";
-import { FALLBACK_DOMAINS } from "../data/domains";
 
 const HOW_IT_WORKS = [
   {
@@ -25,42 +24,58 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const UNDER_THE_HOOD = [
+const FEATURE_HIGHLIGHTS = [
   {
-    name: "TF-IDF",
-    tag: "Lexical Weighting",
-    summary:
-      "Measures how distinctive each word or two-word phrase is across the retrieved papers, giving higher weight to specific technical terms than common words.",
+    index: "01",
+    eyebrow: "Domain Filtering",
+    depth: "200 m",
+    zone: "Sunlight Zone",
+    title: "Skip the guesswork. Search inside your field.",
+    description:
+      "Filter directly through 13 academic fields mapped to OpenAlex classifications—browse A–Z, scan categories, or answer a few quick questions to narrow results without keyword tricks.",
+    cta: "Try domain search",
+    to: "/app/discover",
+    align: "left",
+    icon: Compass,
   },
   {
-    name: "Sentence Embeddings",
-    tag: "Optional CPU Model",
-    summary:
-      "Encodes titles and abstracts with all-MiniLM-L6-v2 on CPU so related concepts can match even when authors use different phrasing.",
+    index: "02",
+    eyebrow: "Hybrid Ranking",
+    depth: "1,000 m",
+    zone: "Twilight Zone",
+    title: "Rank by meaning and exact words.",
+    description:
+      "Every paper shows its TF-IDF lexical match alongside optional CPU sentence-embedding similarity. Clear weights, no hidden scoring, and automatic fallback when offline.",
+    cta: "Inspect live rankings",
+    to: "/app/discover",
+    align: "right",
+    icon: Sparkles,
   },
   {
-    name: "Cosine Similarity",
-    tag: "Vector Alignment",
-    summary:
-      "Compares the angle between two text vectors on a 0.0 to 1.0 scale. Higher values indicate closer textual overlap, not a probability.",
+    index: "03",
+    eyebrow: "Paper Comparison",
+    depth: "2,500 m",
+    zone: "Midnight Zone",
+    title: "Two papers, side by side, in one glance.",
+    description:
+      "Compare shared keywords, publication-year gaps, abstract availability, and cosine overlap—or let the workspace suggest worthwhile pairs from papers you already saved.",
+    cta: "Compare papers",
+    to: "/app/compare",
+    align: "left",
+    icon: GitCompareArrows,
   },
   {
-    name: "Hybrid Relevance Ranking",
-    tag: "0.4 Lexical + 0.6 Semantic",
-    summary:
-      "Blends TF-IDF and embedding scores when available to balance exact keyword anchors with broader contextual meaning, falling back cleanly to TF-IDF.",
-  },
-  {
-    name: "Keyword Extraction",
-    tag: "Top-5 Per Paper",
-    summary:
-      "Selects deterministic top terms per paper with a slight preference for two-word technical phrases and automatic duplicate removal.",
-  },
-  {
-    name: "K-Means Clustering",
-    tag: "Corpus Grouping",
-    summary:
-      "Groups retrieved papers into lexical themes using silhouette scoring when at least 8 usable papers are present, falling back honestly when separation is weak.",
+    index: "04",
+    eyebrow: "Corpus Insights",
+    depth: "4,000 m",
+    zone: "Abyssal Plain",
+    title: "See the pattern across your reading.",
+    description:
+      "Toggle between a single search and your deduplicated workspace to track publication years, top keywords, primary fields, and authors without double-counting papers.",
+    cta: "Open insights",
+    to: "/app/insights",
+    align: "right",
+    icon: BarChart3,
   },
 ];
 
@@ -73,11 +88,20 @@ const DEPTH_MARKERS = [
 ];
 
 export default function LandingPage() {
-  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDomainId, setActiveDomainId] = useState(FALLBACK_DOMAINS[0].id);
+  const [activeDepthIdx, setActiveDepthIdx] = useState(0);
   const [scrollY, setScrollY] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const jumpToFeature = (idx) => {
+    setActiveDepthIdx(idx);
+    const feat = FEATURE_HIGHLIGHTS[idx];
+    if (!feat) return;
+    const el = document.getElementById(`feature-${feat.index}`);
+    if (el) {
+      el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    }
+  };
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -102,39 +126,51 @@ export default function LandingPage() {
     };
   }, []);
 
-  const selectedDomain =
-    FALLBACK_DOMAINS.find((d) => d.id === activeDomainId) || FALLBACK_DOMAINS[0];
-
-  const handleExploreDomain = (domainId) => {
-    navigate(`/app/discover?domain=${encodeURIComponent(domainId)}`);
-  };
-
   const isInDeepOcean = scrollY > 140;
   // Whale & hero artwork rises upward on scroll while deep ocean water rises behind content
   const whaleLiftPx = reducedMotion ? 0 : Math.min(scrollY * 0.55, 620);
   const oceanDepthShiftPx = reducedMotion ? 0 : Math.min(scrollY * 0.18, 220);
 
   return (
-    <div className="relative min-h-screen bg-[#071820] text-[#F7F7F3] selection:bg-[#E8F044] selection:text-[#102B35]">
-      {/* FIXED FULL-BLEED BACKGROUND LAYER: Ocean Depths + Rising Whale/Sky Artwork */}
+    <div className="relative min-h-screen bg-[#0D323D] text-[#F7F7F3] selection:bg-[#E8F044] selection:text-[#102B35]">
+      {/* FIXED FULL-BLEED BACKGROUND LAYER: Sunlit Ocean Depths + Rising Whale/Sky Artwork */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {/* Continuous deep-ocean backdrop that rises as you scroll */}
+        {/* Lighter continuous ocean backdrop from sunlit mid-water to illuminated ocean floor */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, #164C56 0%, #103842 28%, #0B252E 62%, #06141A 100%)",
-            transform: `translate3d(0, ${-oceanDepthShiftPx * 0.25}px, 0)`,
+              "linear-gradient(180deg, #277382 0%, #1C5A68 32%, #134450 68%, #0E343F 100%)",
+            transform: `translate3d(0, ${-oceanDepthShiftPx * 0.2}px, 0)`,
           }}
         />
 
-        {/* Subtle underwater volumetric light rays */}
+        {/* Diagonal sunlight shafts reaching down to the ocean floor */}
         <div
-          className="absolute inset-0 opacity-35"
+          className="absolute inset-0 opacity-50"
           style={{
             background:
-              "radial-gradient(ellipse 75% 55% at 58% 12%, rgba(28, 102, 112, 0.55) 0%, rgba(16, 43, 53, 0.18) 55%, transparent 100%)",
-            transform: `translate3d(0, ${-oceanDepthShiftPx * 0.4}px, 0)`,
+              "linear-gradient(112deg, transparent 8%, rgba(235,244,238,0.16) 18%, transparent 29%, transparent 38%, rgba(210,235,232,0.18) 49%, transparent 61%, transparent 70%, rgba(235,244,238,0.13) 80%, transparent 90%)",
+            transform: `translate3d(0, ${-oceanDepthShiftPx * 0.3}px, 0)`,
+          }}
+        />
+
+        {/* Warm sunlight glow diffusing from the surface down across the center column */}
+        <div
+          className="absolute inset-0 opacity-55"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 65% at 54% 8%, rgba(205, 232, 228, 0.36) 0%, rgba(56, 134, 146, 0.24) 48%, transparent 100%)",
+            transform: `translate3d(0, ${-oceanDepthShiftPx * 0.35}px, 0)`,
+          }}
+        />
+
+        {/* Soft sunlit caustic pool along the ocean floor */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[42vh]"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 90% at 50% 100%, rgba(154, 210, 212, 0.28) 0%, rgba(30, 96, 110, 0.14) 55%, transparent 100%)",
           }}
         />
 
@@ -150,7 +186,7 @@ export default function LandingPage() {
             alt=""
             className="h-full w-full object-cover object-center"
           />
-          {/* Soft top-left sky readability wash & bottom edge blend into deep ocean */}
+          {/* Soft top-left sky readability wash & bottom edge blend into sunlit ocean */}
           <div
             className="absolute inset-0"
             style={{
@@ -161,7 +197,7 @@ export default function LandingPage() {
           <div
             className="absolute inset-x-0 bottom-0 h-32"
             style={{
-              background: "linear-gradient(180deg, transparent 0%, #0E343E 100%)",
+              background: "linear-gradient(180deg, transparent 0%, #1C5A68 100%)",
             }}
           />
         </div>
@@ -206,16 +242,10 @@ export default function LandingPage() {
               How It Works
             </a>
             <a
-              href="#domains"
+              href="#features"
               className="font-mono-editorial text-[11px] font-medium uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
             >
-              Domains
-            </a>
-            <a
-              href="#under-the-hood"
-              className="font-mono-editorial text-[11px] font-medium uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
-            >
-              Under the Hood
+              Features
             </a>
             <Link
               to="/app"
@@ -258,11 +288,8 @@ export default function LandingPage() {
               <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
                 How It Works
               </a>
-              <a href="#domains" onClick={() => setMobileMenuOpen(false)}>
-                Domains
-              </a>
-              <a href="#under-the-hood" onClick={() => setMobileMenuOpen(false)}>
-                Under the Hood
+              <a href="#features" onClick={() => setMobileMenuOpen(false)}>
+                Features
               </a>
               <Link to="/app" onClick={() => setMobileMenuOpen(false)}>
                 Workspace Dashboard
@@ -326,12 +353,12 @@ export default function LandingPage() {
               <a href="#how-it-works" className="hover:text-[#102B35]">
                 Discover
               </a>
-              <a href="#domains" className="hover:text-[#102B35]">
-                Domains
+              <a href="#features" className="hover:text-[#102B35]">
+                Features
               </a>
-              <a href="#under-the-hood" className="hover:text-[#102B35]">
-                NLP Core
-              </a>
+              <Link to="/app/insights" className="hover:text-[#102B35]">
+                Insights
+              </Link>
               <Link to="/app/compare" className="hover:text-[#102B35]">
                 Compare
               </Link>
@@ -377,7 +404,7 @@ export default function LandingPage() {
 
         {/* SECTION 2 — HOW IT WORKS (Translucent glass over rising ocean depth) */}
         <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-          <div className="rounded-3xl border border-[#F7F7F3]/18 bg-[#0A222B]/55 p-6 backdrop-blur-md sm:p-10">
+          <div className="rounded-3xl border border-[#F7F7F3]/22 bg-[#0E3642]/50 p-6 backdrop-blur-md sm:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-[#F7F7F3]/15 pb-6 sm:flex-row sm:items-end">
               <div>
                 <span className="font-mono-editorial text-[11px] uppercase tracking-[0.18em] text-[#E8F044]">
@@ -428,140 +455,254 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 3 — EXPLORE RESEARCH DOMAINS (Translucent glass over ocean) */}
-        <section id="domains" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
-          <div className="rounded-3xl border border-[#F7F7F3]/18 bg-[#0A222B]/55 p-6 backdrop-blur-md sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-5">
-                <span className="font-mono-editorial text-[11px] uppercase tracking-[0.18em] text-[#E8F044]">
-                  03 / Domain Discovery
-                </span>
-                <h2 className="font-serif-editorial text-3xl text-[#FFFFFF] sm:text-4xl">
-                  Explore research domains without jargon
-                </h2>
-                <p className="text-sm leading-relaxed text-[#F7F7F3]/75">
-                  Select any field below to preview its subdomains and launch OpenAlex discovery
-                  directly inside that academic classification.
-                </p>
+        {/* SECTION 3 — ALTERNATING KEY FEATURES WITH CURVED DEPTH CONNECTORS */}
+        <section id="features" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <span className="font-mono-editorial text-[11px] uppercase tracking-[0.18em] text-[#E8F044]">
+                03 / Key Features
+              </span>
+              <h2 className="font-serif-editorial mt-2 text-3xl text-[#FFFFFF] sm:text-5xl">
+                Built for clear, honest research.
+              </h2>
+            </div>
 
-                {/* Active Domain Spotlight */}
-                <div className="rounded-2xl border border-[#E8F044]/35 bg-[#071820]/65 p-6">
-                  <div className="flex items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.16em] text-[#E8F044]">
-                    <Compass className="h-3.5 w-3.5" />
-                    <span>Selected Domain</span>
-                  </div>
-                  <h3 className="font-serif-editorial mt-2 text-2xl text-[#FFFFFF]">
-                    {selectedDomain.name}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#F7F7F3]/80">
-                    {selectedDomain.description}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {selectedDomain.subdomains.map((sub) => (
-                      <span
-                        key={sub}
-                        className="rounded-full border border-[#F7F7F3]/20 bg-[#F7F7F3]/10 px-2.5 py-0.5 text-[11px] text-[#F7F7F3]"
-                      >
-                        {sub}
-                      </span>
-                    ))}
-                  </div>
+            {/* Interactive ocean depth selector */}
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Jump to feature depth"
+            >
+              {FEATURE_HIGHLIGHTS.map((feat, idx) => {
+                const isActive = activeDepthIdx === idx;
+                return (
                   <button
+                    key={feat.depth}
                     type="button"
-                    onClick={() => handleExploreDomain(selectedDomain.id)}
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E8F044] px-5 py-2 text-xs font-semibold text-[#102B35] transition-opacity hover:opacity-90"
+                    onClick={() => jumpToFeature(idx)}
+                    aria-pressed={isActive}
+                    className={[
+                      "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono-editorial text-[11px] uppercase tracking-[0.12em] transition-all",
+                      isActive
+                        ? "border-[#E8F044] bg-[#E8F044] text-[#102B35] shadow-sm"
+                        : "border-[#F7F7F3]/25 bg-[#0E3642]/55 text-[#F7F7F3]/85 backdrop-blur-sm hover:border-[#E8F044]/60 hover:text-[#FFFFFF]",
+                    ].join(" ")}
                   >
-                    <span>Search in {selectedDomain.name}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-                {FALLBACK_DOMAINS.slice(0, 8).map((dom) => {
-                  const active = dom.id === activeDomainId;
-                  return (
-                    <button
-                      key={dom.id}
-                      type="button"
-                      onClick={() => setActiveDomainId(dom.id)}
+                    <span
                       className={[
-                        "flex flex-col justify-between rounded-2xl border p-4 text-left transition-colors",
-                        active
-                          ? "border-[#E8F044]/70 bg-[#103642]/75"
-                          : "border-[#F7F7F3]/15 bg-[#071820]/45 hover:border-[#F7F7F3]/35 hover:bg-[#0B2630]/60",
+                        "h-1.5 w-1.5 rounded-full",
+                        isActive ? "bg-[#102B35]" : "bg-[#E8F044]",
                       ].join(" ")}
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#FFFFFF]">{dom.name}</span>
-                          {active && <span className="h-2 w-2 rounded-full bg-[#E8F044]" />}
-                        </div>
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#F7F7F3]/70">
-                          {dom.description}
-                        </p>
-                      </div>
-                      <div className="mt-3 font-mono-editorial text-[10px] uppercase tracking-wider text-[#E8F044]/85">
-                        {dom.subdomains.slice(0, 2).join(" · ")}
-                      </div>
-                    </button>
-                  );
-                })}
-                <div className="sm:col-span-2 flex items-center justify-between rounded-2xl border border-dashed border-[#F7F7F3]/25 bg-[#071820]/35 px-4 py-3 text-xs">
-                  <span className="text-[#F7F7F3]/75">
-                    All {FALLBACK_DOMAINS.length} domains (including A–Z browser &amp; guided
-                    picker) are available inside Discover Research.
-                  </span>
-                  <Link
-                    to="/app/discover"
-                    className="shrink-0 font-semibold text-[#E8F044] hover:underline"
-                  >
-                    View all →
-                  </Link>
-                </div>
-              </div>
+                    />
+                    <span>{feat.depth}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </section>
 
-        {/* SECTION 4 — UNDER THE HOOD (Translucent glass over deep ocean) */}
-        <section id="under-the-hood" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
-          <div className="rounded-3xl border border-[#F7F7F3]/18 bg-[#081C24]/60 p-6 backdrop-blur-md sm:p-10">
-            <div className="max-w-2xl">
-              <span className="font-mono-editorial text-[11px] uppercase tracking-[0.18em] text-[#E8F044]">
-                04 / Transparent NLP
-              </span>
-              <h2 className="font-serif-editorial mt-2 text-3xl text-[#FFFFFF] sm:text-4xl">
-                Under the hood: how papers are ranked and grouped
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#F7F7F3]/75">
-                Every score in ResearchRadar Lite comes from inspectable, reproducible NLP methods
-                running locally—no black-box claims or fabricated insights.
-              </p>
-            </div>
+          <div className="relative">
+            {FEATURE_HIGHLIGHTS.map((feat, idx) => {
+              const Icon = feat.icon;
+              const isRight = feat.align === "right";
+              const isActive = activeDepthIdx === idx;
+              const nextFeat = FEATURE_HIGHLIGHTS[idx + 1];
+              const isCurveHighlighted = activeDepthIdx === idx || activeDepthIdx === idx + 1;
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {UNDER_THE_HOOD.map((tech) => (
-                <div
-                  key={tech.name}
-                  className="rounded-2xl border border-[#F7F7F3]/15 bg-[#06151C]/55 p-5"
-                >
-                  <span className="font-mono-editorial text-[10px] uppercase tracking-[0.14em] text-[#E8F044]">
-                    {tech.tag}
-                  </span>
-                  <h3 className="mt-1.5 text-base font-semibold text-[#FFFFFF]">{tech.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#F7F7F3]/75">{tech.summary}</p>
+              return (
+                <div key={feat.index} className="relative">
+                  <div
+                    id={`feature-${feat.index}`}
+                    onMouseEnter={() => setActiveDepthIdx(idx)}
+                    className={`relative z-10 flex items-center ${isRight ? "justify-end" : "justify-start"}`}
+                  >
+                    {/* Desktop side depth marker flanking each box */}
+                    {isRight && (
+                      <button
+                        type="button"
+                        onClick={() => jumpToFeature(idx)}
+                        className={[
+                          "mr-6 hidden flex-col items-end gap-0.5 rounded-2xl border px-3.5 py-2 text-right font-mono-editorial transition-all md:flex",
+                          isActive
+                            ? "border-[#E8F044]/75 bg-[#0E3642]/80 text-[#E8F044]"
+                            : "border-[#F7F7F3]/20 bg-[#0B2E39]/45 text-[#F7F7F3]/70 hover:border-[#E8F044]/50 hover:text-[#FFFFFF]",
+                        ].join(" ")}
+                        title={`Focus ${feat.eyebrow} at ${feat.depth}`}
+                      >
+                        <span className="text-sm font-semibold tabular-nums">{feat.depth}</span>
+                        <span className="text-[9px] uppercase tracking-[0.14em] opacity-80">
+                          {feat.zone}
+                        </span>
+                      </button>
+                    )}
+
+                    <article
+                      className={[
+                        "group w-full max-w-xl rounded-3xl border p-7 backdrop-blur-md transition-all sm:p-9",
+                        isActive
+                          ? "border-[#E8F044]/65 bg-[#11414F]/65 shadow-[0_0_40px_rgba(232,240,68,0.08)]"
+                          : "border-[#F7F7F3]/22 bg-[#0E3642]/50 hover:border-[#E8F044]/55 hover:bg-[#103D4A]/60",
+                      ].join(" ")}
+                    >
+                      <div className="flex items-center justify-between border-b border-[#F7F7F3]/15 pb-4">
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono-editorial text-xs font-medium text-[#E8F044]">
+                            {feat.index}
+                          </span>
+                          <span className="font-mono-editorial text-[11px] uppercase tracking-[0.16em] text-[#F7F7F3]/75">
+                            {feat.eyebrow}
+                          </span>
+                          <span className="rounded-full border border-[#E8F044]/35 bg-[#E8F044]/10 px-2 py-0.5 font-mono-editorial text-[10px] text-[#E8F044] md:hidden">
+                            {feat.depth}
+                          </span>
+                        </div>
+                        <Icon className="h-4 w-4 text-[#E8F044]" />
+                      </div>
+
+                      <h3 className="font-serif-editorial mt-5 text-3xl leading-[1.08] text-[#FFFFFF] sm:text-[34px]">
+                        {feat.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#F7F7F3]/80">
+                        {feat.description}
+                      </p>
+
+                      <div className="mt-6 flex items-center justify-between gap-4">
+                        <Link
+                          to={feat.to}
+                          className="inline-flex items-center gap-2 font-mono-editorial text-xs font-medium uppercase tracking-[0.14em] text-[#E8F044] transition-opacity hover:opacity-80"
+                        >
+                          <span>{feat.cta}</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <span className="font-mono-editorial text-[10px] uppercase tracking-[0.14em] text-[#F7F7F3]/50">
+                          {feat.depth} · {feat.zone}
+                        </span>
+                      </div>
+                    </article>
+
+                    {!isRight && (
+                      <button
+                        type="button"
+                        onClick={() => jumpToFeature(idx)}
+                        className={[
+                          "ml-6 hidden flex-col items-start gap-0.5 rounded-2xl border px-3.5 py-2 text-left font-mono-editorial transition-all md:flex",
+                          isActive
+                            ? "border-[#E8F044]/75 bg-[#0E3642]/80 text-[#E8F044]"
+                            : "border-[#F7F7F3]/20 bg-[#0B2E39]/45 text-[#F7F7F3]/70 hover:border-[#E8F044]/50 hover:text-[#FFFFFF]",
+                        ].join(" ")}
+                        title={`Focus ${feat.eyebrow} at ${feat.depth}`}
+                      >
+                        <span className="text-sm font-semibold tabular-nums">{feat.depth}</span>
+                        <span className="text-[9px] uppercase tracking-[0.14em] opacity-80">
+                          {feat.zone}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Curving SVG ocean-current connector line between boxes */}
+                  {nextFeat && (
+                    <div className="relative h-20 w-full md:h-28" aria-hidden="true">
+                      {/* Mobile simple vertical connector */}
+                      <div className="mx-auto h-full w-px border-l border-dashed border-[#E8F044]/45 md:hidden" />
+
+                      {/* Desktop sweeping S-curve SVG */}
+                      <svg
+                        viewBox="0 0 1000 120"
+                        preserveAspectRatio="none"
+                        className="hidden h-full w-full md:block"
+                      >
+                        {!isRight ? (
+                          <>
+                            <path
+                              d="M 280 0 C 280 78, 720 42, 720 120"
+                              fill="none"
+                              stroke="rgba(247,247,243,0.2)"
+                              strokeWidth="1.5"
+                              strokeDasharray="6 6"
+                            />
+                            <path
+                              d="M 280 0 C 280 78, 720 42, 720 120"
+                              fill="none"
+                              stroke="#E8F044"
+                              strokeWidth={isCurveHighlighted ? "2.2" : "1.2"}
+                              strokeOpacity={isCurveHighlighted ? "0.85" : "0.35"}
+                              strokeLinecap="round"
+                            />
+                            <circle
+                              cx="280"
+                              cy="6"
+                              r={activeDepthIdx === idx ? "5.5" : "3.5"}
+                              fill={activeDepthIdx === idx ? "#E8F044" : "rgba(247,247,243,0.6)"}
+                            />
+                            <circle
+                              cx="500"
+                              cy="60"
+                              r={isCurveHighlighted ? "4.5" : "3"}
+                              fill="#1C5A68"
+                              stroke="#E8F044"
+                              strokeWidth="1.8"
+                            />
+                            <circle
+                              cx="720"
+                              cy="114"
+                              r={activeDepthIdx === idx + 1 ? "5.5" : "3.5"}
+                              fill={activeDepthIdx === idx + 1 ? "#E8F044" : "rgba(247,247,243,0.6)"}
+                            />
+                          </>
+                        ) : (
+                          <>
+                            <path
+                              d="M 720 0 C 720 78, 280 42, 280 120"
+                              fill="none"
+                              stroke="rgba(247,247,243,0.2)"
+                              strokeWidth="1.5"
+                              strokeDasharray="6 6"
+                            />
+                            <path
+                              d="M 720 0 C 720 78, 280 42, 280 120"
+                              fill="none"
+                              stroke="#E8F044"
+                              strokeWidth={isCurveHighlighted ? "2.2" : "1.2"}
+                              strokeOpacity={isCurveHighlighted ? "0.85" : "0.35"}
+                              strokeLinecap="round"
+                            />
+                            <circle
+                              cx="720"
+                              cy="6"
+                              r={activeDepthIdx === idx ? "5.5" : "3.5"}
+                              fill={activeDepthIdx === idx ? "#E8F044" : "rgba(247,247,243,0.6)"}
+                            />
+                            <circle
+                              cx="500"
+                              cy="60"
+                              r={isCurveHighlighted ? "4.5" : "3"}
+                              fill="#1C5A68"
+                              stroke="#E8F044"
+                              strokeWidth="1.8"
+                            />
+                            <circle
+                              cx="280"
+                              cy="114"
+                              r={activeDepthIdx === idx + 1 ? "5.5" : "3.5"}
+                              fill={activeDepthIdx === idx + 1 ? "#E8F044" : "rgba(247,247,243,0.6)"}
+                            />
+                          </>
+                        )}
+                      </svg>
+                    </div>
+                  )}
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </section>
 
         {/* SECTION 5 — FINAL CTA */}
         <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 lg:py-24">
-          <div className="rounded-3xl border border-[#F7F7F3]/18 bg-[#081C24]/55 px-6 py-14 backdrop-blur-md">
+          <div className="rounded-3xl border border-[#F7F7F3]/22 bg-[#0E3642]/50 px-6 py-14 backdrop-blur-md">
             <span className="font-mono-editorial text-[11px] uppercase tracking-[0.18em] text-[#E8F044]">
-              05 / Begin
+              04 / Begin
             </span>
             <h2 className="font-serif-editorial mx-auto mt-3 max-w-2xl text-4xl text-[#FFFFFF] sm:text-5xl">
               Your next research discovery starts here.
@@ -588,7 +729,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <footer className="border-t border-[#F7F7F3]/15 bg-[#051117]/75 py-6 text-center font-mono-editorial text-[11px] uppercase tracking-widest text-[#F7F7F3]/60 backdrop-blur-sm">
+        <footer className="border-t border-[#F7F7F3]/18 bg-[#0B2D38]/65 py-6 text-center font-mono-editorial text-[11px] uppercase tracking-widest text-[#F7F7F3]/70 backdrop-blur-sm">
           ResearchRadar Lite · Local Academic Literature Discovery &amp; NLP Analysis
         </footer>
       </div>

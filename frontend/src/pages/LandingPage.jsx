@@ -186,7 +186,7 @@ export default function LandingPage() {
                 ].join(" ")}
               />
               <span className="font-mono-editorial text-xs font-semibold uppercase tracking-[0.22em]">
-                ResearchRadar
+                ResearchRen
               </span>
             </Link>
             <span

@@ -1,4 +1,4 @@
-# ResearchRen 
+# Research-Ren 
 
 A working local MVP for NLP-powered academic research discovery, lexical/hybrid re-ranking, paper comparison, and corpus insights.
 

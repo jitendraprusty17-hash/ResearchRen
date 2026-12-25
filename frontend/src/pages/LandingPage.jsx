@@ -7,7 +7,7 @@ import { FALLBACK_DOMAINS } from "../data/domains";
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "DISCOVER",
+    title: "EXPLORE",
     description:
       "Search genuine academic literature using natural language and domain-aware OpenAlex filters.",
   },

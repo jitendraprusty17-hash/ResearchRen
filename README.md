@@ -1,4 +1,4 @@
-# ResearchRadar Lite
+# Research-Ren
 
 **NLP-powered academic research discovery and analysis**
 

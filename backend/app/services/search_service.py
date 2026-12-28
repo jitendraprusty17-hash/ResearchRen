@@ -19,6 +19,7 @@ from app.errors import UpstreamRateLimitedError
 from app.nlp.clustering import cluster_papers
 from app.nlp.keywords import extract_keywords_for_papers
 from app.nlp.preprocess import build_paper_text
+from app.nlp.query_correction import correct_query
 from app.nlp.ranking import rank_papers_with_mode
 from app.nlp.tfidf import MAX_EXTRA_CORPUS_TEXTS, vectorize_corpus_and_query
 from app.schemas import SearchRequest
@@ -26,9 +27,10 @@ from app.services.crossref import enrich_missing_abstracts
 from app.services.openalex import search_openalex
 
 
-def build_cache_key(request: SearchRequest) -> str:
-    """Build a deterministic SHA-256 cache key from normalised query and all filters."""
-    norm_query = " ".join(request.query.strip().lower().split())
+def build_cache_key(request: SearchRequest, *, effective_query: str | None = None) -> str:
+    """Build a deterministic SHA-256 cache key from effective query and all filters."""
+    target_query = effective_query if effective_query is not None else request.query
+    norm_query = " ".join(target_query.strip().lower().split())
     key_payload = {
         "query": norm_query,
         "max_results": request.max_results,
@@ -77,18 +79,30 @@ def execute_search(
 ) -> dict[str, Any]:
     """Run the end-to-end academic search, NLP re-ranking, keyword, and clustering pipeline."""
     init_schema(db_path)
-    cache_key = build_cache_key(request)
+
+    correction = correct_query(
+        request.query,
+        use_original=request.use_original_query,
+        db_path=db_path,
+    )
+    effective_query = correction.effective_query
+    correction_dict = correction.to_dict()
+
+    cache_key = build_cache_key(request, effective_query=effective_query)
 
     if not request.refresh:
         cached_entry = get_cache_entry(cache_key, db_path=db_path)
         if cached_entry is not None:
             payload = dict(cached_entry["payload"])
             payload["cached"] = True
+            payload["original_query"] = request.query
+            payload["effective_query"] = effective_query
+            payload["query_correction"] = correction_dict
             return payload
 
     try:
         raw_papers = search_openalex(
-            request.query,
+            effective_query,
             per_page=request.max_results,
             year_from=request.year_from,
             year_to=request.year_to,
@@ -101,20 +115,28 @@ def execute_search(
         if stale_entry is not None:
             payload = dict(stale_entry["payload"])
             payload["cached"] = True
+            payload["original_query"] = request.query
+            payload["effective_query"] = effective_query
+            payload["query_correction"] = correction_dict
             warnings = list(payload.get("warnings") or [])
             warnings.append("OpenAlex rate limit reached; serving stale cached results.")
             payload["warnings"] = warnings
             return payload
         raise
 
-    warnings: list[str] = []
+    warnings: list[str] = list(correction.warnings)
+
+    stored_params = request.model_dump()
+    stored_params["original_query"] = request.query
+    stored_params["effective_query"] = effective_query
+    stored_params["query_correction"] = correction_dict
 
     if not raw_papers:
         warnings.append("No matching papers found on OpenAlex for this query.")
         search_id = save_search(
             query=request.query,
             cache_key=cache_key,
-            params=request.model_dump(),
+            params=stored_params,
             mode_used="tfidf",
             warnings=warnings,
             results=[],
@@ -122,7 +144,10 @@ def execute_search(
         )
         return {
             "search_id": search_id,
-            "query": request.query,
+            "query": effective_query,
+            "original_query": request.query,
+            "effective_query": effective_query,
+            "query_correction": correction_dict,
             "cached": False,
             "mode_used": "tfidf",
             "clustering_status": "skipped",
@@ -152,7 +177,7 @@ def execute_search(
     )
 
     ranking_out = rank_papers_with_mode(
-        request.query,
+        effective_query,
         persisted_papers,
         mode=request.mode,
         extra_corpus_texts=extra_corpus,
@@ -162,7 +187,7 @@ def execute_search(
     warnings.extend(ranking_out["warnings"])
 
     tfidf_for_keywords = vectorize_corpus_and_query(
-        request.query,
+        effective_query,
         ranked_papers,
         extra_corpus_texts=extra_corpus,
     )
@@ -236,7 +261,7 @@ def execute_search(
     search_id = save_search(
         query=request.query,
         cache_key=cache_key,
-        params=request.model_dump(),
+        params=stored_params,
         mode_used=mode_used,
         warnings=warnings,
         results=db_results,
@@ -245,7 +270,10 @@ def execute_search(
 
     response_payload: dict[str, Any] = {
         "search_id": search_id,
-        "query": request.query,
+        "query": effective_query,
+        "original_query": request.query,
+        "effective_query": effective_query,
+        "query_correction": correction_dict,
         "cached": False,
         "mode_used": mode_used,
         "clustering_status": cluster_out["status"],

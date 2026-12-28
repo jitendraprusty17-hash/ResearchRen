@@ -133,6 +133,8 @@ flowchart TD
 
 The backend validates the request, checks the cache and retrieves academic records when needed. It normalises metadata, reconstructs available abstracts, ranks candidates and stores successful results for later access.
 
+- **Typo-Tolerant Query Correction (`query_correction.py`, `vocab/academic_vocab.txt`):** Lightweight, zero-dependency SymSpell symmetric-delete engine (CPU-only, optimal Damerau-Levenshtein distance) executed *before* cache lookup and OpenAlex retrieval. Uses a curated general English + 14-domain academic vocabulary enriched with `sklearn` stopwords, `domain_taxonomy.py`, and controlled SQLite corpus terms (`doc_freq >= 2`). Preserves valid words, acronyms, numbers/versions, quoted phrases, URLs/DOIs, hyphenated terms, and ambiguous/low-confidence tokens; lets users override between corrected and original queries in the UI.
+
 ## NLP pipeline
 
 ```mermaid

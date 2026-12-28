@@ -78,12 +78,26 @@ Constraints:
 - `mode`: `"auto" | "tfidf"` (default `"auto"`).
 - `include_without_abstract`: bool (default `false`); when `false`, OpenAlex query includes `filter=has_abstract:true`. *(Exact filter parameter to be verified against live OpenAlex in B2.)*
 - `domains`: optional `list[str]` (default `[]`) of curated domain IDs from `GET /api/domains`; mapped to OpenAlex `primary_topic.subfield.id` or `primary_topic.field.id` filters.
+- `use_original_query`: optional `bool` (default `false`); when `true`, skips automatic application of typo corrections and sends the exact user input to OpenAlex.
 
 Response (`200`):
 ```json
 {
   "search_id": 12,
   "query": "graph neural networks for molecular property prediction",
+  "original_query": "graph neural networks for molecular property prediction",
+  "effective_query": "graph neural networks for molecular property prediction",
+  "query_correction": {
+    "original_query": "graph neural networks for molecular property prediction",
+    "corrected_query": "graph neural networks for molecular property prediction",
+    "effective_query": "graph neural networks for molecular property prediction",
+    "has_correction": false,
+    "applied": false,
+    "confidence": 1.0,
+    "latency_ms": 0.42,
+    "token_corrections": [],
+    "warnings": []
+  },
   "cached": false,
   "mode_used": "tfidf",
   "clustering_status": "ok",

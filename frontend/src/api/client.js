@@ -87,6 +87,7 @@ export function searchPapers({
   mode = "auto",
   include_without_abstract = false,
   domains = [],
+  use_original_query = false,
 }) {
   const payload = {
     query,
@@ -95,6 +96,7 @@ export function searchPapers({
     mode,
     include_without_abstract,
     domains: Array.isArray(domains) ? domains : [],
+    use_original_query: Boolean(use_original_query),
   };
   if (year_from !== null && year_from !== "") {
     payload.year_from = Number(year_from);

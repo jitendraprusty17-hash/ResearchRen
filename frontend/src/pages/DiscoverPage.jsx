@@ -15,6 +15,88 @@ const EXAMPLE_QUERIES = [
   "Federated learning for privacy-preserving medical AI",
 ];
 
+function QueryCorrectionBanner({ correction, onUseOriginal, onUseCorrected, disabled }) {
+  if (!correction || !correction.has_correction) {
+    return null;
+  }
+
+  const orig = correction.original_query;
+  const corrected = correction.corrected_query;
+  const applied = Boolean(correction.applied);
+  const tokens = Array.isArray(correction.token_corrections) ? correction.token_corrections : [];
+  const hasAmbiguous = tokens.some((t) => t.ambiguous);
+
+  return (
+    <div
+      role="status"
+      className="flex flex-col gap-2.5 rounded-2xl border border-[#1C6670]/35 bg-[#F1EFE8] px-4 py-3 text-xs text-[#303331] sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div className="space-y-1">
+        {applied ? (
+          <p>
+            Showing results for{" "}
+            <strong className="font-semibold text-[#102B35]">“{corrected}”</strong>{" "}
+            <span className="text-[#777A75]">(corrected from “{orig}”)</span>.
+          </p>
+        ) : hasAmbiguous ? (
+          <p>
+            Showing results for your original query{" "}
+            <strong className="font-semibold text-[#102B35]">“{orig}”</strong>. Possible
+            ambiguous suggestion:{" "}
+            <strong className="font-medium text-[#1C6670]">“{corrected}”</strong>.
+          </p>
+        ) : (
+          <p>
+            Showing results for your original query{" "}
+            <strong className="font-semibold text-[#102B35]">“{orig}”</strong>. Suggested
+            correction: <strong className="font-medium text-[#1C6670]">“{corrected}”</strong>.
+          </p>
+        )}
+
+        {tokens.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 text-[11px] text-[#777A75]">
+            {tokens.map((t, idx) => (
+              <span
+                key={`${t.original}-${idx}`}
+                className="rounded-full border border-[#D6D7D0] bg-[#FFFFFF] px-2 py-0.5"
+                title={t.reason}
+              >
+                <span className="line-through opacity-75">{t.original}</span> →{" "}
+                <strong className="text-[#102B35]">{t.suggested}</strong>{" "}
+                <span className="font-mono text-[10px] opacity-75">
+                  ({Math.round((t.confidence || 0) * 100)}%)
+                </span>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2">
+        {applied ? (
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => onUseOriginal(orig)}
+            className="rounded-full border border-[#D6D7D0] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#303331] transition-colors hover:bg-[#E8E8E4] disabled:opacity-50"
+          >
+            Search original instead
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => onUseCorrected(corrected)}
+            className="rounded-full bg-[#102B35] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF] transition-opacity hover:opacity-90 disabled:opacity-50"
+          >
+            Search “{corrected}”
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function NlpExplanationPanel({ modeUsed, requestedMode, clusteringStatus, clusters }) {
   const fellBackToTfidf = requestedMode === "auto" && modeUsed === "tfidf";
 
@@ -160,6 +242,7 @@ export default function DiscoverPage() {
       const targetQuery = (overrides.query ?? query).trim();
       const targetRefresh = overrides.refresh ?? refresh;
       const targetDomains = overrides.domains ?? selectedDomains;
+      const targetUseOriginal = overrides.use_original_query ?? false;
 
       if (targetQuery.length < 3) {
         setStatus("error");
@@ -191,6 +274,7 @@ export default function DiscoverPage() {
           mode,
           include_without_abstract: includeWithoutAbstract,
           domains: targetDomains,
+          use_original_query: targetUseOriginal,
         });
         setData(result);
         setStatus("success");
@@ -475,6 +559,20 @@ export default function DiscoverPage() {
               )}
             </div>
           </div>
+
+          {/* Query Correction Banner (only shown when a typo correction or suggestion exists) */}
+          <QueryCorrectionBanner
+            correction={data.query_correction}
+            disabled={status === "loading"}
+            onUseOriginal={(origQuery) => {
+              setQuery(origQuery);
+              runSearch({ query: origQuery, use_original_query: true });
+            }}
+            onUseCorrected={(corrQuery) => {
+              setQuery(corrQuery);
+              runSearch({ query: corrQuery, use_original_query: false });
+            }}
+          />
 
           {/* Warnings strip */}
           {Array.isArray(data.warnings) && data.warnings.length > 0 && (

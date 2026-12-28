@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     hybrid_embedding_weight: float = 0.6
     hybrid_tfidf_weight: float = 0.4
 
+    # Typo-tolerant academic query correction (SymSpell, CPU-only, zero extra deps)
+    query_correction_enabled: bool = True
+    query_correction_max_edit_distance: int = 2
+    query_correction_min_confidence: float = 0.65
+    query_correction_corpus_min_doc_freq: int = 2
+
     # Backup CORS origin for local Vite dev server
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 

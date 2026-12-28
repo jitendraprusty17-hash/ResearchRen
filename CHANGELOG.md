@@ -6,6 +6,14 @@ All notable changes and contract versions are recorded here.
 
 ## [Unreleased]
 
+### Typo-Tolerant Academic Query Correction (2026-12-28)
+- Added zero-dependency SymSpell query correction module `backend/app/nlp/query_correction.py` and curated frequency vocabulary `backend/app/nlp/vocab/academic_vocab.txt` (general English + 14 academic domains, enriched with `sklearn` stopwords, `domain_taxonomy.py`, and controlled SQLite corpus expansion with `doc_freq >= 2`).
+- Added configurable settings (`QUERY_CORRECTION_ENABLED`, `QUERY_CORRECTION_MAX_EDIT_DISTANCE`, `QUERY_CORRECTION_MIN_CONFIDENCE`, `QUERY_CORRECTION_CORPUS_MIN_DOC_FREQ`) in `backend/app/config.py`.
+- Extended `SearchRequest` (`use_original_query: bool = False`) and `SearchResponse` (backward-compatible optional `original_query`, `effective_query`, `query_correction`) in `backend/app/schemas.py`.
+- Integrated correction *before* cache lookup and OpenAlex retrieval in `backend/app/services/search_service.py`; cache keys use `effective_query`, search history (`searches.query`) preserves the original query, and `GET /api/searches/{search_id}` returns full traceability.
+- Added `QueryCorrectionBanner` in `frontend/src/pages/DiscoverPage.jsx` with one-click override between corrected and original queries, plus `use_original_query` support in `frontend/src/api/client.js`.
+- Added 16 unit and integration tests in `backend/tests/test_query_correction.py` (`115 passed` total).
+
 ### Product Refinement Phase — Editorial Landing, Domain Discovery, Dual-Scope Insights & Guided Compare (2026-12-21)
 - **Editorial Landing Page & Routing:** Added `frontend/src/pages/LandingPage.jsx` at `/` with research-ocean SVG illustration, interactive domain spotlight, How It Works, Under the Hood NLP explanations, and smooth anchor navigation; moved workspace under `/app` (`/app`, `/app/discover`, `/app/history`, `/app/compare`, `/app/insights`).
 - **Domain Taxonomy & Backend Filtering:** Added `backend/app/domain_taxonomy.py` (13 curated domains mapped to OpenAlex `primary_topic.field.id` / `primary_topic.subfield.id`), `GET /api/domains`, `domains` parameter on `POST /api/search`, `primary_domain`/`primary_field`/`primary_subfield` extraction and SQLite migration in `db.py`, and 3-mode `DomainSelector.jsx` (`Explore Categories`, `Browse A–Z`, `Help Me Choose`).

@@ -122,13 +122,21 @@ def get_search_by_id(search_id: int) -> SearchResponse:
     else:
         clustering_status = "ok"
 
+    params = record.get("params") or {}
+    raw_qc = params.get("query_correction")
+    eff_query = params.get("effective_query") or record["query"]
+    orig_query = params.get("original_query") or record["query"]
+
     return SearchResponse(
         search_id=record["id"],
-        query=record["query"],
+        query=eff_query,
+        original_query=orig_query,
+        effective_query=eff_query,
+        query_correction=raw_qc if isinstance(raw_qc, dict) else None,
         cached=True,
         mode_used=record["mode_used"],
         clustering_status=clustering_status,
-        domains_applied=list((record.get("params") or {}).get("domains") or []),
+        domains_applied=list(params.get("domains") or []),
         warnings=record["warnings"],
         papers=papers,
         clusters=cached_clusters,

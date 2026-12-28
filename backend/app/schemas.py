@@ -16,6 +16,7 @@ class SearchRequest(BaseModel):
     mode: Literal["auto", "tfidf"] = Field(default="auto")
     include_without_abstract: bool = Field(default=False)
     domains: list[str] = Field(default_factory=list)
+    use_original_query: bool = Field(default=False)
 
     @field_validator("domains")
     @classmethod
@@ -76,9 +77,35 @@ class ClusterSummarySchema(BaseModel):
     top_terms: list[str]
 
 
+class TokenCorrectionSchema(BaseModel):
+    original: str
+    suggested: str
+    edit_distance: int
+    confidence: float
+    ambiguous: bool = False
+    applied: bool = False
+    reason: str
+    alternatives: list[str] = Field(default_factory=list)
+
+
+class QueryCorrectionSchema(BaseModel):
+    original_query: str
+    corrected_query: str
+    effective_query: str
+    has_correction: bool
+    applied: bool
+    confidence: float
+    latency_ms: float
+    token_corrections: list[TokenCorrectionSchema] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
 class SearchResponse(BaseModel):
     search_id: int
     query: str
+    original_query: str | None = None
+    effective_query: str | None = None
+    query_correction: QueryCorrectionSchema | None = None
     cached: bool
     mode_used: Literal["tfidf", "hybrid"]
     clustering_status: Literal["ok", "fallback", "skipped"]

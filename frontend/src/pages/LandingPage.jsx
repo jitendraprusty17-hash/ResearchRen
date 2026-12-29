@@ -80,16 +80,17 @@ const FEATURE_HIGHLIGHTS = [
 ];
 
 const DEPTH_MARKERS = [
-  { depth: "0 m", label: "SURFACE" },
-  { depth: "200 m", label: "EXPLORE THE DEPTHS", active: true },
-  { depth: "1,000 m", label: "CLUSTERS" },
-  { depth: "4,000 m", label: "COMPARE" },
-  { depth: "10,000 m", label: "CORPUS" },
+  { depth: "0 m", label: "SURFACE", target: "top" },
+  { depth: "200 m", label: "EXPLORE THE DEPTHS", target: "how-it-works" },
+  { depth: "1,000 m", label: "HYBRID RANKING", target: "feature-02", featureIdx: 1 },
+  { depth: "4,000 m", label: "CORPUS INSIGHTS", target: "feature-04", featureIdx: 3 },
+  { depth: "10,000 m", label: "BEGIN", target: "begin" },
 ];
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDepthIdx, setActiveDepthIdx] = useState(0);
+  const [selectedMilestone, setSelectedMilestone] = useState("how-it-works");
   const [scrollY, setScrollY] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -100,6 +101,24 @@ export default function LandingPage() {
     const el = document.getElementById(`feature-${feat.index}`);
     if (el) {
       el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    }
+  };
+
+  const handleMilestoneClick = (marker) => {
+    setSelectedMilestone(marker.target);
+    const behavior = reducedMotion ? "auto" : "smooth";
+
+    if (marker.target === "top") {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    if (typeof marker.featureIdx === "number") {
+      jumpToFeature(marker.featureIdx);
+      return;
+    }
+    const el = document.getElementById(marker.target);
+    if (el) {
+      el.scrollIntoView({ behavior, block: "start" });
     }
   };
 
@@ -256,9 +275,6 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="hidden font-mono-editorial text-[10px] uppercase tracking-[0.18em] opacity-70 lg:inline">
-              OPENALEX · ONLINE ●
-            </span>
             <Link
               to="/app/discover"
               className={[
@@ -314,10 +330,6 @@ export default function LandingPage() {
           {/* Upper sky row: Hero copy on left + subtle vertical index on right */}
           <div className="flex items-start justify-between gap-6">
             <div className="max-w-xl space-y-5">
-              <div className="font-mono-editorial text-[11px] font-medium uppercase tracking-[0.2em] text-[#303331]/80">
-                01 / OCEAN LOG · RESEARCH DISCOVERY
-              </div>
-
               <h1 className="font-serif-editorial text-5xl leading-[0.98] tracking-tight text-[#102B35] sm:text-7xl">
                 Research is an ocean.
                 <br />
@@ -332,73 +344,94 @@ export default function LandingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   to="/app/discover"
-                  className="inline-flex items-center gap-2.5 rounded-none bg-[#102B35] px-5 py-3 font-mono-editorial text-xs font-medium uppercase tracking-[0.14em] text-[#F7F7F3] transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-none bg-[#102B35] px-6 py-3 text-center font-mono-editorial text-xs font-medium uppercase leading-none tracking-[0.14em] text-[#F7F7F3] transition-opacity hover:opacity-90"
                 >
                   <span>Start Exploring</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#E8F044]" />
                 </Link>
                 <a
                   href="#how-it-works"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F1EFE8]/65 px-4 py-2.5 font-mono-editorial text-xs font-medium uppercase tracking-[0.14em] text-[#102B35] backdrop-blur-xs transition-colors hover:bg-[#F1EFE8]/90"
+                  className="inline-flex items-center justify-center rounded-full bg-[#F1EFE8]/65 px-5 py-3 text-center font-mono-editorial text-xs font-medium uppercase leading-none tracking-[0.14em] text-[#102B35] backdrop-blur-xs transition-colors hover:bg-[#F1EFE8]/90"
                 >
                   <span>Explore How It Works</span>
-                  <span className="h-2 w-2 rounded-full border border-[#102B35]" />
                 </a>
               </div>
             </div>
 
-            {/* Right-hand editorial vertical index (matching reference) */}
-            <aside className="hidden flex-col items-end gap-1.5 pt-2 font-mono-editorial text-[10px] uppercase tracking-[0.2em] text-[#303331]/75 md:flex">
-              <span className="mb-1 h-px w-6 bg-[#303331]/40" />
-              <a href="#how-it-works" className="hover:text-[#102B35]">
-                Discover
+            {/* Right-hand editorial vertical index (navigation rail) */}
+            <aside
+              aria-label="Section navigation"
+              className="hidden flex-col items-end gap-2.5 border-r border-[#303331]/30 pr-3.5 pt-2 font-mono-editorial text-[10px] uppercase tracking-[0.2em] text-[#303331]/80 md:flex"
+            >
+              <a
+                href="#how-it-works"
+                className="group inline-flex items-center gap-2.5 text-[#102B35] transition-colors hover:text-[#102B35]"
+              >
+                <span>Discover</span>
+                <span className="h-2 w-2 rounded-full bg-[#102B35] ring-4 ring-[#102B35]/15" />
               </a>
-              <a href="#features" className="hover:text-[#102B35]">
-                Features
+              <a
+                href="#features"
+                className="group inline-flex items-center gap-2.5 transition-colors hover:text-[#102B35]"
+              >
+                <span>Features</span>
+                <span className="h-1.5 w-1.5 rounded-full border border-[#303331]/55 transition-colors group-hover:border-[#102B35] group-hover:bg-[#102B35]" />
               </a>
-              <Link to="/app/insights" className="hover:text-[#102B35]">
-                Insights
+              <Link
+                to="/app/insights"
+                className="group inline-flex items-center gap-2.5 transition-colors hover:text-[#102B35]"
+              >
+                <span>Insights</span>
+                <span className="h-1.5 w-1.5 rounded-full border border-[#303331]/55 transition-colors group-hover:border-[#102B35] group-hover:bg-[#102B35]" />
               </Link>
-              <Link to="/app/compare" className="hover:text-[#102B35]">
-                Compare
+              <Link
+                to="/app/compare"
+                className="group inline-flex items-center gap-2.5 transition-colors hover:text-[#102B35]"
+              >
+                <span>Compare</span>
+                <span className="h-1.5 w-1.5 rounded-full border border-[#303331]/55 transition-colors group-hover:border-[#102B35] group-hover:bg-[#102B35]" />
               </Link>
             </aside>
           </div>
 
-          {/* Lower underwater row: Seabed caption on left + Depth scale on right */}
-          <div className="mt-24 flex items-end justify-between gap-6 pt-16">
-            <div className="max-w-xs space-y-3 rounded-2xl border border-[#F7F7F3]/15 bg-[#071820]/45 p-4 text-[#F7F7F3] backdrop-blur-sm">
-              <p className="font-mono-editorial text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[#F7F7F3]/85">
-                BENEATH THE SURFACE
-                <br />
-                A STRUCTURED CORPUS
-                <br />
-                RANKED BY EVIDENCE
-              </p>
-              <div className="h-px w-8 bg-[#E8F044]/70" />
-              <p className="font-mono-editorial text-[10px] uppercase tracking-[0.14em] text-[#F7F7F3]/65">
-                OPENALEX METADATA · TF-IDF + CPU EMBEDDINGS · LOCAL SQLITE
-              </p>
-            </div>
-
-            {/* Right-hand vertical depth scale */}
-            <div className="hidden flex-col items-end gap-3 border-r border-[#F7F7F3]/30 pr-3 font-mono-editorial text-[10px] uppercase tracking-[0.14em] text-[#F7F7F3]/75 sm:flex">
-              {DEPTH_MARKERS.map((m) => (
-                <div key={m.depth} className="flex items-center gap-2.5">
-                  <span className={m.active ? "text-[#E8F044]" : "text-[#F7F7F3]/65"}>
-                    {m.active ? m.label : m.depth}
-                  </span>
-                  <span
-                    className={[
-                      "h-2 w-2 rounded-full",
-                      m.active
-                        ? "bg-[#E8F044] ring-4 ring-[#E8F044]/25"
-                        : "bg-[#F7F7F3]/40",
-                    ].join(" ")}
-                  />
-                </div>
-              ))}
-            </div>
+          {/* Lower underwater row: Depth scale on right */}
+          <div className="mt-24 flex items-end justify-end gap-6 pt-16">
+            {/* Right-hand interactive vertical depth scale */}
+            <nav
+              aria-label="Ocean depth milestones"
+              className="hidden flex-col items-end gap-3 border-r border-[#F7F7F3]/30 pr-3 font-mono-editorial text-[10px] uppercase tracking-[0.14em] text-[#F7F7F3]/75 sm:flex"
+            >
+              {DEPTH_MARKERS.map((m) => {
+                const isSelected = selectedMilestone === m.target;
+                return (
+                  <button
+                    key={m.depth}
+                    type="button"
+                    onClick={() => handleMilestoneClick(m)}
+                    aria-current={isSelected ? "location" : undefined}
+                    title={`Jump to ${m.label}`}
+                    className="group flex cursor-pointer items-center gap-2.5 text-right transition-colors hover:text-[#FFFFFF]"
+                  >
+                    <span
+                      className={
+                        isSelected
+                          ? "text-[#E8F044]"
+                          : "text-[#F7F7F3]/65 transition-colors group-hover:text-[#F7F7F3]"
+                      }
+                    >
+                      {isSelected ? m.label : m.depth}
+                    </span>
+                    <span
+                      className={[
+                        "h-2 w-2 rounded-full transition-all",
+                        isSelected
+                          ? "bg-[#E8F044] ring-4 ring-[#E8F044]/25"
+                          : "bg-[#F7F7F3]/40 group-hover:bg-[#E8F044]/80",
+                      ].join(" ")}
+                    />
+                  </button>
+                );
+              })}
+            </nav>
           </div>
         </section>
 
@@ -516,24 +549,37 @@ export default function LandingPage() {
                     onMouseEnter={() => setActiveDepthIdx(idx)}
                     className={`relative z-10 flex items-center ${isRight ? "justify-end" : "justify-start"}`}
                   >
-                    {/* Desktop side depth marker flanking each box */}
+                    {/* Desktop side depth annotation attached with guide dot (passive marker) */}
                     {isRight && (
-                      <button
-                        type="button"
-                        onClick={() => jumpToFeature(idx)}
+                      <div
                         className={[
-                          "mr-6 hidden flex-col items-end gap-0.5 rounded-2xl border px-3.5 py-2 text-right font-mono-editorial transition-all md:flex",
-                          isActive
-                            ? "border-[#E8F044]/75 bg-[#0E3642]/80 text-[#E8F044]"
-                            : "border-[#F7F7F3]/20 bg-[#0B2E39]/45 text-[#F7F7F3]/70 hover:border-[#E8F044]/50 hover:text-[#FFFFFF]",
+                          "mr-4 hidden items-center gap-3 font-mono-editorial transition-colors md:flex",
+                          isActive ? "text-[#E8F044]" : "text-[#F7F7F3]/70",
                         ].join(" ")}
-                        title={`Focus ${feat.eyebrow} at ${feat.depth}`}
                       >
-                        <span className="text-sm font-semibold tabular-nums">{feat.depth}</span>
-                        <span className="text-[9px] uppercase tracking-[0.14em] opacity-80">
-                          {feat.zone}
-                        </span>
-                      </button>
+                        <div className="flex flex-col items-end gap-0.5 text-right">
+                          <span className="text-sm font-semibold tabular-nums">{feat.depth}</span>
+                          <span className="text-[9px] uppercase tracking-[0.14em] opacity-80">
+                            {feat.zone}
+                          </span>
+                        </div>
+                        <span
+                          className={[
+                            "h-2 w-2 rounded-full",
+                            isActive
+                              ? "bg-[#E8F044] ring-4 ring-[#E8F044]/25"
+                              : "bg-[#F7F7F3]/45",
+                          ].join(" ")}
+                          aria-hidden="true"
+                        />
+                        <span
+                          className={[
+                            "h-px w-6",
+                            isActive ? "bg-[#E8F044]/75" : "bg-[#F7F7F3]/30",
+                          ].join(" ")}
+                          aria-hidden="true"
+                        />
+                      </div>
                     )}
 
                     <article
@@ -566,7 +612,7 @@ export default function LandingPage() {
                         {feat.description}
                       </p>
 
-                      <div className="mt-6 flex items-center justify-between gap-4">
+                      <div className="mt-6 flex items-center">
                         <Link
                           to={feat.to}
                           className="inline-flex items-center gap-2 font-mono-editorial text-xs font-medium uppercase tracking-[0.14em] text-[#E8F044] transition-opacity hover:opacity-80"
@@ -574,29 +620,39 @@ export default function LandingPage() {
                           <span>{feat.cta}</span>
                           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                         </Link>
-                        <span className="font-mono-editorial text-[10px] uppercase tracking-[0.14em] text-[#F7F7F3]/50">
-                          {feat.depth} · {feat.zone}
-                        </span>
                       </div>
                     </article>
 
                     {!isRight && (
-                      <button
-                        type="button"
-                        onClick={() => jumpToFeature(idx)}
+                      <div
                         className={[
-                          "ml-6 hidden flex-col items-start gap-0.5 rounded-2xl border px-3.5 py-2 text-left font-mono-editorial transition-all md:flex",
-                          isActive
-                            ? "border-[#E8F044]/75 bg-[#0E3642]/80 text-[#E8F044]"
-                            : "border-[#F7F7F3]/20 bg-[#0B2E39]/45 text-[#F7F7F3]/70 hover:border-[#E8F044]/50 hover:text-[#FFFFFF]",
+                          "ml-4 hidden items-center gap-3 font-mono-editorial transition-colors md:flex",
+                          isActive ? "text-[#E8F044]" : "text-[#F7F7F3]/70",
                         ].join(" ")}
-                        title={`Focus ${feat.eyebrow} at ${feat.depth}`}
                       >
-                        <span className="text-sm font-semibold tabular-nums">{feat.depth}</span>
-                        <span className="text-[9px] uppercase tracking-[0.14em] opacity-80">
-                          {feat.zone}
-                        </span>
-                      </button>
+                        <span
+                          className={[
+                            "h-px w-6",
+                            isActive ? "bg-[#E8F044]/75" : "bg-[#F7F7F3]/30",
+                          ].join(" ")}
+                          aria-hidden="true"
+                        />
+                        <span
+                          className={[
+                            "h-2 w-2 rounded-full",
+                            isActive
+                              ? "bg-[#E8F044] ring-4 ring-[#E8F044]/25"
+                              : "bg-[#F7F7F3]/45",
+                          ].join(" ")}
+                          aria-hidden="true"
+                        />
+                        <div className="flex flex-col items-start gap-0.5 text-left">
+                          <span className="text-sm font-semibold tabular-nums">{feat.depth}</span>
+                          <span className="text-[9px] uppercase tracking-[0.14em] opacity-80">
+                            {feat.zone}
+                          </span>
+                        </div>
+                      </div>
                     )}
                   </div>
 
@@ -699,7 +755,7 @@ export default function LandingPage() {
         </section>
 
         {/* SECTION 5 — FINAL CTA */}
-        <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 lg:py-24">
+        <section id="begin" className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 lg:py-24">
           <div className="rounded-3xl border border-[#F7F7F3]/22 bg-[#0E3642]/50 px-6 py-14 backdrop-blur-md">
             <span className="font-mono-editorial text-[11px] uppercase tracking-[0.18em] text-[#E8F044]">
               04 / Begin
